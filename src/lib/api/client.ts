@@ -2,13 +2,14 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 type FetchOptions = RequestInit & {
   params?: Record<string, string>;
+  next?: { revalidate?: number | false; tags?: string[] };
 };
 
 export async function apiClient<T>(
   endpoint: string,
   options: FetchOptions = {}
 ): Promise<T> {
-  const { params, ...fetchOptions } = options;
+  const { params, next, ...fetchOptions } = options;
 
   const url = new URL(`${API_BASE_URL}${endpoint}`);
   if (params) {
@@ -17,13 +18,19 @@ export async function apiClient<T>(
     );
   }
 
-  const response = await fetch(url.toString(), {
+  const fetchInit: Record<string, unknown> = {
     ...fetchOptions,
     headers: {
       "Content-Type": "application/json",
       ...fetchOptions.headers,
     },
-  });
+  };
+
+  if (next) {
+    fetchInit.next = next;
+  }
+
+  const response = await fetch(url.toString(), fetchInit as RequestInit);
 
   if (!response.ok) {
     throw new Error(`API error: ${response.status} ${response.statusText}`);
