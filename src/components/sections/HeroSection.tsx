@@ -4,29 +4,34 @@ import Image from "next/image";
 
 const heroProjects = [
   {
+    title: "Great Himalayan Escape",
+    tag: "Travel",
+    image: "/images/1.png",
+  },
+  {
+    title: "SB Vidyalaya",
+    tag: "School Website",
+    image: "/images/2.png",
+  },
+  {
     title: "Himato",
-    tag: "Travel Platform",
-    image: "/images/project-1.jpg",
+    tag: "AI Travel Planner",
+    image: "/images/4.png",
+  },
+  {
+    title: "DH Enterprise",
+    tag: "Construction",
+    image: "/images/5.png",
+  },
+  {
+    title: "AlphaBytes",
+    tag: "Tech Institute",
+    image: "/images/6.png",
   },
   {
     title: "Turtles Morjim",
-    tag: "Restaurant Website",
-    image: "/images/project-2.jpg",
-  },
-  {
-    title: "FinEdge",
-    tag: "SaaS Dashboard",
-    image: "/images/project-1.jpg",
-  },
-  {
-    title: "Vogue Apparel",
-    tag: "E-Commerce",
-    image: "/images/project-2.jpg",
-  },
-  {
-    title: "Sikkim Stays",
-    tag: "Hospitality",
-    image: "/images/project-1.jpg",
+    tag: "Restaurant · Goa",
+    image: "/images/7.png",
   },
 ];
 
@@ -97,7 +102,7 @@ export default function HeroSection() {
 
           {/* Tech tags — bottom of image */}
           <div className="hidden lg:flex absolute bottom-3 left-3 gap-2 z-20">
-            {["Next.js", "React", "AI", "Cloud", "Node.js"].map((t) => (
+            {["Cloud", "AI", "SaaS", "Startup", "Enterprise", "Web Apps"].map((t) => (
               <span
                 key={t}
                 className="px-3 py-1.5 text-[10px] font-bold bg-white/50 dark:bg-neutral-500/50 backdrop-blur-sm text-neutral-400 dark:text-neutral-100 rounded-full border border-white/30 dark:border-neutral-400/30 shadow-sm"
