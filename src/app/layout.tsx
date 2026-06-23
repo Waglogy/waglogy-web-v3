@@ -71,7 +71,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col font-sans bg-[#f3f5f9] text-neutral-600 dark:bg-neutral-600 dark:text-neutral-50" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col font-sans bg-white text-neutral-600 dark:bg-[#0a0a0a] dark:text-neutral-50" suppressHydrationWarning>
         <ThemeProvider>
           <JsonLd />
           {children}

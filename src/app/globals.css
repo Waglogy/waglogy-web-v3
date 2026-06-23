@@ -3,81 +3,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Satoshi Font */
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Light.otf") format("opentype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-LightItalic.otf") format("opentype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Regular.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Italic.otf") format("opentype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Medium.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-MediumItalic.otf") format("opentype");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Bold.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-BoldItalic.otf") format("opentype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-Black.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/satoshi/Satoshi-BlackItalic.otf") format("opentype");
-  font-weight: 900;
-  font-style: italic;
-  font-display: swap;
-}
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-Light.otf") format("opentype"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-LightItalic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-Italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-MediumItalic.otf") format("opentype"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-BoldItalic.otf") format("opentype"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-Black.otf") format("opentype"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/fonts/satoshi/Satoshi-BlackItalic.otf") format("opentype"); font-weight: 900; font-style: italic; font-display: swap; }
 
 @theme inline {
   --font-sans: "Satoshi", system-ui, sans-serif;
 
-  /* Primary — Blue */
   --color-primary-50: #F2FAFF;
   --color-primary-100: #A3D9FE;
   --color-primary-200: #38B6FD;
@@ -86,7 +25,6 @@
   --color-primary-500: #044769;
   --color-primary-600: #012539;
 
-  /* Accent — Orange */
   --color-accent-50: #FFF2EC;
   --color-accent-100: #FEBD9E;
   --color-accent-200: #FD7F38;
@@ -95,7 +33,6 @@
   --color-accent-500: #682B03;
   --color-accent-600: #371301;
 
-  /* Neutral — Gray */
   --color-neutral-50: #EDEFF0;
   --color-neutral-100: #C2C9CC;
   --color-neutral-200: #9BA3A8;
@@ -104,59 +41,80 @@
   --color-neutral-500: #383B3D;
   --color-neutral-600: #191B1C;
 
-  /* Animations */
-  --animate-fade-in-up: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-float: float 6s ease-in-out infinite;
-
-  @keyframes fade-in-up {
-    0% { opacity: 0; transform: translateY(40px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  --animate-float-slow: float-slow 8s ease-in-out infinite;
-  --animate-float-delayed: float-delayed 7s ease-in-out infinite;
-  --animate-spin-slow: spin-slow 20s linear infinite;
-  @keyframes float-slow {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-14px) rotate(3deg); }
-  }
-  @keyframes float-delayed {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    33% { transform: translateY(-8px) rotate(-2deg); }
-    66% { transform: translateY(4px) rotate(1deg); }
-  }
-  @keyframes spin-slow {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
 }
 
+html { scroll-behavior: smooth; }
+
 body {
   font-family: "Satoshi", system-ui, sans-serif;
-  background-color: #f3f5f9;
-  color: var(--color-neutral-600);
+  background-color: #ffffff;
+  color: #191B1C;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html.dark body {
-  background-color: #191B1C;
+  background-color: #0a0a0a;
   color: #EDEFF0;
 }
 
-/* Marquee animation */
-.animate-marquee {
-  animation: marquee 15s linear infinite;
+::selection {
+  background-color: #38B6FD;
+  color: white;
 }
 
-/* Animation delay utilities */
-.delay-100 { animation-delay: 100ms; }
-.delay-200 { animation-delay: 200ms; }
-.delay-300 { animation-delay: 300ms; }
-.delay-400 { animation-delay: 400ms; }
+/* Scroll reveals */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.stagger-parent.in-view .stagger-item { opacity: 1; transform: translateY(0); }
+
+/* Hero entrance */
+.hero-word {
+  opacity: 0;
+  transform: translateY(100%);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-loaded .hero-word { opacity: 1; transform: translateY(0); }
+
+/* Duolingo-style 3D push buttons */
+.btn-push {
+  position: relative;
+  transform: translateY(0);
+  transition: transform 0.15s ease;
+  box-shadow: 0 4px 0 0 var(--btn-shadow, #111114), 0 6px 20px -4px rgba(0,0,0,0.15);
+}
+.btn-push:hover {
+  transform: translateY(1px);
+  box-shadow: 0 3px 0 0 var(--btn-shadow, #111114), 0 4px 12px -4px rgba(0,0,0,0.12);
+}
+.btn-push:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 var(--btn-shadow, #111114), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+
+/* Search modal entrance */
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Marquee */
+.animate-marquee { animation: marquee 25s linear infinite; }
+
+/* Scrollbar hide */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { scrollbar-width: none; -ms-overflow-style: none; }
