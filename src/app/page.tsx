@@ -43,7 +43,18 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main className="flex flex-1 flex-col">
+      <main
+        className="flex flex-1 flex-col"
+        style={{
+          backgroundImage: `
+            radial-gradient(ellipse 80% 50% at 20% 0%, rgba(56,182,253,0.04), transparent 50%),
+            radial-gradient(ellipse 60% 40% at 80% 15%, rgba(253,127,56,0.03), transparent 50%),
+            radial-gradient(ellipse 70% 50% at 50% 40%, rgba(56,182,253,0.025), transparent 50%),
+            radial-gradient(ellipse 80% 40% at 30% 65%, rgba(253,127,56,0.02), transparent 50%),
+            radial-gradient(ellipse 60% 50% at 70% 85%, rgba(56,182,253,0.03), transparent 50%)
+          `,
+        }}
+      >
         <HeroSection />
         <Projects />
         <Services />
