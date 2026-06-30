@@ -2,52 +2,50 @@
 
 # Waglogy LLP — Project Guidelines
 
-## Font
-- **Satoshi** (local, from `public/fonts/satoshi/`)
-- Weights: Light (300), Regular (400), Medium (500), Bold (700), Black (900) — all with italic variants
+## Typography
+- **Inter** (Google Font, loaded via `next/font/google` in `layout.tsx`)
+- CSS variable: `--font-inter`
 - Use via Tailwind: `font-sans` (already set as default)
 
 ## Color Palette
 
-### Primary Colors (Blue) — `primary-{50–600}`
-| Token         | Hex       | Usage                        |
-|---------------|-----------|------------------------------|
-| `primary-50`  | `#F2FAFF` | Backgrounds, hover states    |
-| `primary-100` | `#A3D9FE` | Light accents, borders       |
-| `primary-200` | `#38B6FD` | **Brand blue — buttons, links, CTAs** |
-| `primary-300` | `#1093D3` | Active states                |
-| `primary-400` | `#096D9F` | Dark buttons, emphasis       |
-| `primary-500` | `#044769` | Headings on light bg         |
-| `primary-600` | `#012539` | Dark sections, footer bg     |
+### Primary Colors
+| Token          | Hex       | Tailwind Class     | Usage                              |
+|----------------|-----------|--------------------|------------------------------------|
+| Primary Blue   | `#2563EB` | `text-primary`, `bg-primary` | Buttons, links, hover states, highlights |
+| Navy           | `#0F172A` | `text-navy`, `bg-navy` | Logo text, navigation, headings    |
+| Light Blue     | `#60A5FA` | `text-accent`, `bg-accent` | Icons, small highlights, badges    |
 
-### Accent Colors (Orange) — `accent-{50–600}`
-| Token        | Hex       | Usage                        |
-|--------------|-----------|------------------------------|
-| `accent-50`  | `#FFF2EC` | Light orange bg              |
-| `accent-100` | `#FEBD9E` | Soft highlights              |
-| `accent-200` | `#FD7F38` | **Brand orange — secondary CTAs, badges** |
-| `accent-300` | `#D45E0E` | Hover states on orange       |
-| `accent-400` | `#9E4507` | Dark orange emphasis         |
-| `accent-500` | `#682B03` | Text on light bg             |
-| `accent-600` | `#371301` | Darkest orange               |
+### Backgrounds
+| Token               | Hex       | Tailwind Class          | Usage                    |
+|----------------------|-----------|-------------------------|--------------------------|
+| White                | `#FFFFFF` | `bg-bg`                 | Main background          |
+| Secondary Background | `#F8FAFC` | `bg-bg-secondary`       | Section alternating bg   |
 
-### Neutral Colors (Gray) — `neutral-{50–600}`
-| Token         | Hex       | Usage                        |
-|---------------|-----------|------------------------------|
-| `neutral-50`  | `#EDEFF0` | Page backgrounds, cards      |
-| `neutral-100` | `#C2C9CC` | Borders, dividers            |
-| `neutral-200` | `#9BA3A8` | Placeholder text             |
-| `neutral-300` | `#7B8285` | Secondary text               |
-| `neutral-400` | `#595F61` | Body text                    |
-| `neutral-500` | `#383B3D` | Strong text                  |
-| `neutral-600` | `#191B1C` | Headings, darkest text       |
+### Text
+| Token  | Hex       | Tailwind Class  | Usage              |
+|--------|-----------|------------------|--------------------|
+| Body   | `#475569` | `text-body`      | Default body text  |
+| Muted  | `#64748B` | `text-muted`     | Secondary/muted text |
 
-### Tailwind Usage
+### Utility
+| Token   | Hex       | Tailwind Class    | Usage             |
+|---------|-----------|-------------------|-------------------|
+| Border  | `#E2E8F0` | `border-border`   | All borders       |
+| Success | `#22C55E` | `text-success`, `bg-success` | Success states |
+
+### Quick Reference
 ```
-text-primary-200    → brand blue
-bg-accent-200       → brand orange
-text-neutral-600    → dark text
-bg-primary-50       → light blue background
+bg-primary       → #2563EB (blue buttons, CTAs)
+text-primary     → #2563EB (links, highlights)
+text-navy        → #0F172A (headings, nav)
+text-accent      → #60A5FA (icons, badges)
+bg-bg            → #FFFFFF (main background)
+bg-bg-secondary  → #F8FAFC (section backgrounds)
+text-body        → #475569 (body text)
+text-muted       → #64748B (secondary text)
+border-border    → #E2E8F0 (borders)
+text-success     → #22C55E (success)
 ```
 
 ## Dark Mode (MANDATORY)
@@ -57,17 +55,16 @@ bg-primary-50       → light blue background
 - Stored in `localStorage` under key `"theme"`. Respects system preference on first visit.
 
 ### Dark mode color mapping
-| Light                  | Dark                       |
-|------------------------|----------------------------|
-| `bg-white`             | `dark:bg-neutral-600`      |
-| `text-neutral-600`     | `dark:text-white`          |
-| `text-neutral-400`     | `dark:text-neutral-100`    |
-| `text-neutral-300`     | `dark:text-neutral-100`    |
-| `text-neutral-200`     | `dark:text-neutral-200`    |
-| `border-neutral-100`   | `dark:border-neutral-500`  |
-| `border-neutral-50`    | `dark:border-neutral-500`  |
-| `bg-neutral-50`        | `dark:bg-neutral-500`      |
-| `bg-white/80` (nav)    | `dark:bg-neutral-600/80`   |
+| Light                  | Dark                          |
+|------------------------|-------------------------------|
+| `bg-bg` (#FFFFFF)      | `dark:bg-navy` (#0F172A)      |
+| `bg-bg-secondary`      | `dark:bg-[#1E293B]`           |
+| `text-navy`            | `dark:text-white`             |
+| `text-body`            | `dark:text-[#CBD5E1]`         |
+| `text-muted`           | `dark:text-[#94A3B8]`         |
+| `border-border`        | `dark:border-[#334155]`       |
+| `bg-primary`           | `dark:bg-primary` (unchanged) |
+| `text-primary`         | `dark:text-primary-light`     |
 
 ### Checklist for every new component
 1. Text colors → add `dark:` variant
@@ -78,5 +75,6 @@ bg-primary-50       → light blue background
 ## Key Rules
 - All data comes from the backend API — no hardcoded content
 - SEO and geo-centric design
-- Use `primary-200` (#38B6FD) and `accent-200` (#FD7F38) as the two main brand colors
+- Use `primary` (#2563EB) as the main brand color, `accent` (#60A5FA) for secondary highlights
 - **Always implement dark mode for every component** — see Dark Mode section above
+- Font is **Inter** — do not use Satoshi or other fonts

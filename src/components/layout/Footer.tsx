@@ -29,7 +29,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Image
-              src="/images/logo.png"
+              src="/images/loo.png"
               alt="Waglogy"
               width={130}
               height={40}
