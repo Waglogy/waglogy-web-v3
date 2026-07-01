@@ -36,8 +36,25 @@ function ShowcaseRotator() {
 
   return (
     <div className="relative z-10">
-      {/* Dashboard card */}
-      <div className="bg-white dark:bg-[#0F172A] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.1)] dark:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.4)] overflow-hidden">
+      {/* Stacked cards behind — tilted with faux content */}
+      <div className="relative pt-8">
+        <div className="absolute inset-x-5 bottom-2 top-0 rounded-2xl bg-white/60 dark:bg-[#0F172A]/50 border border-[#E2E8F0]/50 dark:border-[#334155]/30 -translate-y-6 rotate-[1.8deg] origin-bottom overflow-hidden">
+          <div className="flex items-center gap-3 px-5 pt-3">
+            <div className="w-10 h-2.5 rounded-full bg-[#E2E8F0]/80 dark:bg-[#334155]/60" />
+            <div className="w-16 h-2.5 rounded-full bg-[#E2E8F0]/60 dark:bg-[#334155]/40" />
+            <div className="ml-auto w-6 h-2.5 rounded-full bg-[#E2E8F0]/50 dark:bg-[#334155]/30" />
+          </div>
+        </div>
+        <div className="absolute inset-x-2.5 bottom-1 top-0 rounded-2xl bg-white/80 dark:bg-[#0F172A]/70 border border-[#E2E8F0]/70 dark:border-[#334155]/50 -translate-y-3 rotate-[0.7deg] origin-bottom overflow-hidden">
+          <div className="flex items-center gap-3 px-5 pt-3">
+            <div className="w-12 h-2.5 rounded-full bg-[#E2E8F0] dark:bg-[#334155]/80" />
+            <div className="w-20 h-2.5 rounded-full bg-[#E2E8F0]/80 dark:bg-[#334155]/60" />
+            <div className="ml-auto w-8 h-2.5 rounded-full bg-primary/15 dark:bg-primary/10" />
+          </div>
+        </div>
+
+        {/* Dashboard card */}
+        <div className="relative z-10 bg-white dark:bg-[#0F172A] rounded-2xl border border-[#E2E8F0] dark:border-[#334155] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.1)] dark:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.4)] overflow-hidden">
         {/* Chrome */}
         <div className="flex items-center gap-2 px-4 py-2.5 bg-[#F8FAFC] dark:bg-[#1E293B] border-b border-[#E2E8F0] dark:border-[#334155]">
           <div className="flex gap-1.5">
@@ -103,6 +120,26 @@ function ShowcaseRotator() {
             </div>
           </div>
 
+          {/* Tech Stack */}
+          <div className="bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl p-3 border border-[#E2E8F0]/60 dark:border-[#334155]/60 mb-4">
+            <p className="text-[8px] font-semibold text-[#111827] dark:text-white mb-2.5">Tech Stack</p>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { name: "React", icon: "/icons/icons8-react-30.png" },
+                { name: "Node.js", icon: "/icons/icons8-nodejs-48.png" },
+                { name: "Next.js", icon: "/icons/icons8-nextjs-48.png" },
+                { name: "PostgreSQL", icon: "/icons/icons8-postgres-48.png" },
+                { name: "AWS", icon: "/icons/icons8-aws.svg" },
+                { name: "Docker", icon: "/icons/icons8-docker-50.png" },
+              ].map((t) => (
+                <span key={t.name} className="inline-flex items-center gap-1 px-2 py-0.5 text-[7px] font-medium text-[#64748B] dark:text-[#94A3B8] bg-white dark:bg-[#0F172A] rounded-full border border-[#E2E8F0] dark:border-[#334155]">
+                  <img src={t.icon} alt={t.name} className="w-2.5 h-2.5 object-contain" />
+                  {t.name}
+                </span>
+              ))}
+            </div>
+          </div>
+
           {/* Activity + chart row */}
           <div className="grid grid-cols-2 gap-3">
             {/* Chart */}
@@ -131,6 +168,7 @@ function ShowcaseRotator() {
                 />
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>

@@ -4,7 +4,10 @@ import HeroSection from "@/components/sections/HeroSection";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
 import Process from "@/components/sections/Process";
-import Vision from "@/components/sections/Vision";
+import Team from "@/components/sections/Team";
+import Testimonials from "@/components/sections/Testimonials";
+import TechStack from "@/components/sections/TechStack";
+import FAQ from "@/components/sections/FAQ";
 import ReachOut from "@/components/sections/ReachOut";
 import type { Metadata } from "next";
 
@@ -45,7 +48,10 @@ export default function Home() {
         <Projects />
         <Services />
         <Process />
-        <Vision />
+        <Team />
+        <Testimonials />
+        <TechStack />
+        <FAQ />
         <ReachOut />
       </main>
       <Footer />
