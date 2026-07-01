@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
+import Process from "@/components/sections/Process";
 import Vision from "@/components/sections/Vision";
 import ReachOut from "@/components/sections/ReachOut";
 import type { Metadata } from "next";
@@ -43,6 +44,7 @@ export default function Home() {
         <HeroSection />
         <Projects />
         <Services />
+        <Process />
         <Vision />
         <ReachOut />
       </main>

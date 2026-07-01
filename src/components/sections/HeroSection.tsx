@@ -56,12 +56,12 @@ function ShowcaseRotator() {
           {/* Header */}
           <div className="flex items-center justify-between mb-5">
             <div>
-              <p className="text-[10px] text-[#94A3B8] mb-0.5">Project Overview</p>
-              <p className="text-[16px] font-bold text-[#111827] dark:text-white tracking-tight">Client Dashboard</p>
+              <p className="text-[10px] text-[#94A3B8] mb-0.5">Real-Time Analytics</p>
+              <p className="text-[16px] font-bold text-[#111827] dark:text-white tracking-tight">Project Command Center</p>
             </div>
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 text-[8px] font-bold text-[#22C55E] bg-[#22C55E]/10 rounded-full flex items-center gap-1">
-                <span className="w-1 h-1 rounded-full bg-[#22C55E] animate-pulse" /> All Systems Live
+                <span className="w-1 h-1 rounded-full bg-[#22C55E] animate-pulse" /> 99.9% Uptime
               </span>
             </div>
           </div>
@@ -69,9 +69,9 @@ function ShowcaseRotator() {
           {/* Metrics */}
           <div className="grid grid-cols-3 gap-3 mb-5">
             {[
-              { label: "Projects Delivered", value: "24", icon: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z", color: "#2563EB" },
-              { label: "Client Satisfaction", value: "98%", icon: "M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z", color: "#F59E0B" },
-              { label: "Industries Served", value: "12+", icon: "M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 0h.008v.008h-.008V7.5z", color: "#8B5CF6" },
+              { label: "Active Projects", value: "18", icon: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z", color: "#2563EB" },
+              { label: "Response Time", value: "<2h", icon: "M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z", color: "#F59E0B" },
+              { label: "Deployments", value: "150+", icon: "M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5", color: "#8B5CF6" },
             ].map((m) => (
               <div key={m.label} className="bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl p-3 border border-[#E2E8F0]/60 dark:border-[#334155]/60">
                 <div className="flex items-center justify-between mb-2">
@@ -121,14 +121,13 @@ function ShowcaseRotator() {
                 <p className="text-[7px] text-[#475569] dark:text-[#94A3B8] leading-relaxed mb-1.5">Dedicated engineers, designers &amp; strategists building digital products that drive real business results.</p>
                 <p className="text-[6px] font-semibold text-[#2563EB] uppercase tracking-wider">Team Waglogy</p>
               </div>
-              <div className="w-[60px] shrink-0 flex items-end justify-center">
+              <div className="w-[80px] shrink-0 relative">
                 <Image
                   src="/images/carosel.png"
                   alt="Bhupesh — Founder"
-                  width={100}
-                  height={125}
-                  className="w-full h-auto object-contain"
-                  sizes="60px"
+                  fill
+                  className="object-cover object-top"
+                  sizes="80px"
                 />
               </div>
             </div>
@@ -183,8 +182,8 @@ export default function HeroSection() {
       />
 
       {/* ── Main container ── */}
-      <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:pl-12 md:pr-8 pt-16 md:pt-24 lg:pt-20 pb-8 md:pb-12">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:pl-12 md:pr-8 pt-16 md:pt-24 lg:pt-20 pb-4 md:pb-6">
+        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
           {/* ════════════════════════════════════════════
               LEFT SIDE — Copy + CTAs
               ════════════════════════════════════════════ */}
@@ -281,7 +280,7 @@ export default function HeroSection() {
         {/* ════════════════════════════════════════════
             RECENT PROJECTS CAROUSEL
             ════════════════════════════════════════════ */}
-        <div className="mt-16 md:mt-24 pb-4">
+        <div className="mt-10 md:mt-14 pb-2">
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-3">
               <div className="w-1 h-4 bg-[#2563EB] rounded-full" />
@@ -347,6 +346,8 @@ export default function HeroSection() {
                     src={project.image}
                     alt={project.title}
                     fill
+                    loading={i === 0 ? "eager" : "lazy"}
+                    priority={i === 0}
                     className="object-cover group-hover:scale-105 transition-transform duration-500 grayscale group-hover:grayscale-0"
                     sizes="220px"
                   />
