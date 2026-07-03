@@ -5,6 +5,7 @@ import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
 import Process from "@/components/sections/Process";
 import Team from "@/components/sections/Team";
+import GlobalReach from "@/components/sections/GlobalReach";
 import Testimonials from "@/components/sections/Testimonials";
 import TechStack from "@/components/sections/TechStack";
 import FAQ from "@/components/sections/FAQ";
@@ -49,6 +50,7 @@ export default function Home() {
         <Services />
         <Process />
         <Team />
+        <GlobalReach />
         <Testimonials />
         <TechStack />
         <FAQ />

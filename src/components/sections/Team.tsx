@@ -16,22 +16,15 @@ const founders = [
     name: "Avishek Adhikari",
     role: "Co-Founder & Cloud Infrastructure",
     quote: "We build systems that stay reliable as businesses grow.",
-    image: null,
+    image: "/images/avishek.png",
     skills: ["Full Stack Engineer", "AWS", "Cloud", "Security", "DevOps"],
   },
   {
     name: "Roshan Chhetri",
     role: "AI Engineer",
     quote: "Automation should make people better — not replace them.",
-    image: null,
+    image: "/images/roshan.png",
     skills: ["Full Stack Engineer", "LLMs", "AI Agents", "Automation", "Workflows"],
-  },
-  {
-    name: "Rahul Sharma",
-    role: "Business Development",
-    quote: "Great software means nothing if it doesn't solve a real business problem.",
-    image: null,
-    skills: ["Full Stack Engineer", "Strategy", "Client Relations", "Growth", "Partnerships"],
   },
 ];
 
@@ -208,7 +201,7 @@ export default function Team() {
         {/* ══════════════════════════════════
             Founder Cards — 3-col, large
             ══════════════════════════════════ */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-7 mb-20 md:mb-28">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8 mb-20 md:mb-28">
           {founders.map((founder, i) => {
             const reveal = useReveal();
             return (
@@ -220,7 +213,7 @@ export default function Team() {
               >
                 <div className="group h-full rounded-[24px] overflow-hidden bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-primary/20 dark:hover:border-primary/20 hover:-translate-y-[5px] hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] transition-all duration-500">
                   {/* Portrait */}
-                  <div className="relative h-[240px] sm:h-[220px] md:h-[280px] bg-[#F1F5F9] dark:bg-[#1E293B] overflow-hidden">
+                  <div className="relative h-[320px] sm:h-[300px] md:h-[380px] bg-[#F1F5F9] dark:bg-[#1E293B] overflow-hidden">
                     {founder.image ? (
                       <Image
                         src={founder.image}
@@ -241,8 +234,8 @@ export default function Team() {
                   </div>
 
                   {/* Content */}
-                  <div className="p-6 sm:p-7">
-                    <h4 className="text-[17px] font-black text-[#111827] dark:text-white tracking-tight mb-1">
+                  <div className="p-7 sm:p-8">
+                    <h4 className="text-[18px] font-black text-[#111827] dark:text-white tracking-tight mb-1">
                       {founder.name}
                     </h4>
                     <p className="text-[12px] font-semibold text-primary mb-4">

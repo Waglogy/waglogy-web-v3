@@ -8,11 +8,11 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "#services", label: "Services" },
-  { href: "#projects", label: "Projects" },
-  { href: "#about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
-  { href: "#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -110,21 +110,19 @@ export default function Header() {
             scrolled ? "h-[64px]" : ""
           }`}
         >
-          {/* Logo — wordmark only */}
-          <Link href="/" className="flex items-center shrink-0">
-            <span
-              className={`leading-none transition-all duration-[250ms] ease-in-out ${
-                scrolled ? "text-[21px] md:text-[23px]" : "text-[23px] md:text-[25px]"
+          {/* Logo — brand mark */}
+          <Link href="/" className="flex items-center shrink-0" aria-label="Waglogy — Home">
+            <Image
+              src="/images/loo.png"
+              alt="Waglogy"
+
+              width={72}
+              height={44}
+              priority
+              className={`w-auto transition-all duration-[250ms] ease-in-out ${
+                scrolled ? "h-8 md:h-9" : "h-9 md:h-11"
               }`}
-              style={{
-                fontFamily: "var(--font-jakarta), sans-serif",
-                fontWeight: 600,
-                letterSpacing: "-0.025em",
-              }}
-            >
-              <span className="text-[#1D4ED8]">Wag</span>
-              <span className="text-[#111827] dark:text-white">logy</span>
-            </span>
+            />
           </Link>
 
           {/* Spacer between logo and nav */}
@@ -143,12 +141,12 @@ export default function Header() {
           {/* Right side — toggle + CTA + hamburger */}
           <div className="flex items-center gap-3 shrink-0">
             <ThemeToggle />
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="hidden md:inline-flex items-center justify-center text-[13px] font-semibold text-white bg-primary hover:bg-primary-dark h-[48px] px-6 rounded-[9999px] shadow-[0_8px_24px_rgba(37,99,235,0.18)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all duration-[250ms] ease-in-out"
             >
               Start Your Project
-            </a>
+            </Link>
 
             {/* Mobile hamburger */}
             <button
@@ -242,13 +240,13 @@ export default function Header() {
 
         {/* Mobile CTA */}
         <div className="px-5 pt-6">
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             onClick={() => setMobileOpen(false)}
             className="block text-center text-[14px] font-semibold text-white bg-primary hover:bg-primary-dark px-5 py-3 rounded-full shadow-[0_8px_24px_rgba(37,99,235,0.18)] transition-all duration-[250ms] ease-in-out"
           >
             Start Your Project
-          </a>
+          </Link>
         </div>
       </div>
     </>
