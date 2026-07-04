@@ -3,6 +3,7 @@
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useEffect, useState, useRef, useCallback } from "react";
+import { apiClient } from "@/lib/api/client";
 
 /* ═══════════════════════════════════════════
    Shared helpers
@@ -184,6 +185,51 @@ const labelClass =
 function ContactForm() {
   const [budget, setBudget] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    projectType: "",
+    message: "",
+  });
+
+  const set = (key: keyof typeof form, value: string) =>
+    setForm((prev) => ({ ...prev, [key]: value }));
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (sending) return;
+    setError("");
+    setSending(true);
+    try {
+      const projectDetails = [
+        form.projectType ? `Project type: ${form.projectType}` : "",
+        form.message,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+
+      await apiClient("/api/v1/contacts", {
+        method: "POST",
+        body: JSON.stringify({
+          fullName: form.name,
+          email: form.email,
+          phone: form.phone || undefined,
+          organizationName: form.company || undefined,
+          budgetRange: budget || undefined,
+          projectDetails,
+        }),
+      });
+      setSent(true);
+    } catch {
+      setError("Couldn't send your message. Please try again or email contact@waglogy.in.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <div className="rounded-[28px] p-7 sm:p-9 md:p-10 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] shadow-[0_24px_70px_-24px_rgba(37,99,235,0.12)]">
@@ -196,29 +242,23 @@ function ContactForm() {
         </p>
       </div>
 
-      <form
-        className="space-y-5"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSent(true);
-        }}
-      >
+      <form className="space-y-5" onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label className={labelClass}>Name</label>
-            <input type="text" className={fieldClass} placeholder="Your name" />
+            <input type="text" required value={form.name} onChange={(e) => set("name", e.target.value)} className={fieldClass} placeholder="Your name" />
           </div>
           <div>
             <label className={labelClass}>Email</label>
-            <input type="email" className={fieldClass} placeholder="you@company.com" />
+            <input type="email" required value={form.email} onChange={(e) => set("email", e.target.value)} className={fieldClass} placeholder="you@company.com" />
           </div>
           <div>
             <label className={labelClass}>Company / Organization</label>
-            <input type="text" className={fieldClass} placeholder="Your company" />
+            <input type="text" value={form.company} onChange={(e) => set("company", e.target.value)} className={fieldClass} placeholder="Your company" />
           </div>
           <div>
             <label className={labelClass}>Phone Number</label>
-            <input type="tel" className={fieldClass} placeholder="+91 00000 00000" />
+            <input type="tel" value={form.phone} onChange={(e) => set("phone", e.target.value)} className={fieldClass} placeholder="+91 00000 00000" />
           </div>
         </div>
 
@@ -226,7 +266,7 @@ function ContactForm() {
         <div>
           <label className={labelClass}>Project Type</label>
           <div className="relative">
-            <select className={`${fieldClass} appearance-none pr-11 cursor-pointer`} defaultValue="">
+            <select value={form.projectType} onChange={(e) => set("projectType", e.target.value)} className={`${fieldClass} appearance-none pr-11 cursor-pointer`}>
               <option value="" disabled>
                 Select a project type
               </option>
@@ -269,21 +309,28 @@ function ContactForm() {
         {/* Message */}
         <div>
           <label className={labelClass}>Message</label>
-          <textarea rows={5} className={`${fieldClass} resize-none`} placeholder="Tell us what you want to build..." />
+          <textarea rows={5} required value={form.message} onChange={(e) => set("message", e.target.value)} className={`${fieldClass} resize-none`} placeholder="Tell us what you want to build..." />
         </div>
+
+        {error && (
+          <p className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-4 py-3 text-[13px] font-medium text-red-600 dark:text-red-400">
+            {error}
+          </p>
+        )}
 
         {/* Submit */}
         <button
           type="submit"
-          className="w-full group inline-flex items-center justify-center gap-2 bg-primary text-white font-bold text-[14px] h-[54px] rounded-xl hover:bg-primary-dark transition-all duration-300 shadow-[0_8px_24px_-6px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_32px_-6px_rgba(37,99,235,0.5)]"
+          disabled={sending || sent}
+          className="w-full group inline-flex items-center justify-center gap-2 bg-primary text-white font-bold text-[14px] h-[54px] rounded-xl hover:bg-primary-dark transition-all duration-300 shadow-[0_8px_24px_-6px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_32px_-6px_rgba(37,99,235,0.5)] disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {sent ? "Thanks — we'll be in touch!" : "Start Conversation"}
-          {!sent && <Arrow className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />}
+          {sent ? "Thanks — we'll be in touch!" : sending ? "Sending…" : "Start Conversation"}
+          {!sent && !sending && <Arrow className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />}
         </button>
 
         {sent && (
           <p className="text-center text-[12px] font-medium text-emerald-600 dark:text-emerald-400">
-            Your message is ready to send — we typically reply within 24 hours.
+            Message sent — we typically reply within 24 hours.
           </p>
         )}
 

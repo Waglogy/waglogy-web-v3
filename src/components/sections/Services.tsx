@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
+import StackBackdrop from "@/components/ui/StackBackdrop";
 
 /* ── Services data ──
    Layout tiers:
@@ -130,10 +131,11 @@ function HeroCard({ service }: { service: typeof services[0] }) {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-[800ms] ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      className={`group relative pt-3 transition-all duration-[800ms] ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
     >
-      <Link href={`/services/${service.slug}`} className="group block">
-        <div className={`relative rounded-[24px] p-8 sm:p-10 md:p-14 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] ${c.hoverBorder} ${c.hoverBg} transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.3)] overflow-hidden`}>
+      <StackBackdrop radius="rounded-[24px]" />
+      <Link href={`/services/${service.slug}`} className="block">
+        <div className={`relative z-10 rounded-[24px] p-8 sm:p-10 md:p-14 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] ${c.hoverBorder} ${c.hoverBg} transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_24px_80px_-16px_rgba(0,0,0,0.3)] overflow-hidden`}>
 
           {/* Giant watermark */}
           <span className="absolute -top-8 -right-6 text-[14rem] md:text-[18rem] font-black leading-none text-[#F8FAFC] dark:text-[#1E293B]/50 select-none pointer-events-none">
@@ -200,11 +202,12 @@ function PrimaryCard({ service, index }: { service: typeof services[0]; index: n
   return (
     <div
       ref={ref}
-      className={`transition-all duration-[800ms] ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+      className={`group relative pt-3 h-full transition-all duration-[800ms] ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
       style={{ transitionDelay: `${index * 100}ms` }}
     >
-      <Link href={`/services/${service.slug}`} className="group block h-full">
-        <div className={`relative h-full rounded-[20px] p-8 sm:p-10 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] ${c.hoverBorder} ${c.hoverBg} transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden`}>
+      <StackBackdrop radius="rounded-[20px]" />
+      <Link href={`/services/${service.slug}`} className="block h-full">
+        <div className={`relative z-10 h-full rounded-[20px] p-8 sm:p-10 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] ${c.hoverBorder} ${c.hoverBg} transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.3)] overflow-hidden`}>
 
           {/* Watermark — reduced opacity */}
           <span className="absolute -top-6 -right-4 text-[10rem] font-black leading-none text-[#F8FAFC] dark:text-[#1E293B]/50 select-none pointer-events-none">
@@ -266,11 +269,12 @@ function StandardCard({ service, index }: { service: typeof services[0]; index: 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-[800ms] ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+      className={`group relative pt-3 h-full transition-all duration-[800ms] ease-out ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
       style={{ transitionDelay: `${(index + 3) * 80}ms` }}
     >
-      <Link href={`/services/${service.slug}`} className="group block h-full">
-        <div className={`relative h-full rounded-[20px] p-6 sm:p-7 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] ${c.hoverBorder} ${c.hoverBg} transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.25)] overflow-hidden`}>
+      <StackBackdrop radius="rounded-[20px]" />
+      <Link href={`/services/${service.slug}`} className="block h-full">
+        <div className={`relative z-10 h-full rounded-[20px] p-6 sm:p-7 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] ${c.hoverBorder} ${c.hoverBg} transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_16px_48px_-12px_rgba(0,0,0,0.25)] overflow-hidden`}>
 
           {/* Watermark — very subtle */}
           <span className="absolute -top-3 -right-2 text-[7rem] font-black leading-none text-[#F8FAFC] dark:text-[#1E293B]/50 select-none pointer-events-none">

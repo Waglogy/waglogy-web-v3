@@ -555,7 +555,7 @@ function ProjectGrid() {
             <p className="text-[14px] text-muted dark:text-[#94A3B8] font-medium max-w-md mx-auto mb-8 leading-relaxed">
               We&apos;re documenting the results we&apos;ve driven for our clients. Check back soon.
             </p>
-            <Link href="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-colors shadow-[0_4px_20px_-4px_rgba(37,99,235,0.4)]">
+            <Link href="/start-project" className="inline-flex items-center gap-2 px-7 py-3.5 text-[13px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-colors shadow-[0_4px_20px_-4px_rgba(37,99,235,0.4)]">
               Start Your Project
               <Arrow className="w-4 h-4" />
             </Link>
@@ -848,7 +848,7 @@ function FinalCTA() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  href="/contact"
+                  href="/start-project"
                   className="group inline-flex items-center justify-center gap-2.5 h-[52px] px-8 text-[14px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-all duration-300 shadow-[0_8px_28px_-6px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_36px_-6px_rgba(37,99,235,0.5)]"
                 >
                   Start Your Project

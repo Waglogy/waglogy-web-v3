@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { apiClient } from "@/lib/api/client";
 
 /* ── Scroll reveal ── */
 function useReveal(threshold = 0.1) {
@@ -25,6 +26,34 @@ export default function ReachOut() {
   const headerReveal = useReveal();
   const formReveal = useReveal();
   const infoReveal = useReveal();
+
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (sending) return;
+    setError("");
+    setSending(true);
+    try {
+      await apiClient("/api/v1/contacts", {
+        method: "POST",
+        body: JSON.stringify({
+          fullName: form.name,
+          email: form.email,
+          projectDetails: form.message,
+        }),
+      });
+      setSent(true);
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setError("Couldn't send your message. Please try again or email contact@waglogy.in.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <section
@@ -65,7 +94,7 @@ export default function ReachOut() {
             className={`transition-all duration-[800ms] ease-out ${formReveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
           >
             <div className="rounded-[24px] p-8 sm:p-10 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-5" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label className="block text-[11px] font-bold text-muted dark:text-[#64748B] mb-2 uppercase tracking-[0.1em]">
@@ -73,6 +102,9 @@ export default function ReachOut() {
                     </label>
                     <input
                       type="text"
+                      required
+                      value={form.name}
+                      onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                       className="w-full bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                       placeholder="Your name"
                     />
@@ -83,6 +115,9 @@ export default function ReachOut() {
                     </label>
                     <input
                       type="email"
+                      required
+                      value={form.email}
+                      onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                       className="w-full bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                       placeholder="you@company.com"
                     />
@@ -95,16 +130,31 @@ export default function ReachOut() {
                   </label>
                   <textarea
                     rows={5}
+                    required
+                    value={form.message}
+                    onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                     className="w-full bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all resize-none"
                     placeholder="Tell us about your project, goals, and timeline..."
                   />
                 </div>
 
-                <button className="w-full group inline-flex items-center justify-center gap-2 bg-primary text-white font-bold text-[14px] py-4 rounded-xl hover:bg-primary-dark transition-all shadow-[0_4px_16px_-4px_rgba(37,99,235,0.35)] hover:shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45)]">
-                  Send Message
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
+                {error && (
+                  <p className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-4 py-3 text-[13px] font-medium text-red-600 dark:text-red-400">
+                    {error}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={sending || sent}
+                  className="w-full group inline-flex items-center justify-center gap-2 bg-primary text-white font-bold text-[14px] py-4 rounded-xl hover:bg-primary-dark transition-all shadow-[0_4px_16px_-4px_rgba(37,99,235,0.35)] hover:shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45)] disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  {sent ? "Message sent — thank you!" : sending ? "Sending…" : "Send Message"}
+                  {!sent && !sending && (
+                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                  )}
                 </button>
               </form>
 

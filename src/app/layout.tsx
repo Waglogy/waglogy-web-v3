@@ -4,6 +4,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import ThemeProvider from "@/context/ThemeProvider";
 import JsonLd from "@/components/seo/JsonLd";
+import HashScroll from "@/components/util/HashScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -88,6 +89,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-bg text-body dark:bg-navy dark:text-bg-secondary" suppressHydrationWarning>
         <ThemeProvider>
           <JsonLd />
+          <HashScroll />
           {children}
         </ThemeProvider>
       </body>

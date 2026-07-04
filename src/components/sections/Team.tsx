@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
+import StackBackdrop from "@/components/ui/StackBackdrop";
 
 /* ── Founders ── */
 const founders = [
@@ -21,7 +22,7 @@ const founders = [
   },
   {
     name: "Roshan Chhetri",
-    role: "AI Engineer",
+    role: "Co-Founder & AI Engineer",
     quote: "Automation should make people better — not replace them.",
     image: "/images/roshan.png",
     skills: ["Full Stack Engineer", "LLMs", "AI Agents", "Automation", "Workflows"],
@@ -208,10 +209,11 @@ export default function Team() {
               <div
                 key={founder.name}
                 ref={reveal.ref}
-                className={`transition-all duration-[800ms] ease-out ${reveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+                className={`group relative pt-3 h-full transition-all duration-[800ms] ease-out ${reveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
                 style={{ transitionDelay: `${i * 150}ms` }}
               >
-                <div className="group h-full rounded-[24px] overflow-hidden bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-primary/20 dark:hover:border-primary/20 hover:-translate-y-[5px] hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] transition-all duration-500">
+                <StackBackdrop radius="rounded-[24px]" />
+                <div className="group relative z-10 h-full rounded-[24px] overflow-hidden bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-primary/20 dark:hover:border-primary/20 hover:-translate-y-[5px] hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] transition-all duration-500">
                   {/* Portrait */}
                   <div className="relative h-[320px] sm:h-[300px] md:h-[380px] bg-[#F1F5F9] dark:bg-[#1E293B] overflow-hidden">
                     {founder.image ? (
@@ -325,10 +327,11 @@ export default function Team() {
               <div
                 key={item.num}
                 ref={reveal.ref}
-                className={`transition-all duration-[800ms] ease-out ${reveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+                className={`group relative pt-3 h-full transition-all duration-[800ms] ease-out ${reveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
-                <div className="group relative h-full rounded-[20px] p-7 sm:p-8 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-primary/20 dark:hover:border-primary/20 hover:-translate-y-[5px] hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] transition-all duration-500 overflow-hidden">
+                <StackBackdrop radius="rounded-[20px]" />
+                <div className="group relative z-10 h-full rounded-[20px] p-7 sm:p-8 bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-primary/20 dark:hover:border-primary/20 hover:-translate-y-[5px] hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.08)] dark:hover:shadow-[0_20px_60px_-15px_rgba(37,99,235,0.15)] transition-all duration-500 overflow-hidden">
                   {/* Watermark */}
                   <span className="absolute -top-5 -right-3 text-[8rem] font-black leading-none text-[#F5F7FA] dark:text-[#151e30] select-none pointer-events-none transition-all duration-500 group-hover:text-[#E4E9F0] dark:group-hover:text-[#1e2d48]">
                     {item.num}

@@ -1,7 +1,19 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState, useEffect, useCallback } from "react";
+import WorldMap from "@/components/ui/world-map";
+
+/* ── Mini global-reach map (Gangtok → across India) ── */
+const GANGTOK = { lat: 27.3314, lng: 88.6138 };
+const heroConnections = [
+  { start: GANGTOK, end: { lat: 34.1526, lng: 77.577 } },  // Leh
+  { start: GANGTOK, end: { lat: 26.1445, lng: 91.7362 } }, // Guwahati
+  { start: GANGTOK, end: { lat: 23.7271, lng: 92.7176 } }, // Aizawl
+  { start: GANGTOK, end: { lat: 15.2993, lng: 74.124 } },  // Goa
+  { start: GANGTOK, end: { lat: 8.0883, lng: 77.5385 } },  // Kanyakumari
+];
 
 /* ── Project carousel data ── */
 const heroProjects = [
@@ -152,20 +164,14 @@ function ShowcaseRotator() {
               </div>
             </div>
 
-            {/* Founder */}
-            <div className="bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0]/60 dark:border-[#334155]/60 overflow-hidden flex items-stretch">
-              <div className="flex-1 p-2.5 flex flex-col justify-center">
-                <p className="text-[7px] text-[#475569] dark:text-[#94A3B8] leading-relaxed mb-1.5">Dedicated engineers, designers &amp; strategists building digital products that drive real business results.</p>
-                <p className="text-[6px] font-semibold text-[#2563EB] uppercase tracking-wider">Team Waglogy</p>
+            {/* Global reach — mini map */}
+            <div className="relative bg-[#F8FAFC] dark:bg-[#1E293B] rounded-xl border border-[#E2E8F0]/60 dark:border-[#334155]/60 overflow-hidden flex items-stretch p-2.5">
+              <div className="flex-1 flex flex-col justify-center pr-1">
+                <p className="text-[9px] font-bold text-[#111827] dark:text-white leading-tight">Building from Gangtok.</p>
+                <p className="text-[9px] font-bold text-[#2563EB] leading-tight">Creating for the world.</p>
               </div>
-              <div className="w-[80px] shrink-0 relative">
-                <Image
-                  src="/images/carosel.png"
-                  alt="Bhupesh — Founder"
-                  fill
-                  className="object-cover object-top"
-                  sizes="80px"
-                />
+              <div className="w-[68px] shrink-0 self-center opacity-95">
+                <WorldMap dots={heroConnections} hub={GANGTOK} animate />
               </div>
             </div>
           </div>
@@ -255,15 +261,15 @@ export default function HeroSection() {
 
             {/* Buttons */}
             <div className="hero-fade-up hero-delay-3 flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto mb-7 md:mb-8">
-              <a
-                href="#contact"
+              <Link
+                href="/start-project"
                 className="inline-flex items-center justify-center h-[50px] px-7 text-[14px] font-semibold text-white bg-[#2563EB] rounded-full shadow-[0_8px_24px_rgba(37,99,235,0.18)] hover:bg-[#1D4ED8] hover:shadow-[0_8px_24px_rgba(37,99,235,0.28)] hover:-translate-y-[1px] active:translate-y-0 transition-all duration-[250ms] ease-in-out"
               >
                 Start Your Project
                 <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
-              </a>
+              </Link>
               <a
                 href="#projects"
                 className="inline-flex items-center justify-center h-[50px] px-7 text-[14px] font-semibold text-[#111827] dark:text-white border border-[#E2E8F0] dark:border-[#334155] rounded-full hover:border-[#2563EB] hover:text-[#2563EB] hover:-translate-y-[1px] active:translate-y-0 transition-all duration-[250ms] ease-in-out bg-white/50 dark:bg-[#1E293B]/50 backdrop-blur-sm"

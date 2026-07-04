@@ -135,7 +135,6 @@ export default function Header() {
             </span>
 
           </Link>
-
           {/* Spacer between logo and nav */}
           <div className="hidden md:block w-[44px] shrink-0" />
 
@@ -153,7 +152,7 @@ export default function Header() {
           <div className="flex items-center gap-3 shrink-0">
             <ThemeToggle />
             <Link
-              href="/contact"
+              href="/start-project"
               className="hidden md:inline-flex items-center justify-center text-[13px] font-semibold text-white bg-primary hover:bg-primary-dark h-[48px] px-6 rounded-[9999px] shadow-[0_8px_24px_rgba(37,99,235,0.18)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all duration-[250ms] ease-in-out"
             >
               Start Your Project
@@ -252,7 +251,7 @@ export default function Header() {
         {/* Mobile CTA */}
         <div className="px-5 pt-6">
           <Link
-            href="/contact"
+            href="/start-project"
             onClick={() => setMobileOpen(false)}
             className="block text-center text-[14px] font-semibold text-white bg-primary hover:bg-primary-dark px-5 py-3 rounded-full shadow-[0_8px_24px_rgba(37,99,235,0.18)] transition-all duration-[250ms] ease-in-out"
           >

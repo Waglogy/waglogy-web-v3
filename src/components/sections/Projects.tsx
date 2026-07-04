@@ -456,15 +456,15 @@ export default function Projects() {
             <p className="text-[14px] text-muted dark:text-[#94A3B8] font-medium max-w-md mx-auto mb-8 leading-relaxed">
               We&apos;re putting the finishing touches on our case studies. Check back soon to see the results we&apos;ve driven.
             </p>
-            <a
-              href="#reach-out"
+            <Link
+              href="/start-project"
               className="inline-flex items-center px-7 py-3.5 text-[13px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-colors shadow-[0_4px_20px_-4px_rgba(37,99,235,0.4)]"
             >
               Start Your Project
               <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
               </svg>
-            </a>
+            </Link>
           </div>
         ) : (
           <div className="space-y-10 md:space-y-14">

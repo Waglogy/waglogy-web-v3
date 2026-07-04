@@ -192,6 +192,25 @@ function FilterBar({
 function NewsletterCTA() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+
+  async function handleSubscribe(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim() || subscribing) return;
+    setSubscribing(true);
+    try {
+      await apiClient("/api/v1/subscribers", {
+        method: "POST",
+        body: JSON.stringify({ email: email.trim(), source: "insights" }),
+      });
+    } catch {
+      /* non-blocking — still acknowledge */
+    } finally {
+      setSubscribing(false);
+      setSubscribed(true);
+      setEmail("");
+    }
+  }
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 md:px-8 py-20 md:py-28">
@@ -232,10 +251,7 @@ function NewsletterCTA() {
             </p>
           ) : (
             <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (email.trim()) setSubscribed(true);
-              }}
+              onSubmit={handleSubscribe}
               className="mx-auto mt-8 flex w-full max-w-md flex-col gap-3 sm:flex-row"
             >
               <input
@@ -248,9 +264,10 @@ function NewsletterCTA() {
               />
               <button
                 type="submit"
-                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-bold text-white transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5"
+                disabled={subscribing}
+                className="group inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-bold text-white transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Subscribe
+                {subscribing ? "Subscribing…" : "Subscribe"}
                 <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>

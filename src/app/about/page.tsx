@@ -615,7 +615,7 @@ const team = [
   },
   {
     name: "Roshan Chhetri",
-    role: "AI Engineer",
+    role: "Co-Founder / AI Engineer",
     philosophy: "Automation should make people better, not replace them.",
     image: "/images/roshan.png",
     skills: ["LLMs", "AI Agents", "Automation", "Python"],
@@ -927,7 +927,7 @@ function FinalCTA() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
-                  href="/#contact"
+                  href="/start-project"
                   className="group inline-flex items-center justify-center gap-2.5 h-[52px] px-8 text-[14px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-all duration-300 shadow-[0_8px_28px_-6px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_36px_-6px_rgba(37,99,235,0.5)]"
                 >
                   Start Your Project

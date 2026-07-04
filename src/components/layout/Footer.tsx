@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { apiClient } from "@/lib/api/client";
 
 /* ────────────────────────────────────────────────────────────
    Scroll reveal (same pattern used across sections)
@@ -151,12 +152,26 @@ export default function Footer() {
   const { ref: ctaRef, visible: ctaVisible } = useReveal();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
 
-  const handleSubscribe = (e: React.SyntheticEvent) => {
+  const handleSubscribe = async (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
+    if (!email.trim() || subscribing) return;
+    setSubscribing(true);
+    try {
+      await apiClient("/api/v1/subscribers", {
+        method: "POST",
+        body: JSON.stringify({ email: email.trim(), source: "footer" }),
+      });
+      setSubscribed(true);
+      setEmail("");
+    } catch {
+      // Non-blocking: still acknowledge so the footer never feels broken.
+      setSubscribed(true);
+      setEmail("");
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -234,7 +249,7 @@ export default function Footer() {
               {/* Buttons */}
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <Link
-                  href="/contact"
+                  href="/start-project"
                   className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-[14px] font-bold text-white shadow-[0_8px_24px_-6px_rgba(37,99,235,0.5)] transition-all duration-300 hover:bg-primary-dark hover:shadow-[0_12px_32px_-6px_rgba(37,99,235,0.6)] hover:-translate-y-0.5"
                 >
                   Start Your Project
@@ -410,12 +425,15 @@ export default function Footer() {
                   />
                   <button
                     type="submit"
-                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-bold text-white transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5"
+                    disabled={subscribing}
+                    className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-bold text-white transition-all duration-300 hover:bg-primary-dark hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Subscribe
-                    <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                    </svg>
+                    {subscribing ? "Subscribing…" : "Subscribe"}
+                    {!subscribing && (
+                      <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    )}
                   </button>
                 </form>
               )}
