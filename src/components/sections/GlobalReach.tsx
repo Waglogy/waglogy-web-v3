@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import WorldMap from "@/components/ui/world-map";
+import dynamic from "next/dynamic";
+
+// Lazy-load the dotted-map so its library isn't in the initial homepage bundle.
+const WorldMap = dynamic(() => import("@/components/ui/world-map"), { ssr: false });
 
 /* ── Scroll reveal ── */
 function useReveal(threshold = 0.2) {

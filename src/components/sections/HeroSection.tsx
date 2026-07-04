@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRef, useState, useEffect, useCallback } from "react";
-import WorldMap from "@/components/ui/world-map";
+
+// Lazy-load the dotted-map (heavy ~dotted-map lib) so it stays out of the
+// initial JS bundle — it hydrates client-side after the hero paints.
+const WorldMap = dynamic(() => import("@/components/ui/world-map"), { ssr: false });
 
 /* ── Mini global-reach map (Gangtok → across India) ── */
 const GANGTOK = { lat: 27.3314, lng: 88.6138 };

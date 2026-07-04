@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
+    // Serve modern formats (AVIF first, WebP fallback) — smaller than JP/PNG.
+    formats: ["image/avif", "image/webp"],
+    // Cache optimized images for 30 days.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },
     ],
