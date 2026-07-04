@@ -244,7 +244,7 @@ export default function ProjectDetailPage({
             <p className="text-primary-100 font-medium mb-8 max-w-xl mx-auto">
               Let&apos;s discuss how we can build something that drives real growth for your business.
             </p>
-            <Link href="/#reach-out" className="inline-flex items-center px-8 py-4 text-base font-bold text-primary-600 bg-white rounded-full hover:bg-primary-200 hover:text-white transition-colors">
+            <Link href="/start-project" className="inline-flex items-center px-8 py-4 text-base font-bold text-primary-600 bg-white rounded-full hover:bg-primary-200 hover:text-white transition-colors">
               Start Your Project →
             </Link>
           </div>

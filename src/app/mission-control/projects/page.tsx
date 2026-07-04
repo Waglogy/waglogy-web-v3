@@ -157,6 +157,18 @@ export default function ProjectsDashboard() {
             >
               Insights
             </button>
+            <button
+              onClick={() => router.push("/mission-control/contacts")}
+              className="text-sm font-bold text-neutral-300 dark:text-neutral-200 hover:text-primary-200 transition-colors"
+            >
+              Contacts
+            </button>
+            <button
+              onClick={() => router.push("/mission-control/subscribers")}
+              className="text-sm font-bold text-neutral-300 dark:text-neutral-200 hover:text-primary-200 transition-colors"
+            >
+              Subscribers
+            </button>
             <span className="text-sm text-neutral-300 dark:text-neutral-200 font-medium">
               {user.name}
             </span>

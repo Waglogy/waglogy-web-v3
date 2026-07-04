@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Projects — Website Development Case Studies",
+  title: "Projects & Case Studies — Real Problems, Real Impact",
   description:
-    "Explore Waglogy's portfolio of website development, AI automation, and SaaS projects. See real results we've driven for businesses across Northeast India, Sikkim, and beyond.",
+    "Explore how Waglogy turns business challenges into reliable software — websites, mobile apps, custom platforms, and AI solutions. Real problems, real solutions, measurable results across Sikkim, Northeast India, and beyond.",
   keywords: [
     "website development portfolio",
     "web development case studies",

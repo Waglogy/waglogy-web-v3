@@ -3,7 +3,12 @@ import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import Services from "@/components/sections/Services";
 import Projects from "@/components/sections/Projects";
-import Vision from "@/components/sections/Vision";
+import Process from "@/components/sections/Process";
+import Team from "@/components/sections/Team";
+import GlobalReach from "@/components/sections/GlobalReach";
+import Testimonials from "@/components/sections/Testimonials";
+import TechStack from "@/components/sections/TechStack";
+import FAQ from "@/components/sections/FAQ";
 import ReachOut from "@/components/sections/ReachOut";
 import type { Metadata } from "next";
 
@@ -43,7 +48,12 @@ export default function Home() {
         <HeroSection />
         <Projects />
         <Services />
-        <Vision />
+        <Process />
+        <Team />
+        <GlobalReach />
+        <Testimonials />
+        <TechStack />
+        <FAQ />
         <ReachOut />
       </main>
       <Footer />
