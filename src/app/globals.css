@@ -10,11 +10,34 @@
   --color-primary-light: #60A5FA;
   --color-primary-dark: #1D4ED8;
 
+  /* Primary numbered scale (used by admin / mission-control screens) */
+  --color-primary-50: #EFF6FF;
+  --color-primary-100: #DBEAFE;
+  --color-primary-200: #2563EB; /* brand blue — main action color */
+  --color-primary-300: #1D4ED8; /* hover / pressed */
+  --color-primary-500: #3B82F6;
+  --color-primary-600: #1E40AF;
+
+  /* Neutral scale — mapped to the slate/navy design family */
+  --color-neutral-50: #F8FAFC;
+  --color-neutral-100: #E2E8F0;
+  --color-neutral-200: #CBD5E1;
+  --color-neutral-300: #64748B;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #334155;
+  --color-neutral-600: #0F172A;
+
   /* Navy */
   --color-navy: #0F172A;
 
   /* Accent / Light Blue */
   --color-accent: #60A5FA;
+
+  /* Accent numbered scale (used by admin / mission-control screens) */
+  --color-accent-50: #EFF6FF;
+  --color-accent-200: #3B82F6; /* secondary action — legible with white text */
+  --color-accent-300: #2563EB; /* hover / pressed */
+  --color-accent-600: #1E40AF;
 
   /* Backgrounds */
   --color-bg: #FFFFFF;
@@ -63,6 +86,61 @@
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
+}
+
+/* ── Hide scrollbar (horizontal filter rows) ── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Skeleton shimmer (loading cards) ── */
+.skeleton-shimmer {
+  background: linear-gradient(
+    100deg,
+    rgba(148, 163, 184, 0.10) 30%,
+    rgba(148, 163, 184, 0.22) 50%,
+    rgba(148, 163, 184, 0.10) 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Footer CTA — slow-drifting gradient aurora ── */
+.footer-aurora {
+  animation: footer-aurora 18s ease-in-out infinite;
+}
+@keyframes footer-aurora {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.75; }
+  50%      { transform: translate(3%, -4%) scale(1.1); opacity: 1; }
+}
+
+/* ── Footer CTA — floating decorative chips (AI nodes / code / cloud) ── */
+.footer-drift {
+  animation: footer-drift 9s ease-in-out infinite;
+}
+.footer-drift-slow {
+  animation: footer-drift 13s ease-in-out infinite;
+}
+@keyframes footer-drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-16px) rotate(2deg); }
+}
+
+/* ── Footer — pulsing AI node ── */
+.footer-node {
+  animation: footer-node 3.2s ease-in-out infinite;
+}
+@keyframes footer-node {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.18); }
 }
 
 /* ── World map connection lines (whole line flows slowly outward) ── */

@@ -10,6 +10,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
+  { href: "/insights", label: "Insights" },
   { href: "/about", label: "About" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
@@ -110,19 +111,29 @@ export default function Header() {
             scrolled ? "h-[64px]" : ""
           }`}
         >
-          {/* Logo — brand mark */}
-          <Link href="/" className="flex items-center shrink-0" aria-label="Waglogy — Home">
-            <Image
-              src="/images/loo.png"
-              alt="Waglogy"
-
-              width={72}
-              height={44}
-              priority
-              className={`w-auto transition-all duration-[250ms] ease-in-out ${
-                scrolled ? "h-8 md:h-9" : "h-9 md:h-11"
+          {/* Logo — icon mark + wordmark (Inter) */}
+          <Link href="/" className="group flex items-center gap-2.5 shrink-0" aria-label="Waglogy — Home">
+            <span className="flex items-center justify-center rounded-full transition-all duration-[250ms] ease-in-out dark:bg-white dark:ring-1 dark:ring-white/80 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]">
+              <Image
+                src="/images/icon.png"
+                alt=""
+                width={44}
+                height={44}
+                priority
+                className={`w-auto transition-all duration-[250ms] ease-in-out group-hover:scale-105 ${
+                  scrolled ? "h-7 md:h-8" : "h-8 md:h-9"
+                }`}
+              />
+            </span>
+            <span
+              className={`font-extrabold tracking-[-0.02em] leading-none transition-all duration-[250ms] ease-in-out ${
+                scrolled ? "text-[19px] md:text-[21px]" : "text-[21px] md:text-[23px]"
               }`}
-            />
+            >
+              <span className="text-navy dark:text-white">Wag</span>
+              <span className="text-primary">logy</span>
+            </span>
+
           </Link>
 
           {/* Spacer between logo and nav */}
