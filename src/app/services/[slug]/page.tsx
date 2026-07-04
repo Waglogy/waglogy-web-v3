@@ -1,6 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import JsonLdScript from "@/components/seo/JsonLdScript";
+import { serviceSchema, breadcrumbSchema, faqPageSchema } from "@/lib/seo/schema";
+import { siteConfig } from "@/config/site";
 
 interface ServiceData {
   num: string;
@@ -655,6 +659,40 @@ const allServices = [
   { slug: "ui-ux", title: "UI / UX", num: "08" },
 ];
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = servicesData[slug];
+
+  if (!service) {
+    return { title: "Service Not Found", robots: { index: false, follow: true } };
+  }
+
+  const title = `${service.title} — Waglogy`;
+  const description = `${service.tagline} ${service.description}`.slice(0, 300);
+  const canonical = `${siteConfig.url}/services/${slug}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: "website",
+    },
+  };
+}
+
+// Pre-render every known service page as static HTML (best for SEO + AI crawlers).
+export function generateStaticParams() {
+  return Object.keys(servicesData).map((slug) => ({ slug }));
+}
+
 export default async function ServiceDetailPage({
   params,
 }: {
@@ -691,8 +729,21 @@ export default async function ServiceDetailPage({
   const otherServices = allServices.filter((s) => s.slug !== slug);
   const accentColor = service.color === "accent" ? "accent" : "primary";
 
+  const schema = [
+    serviceSchema({ name: service.title, description: service.description, slug }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+      { name: service.title, path: `/services/${slug}` },
+    ]),
+    ...(service.faqs?.length
+      ? [faqPageSchema(service.faqs.map((f) => ({ question: f.q, answer: f.a })))]
+      : []),
+  ];
+
   return (
     <>
+      <JsonLdScript schema={schema} />
       <Header />
       <main className="pt-20">
         {/* Hero */}

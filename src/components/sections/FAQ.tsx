@@ -1,42 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-
-/* ── FAQ data ── */
-const faqs = [
-  {
-    question: "How long does a typical project take?",
-    answer: "Most projects take 2–8 weeks depending on complexity. A landing page might take 1–2 weeks, while a full SaaS product could take 6–8 weeks. We'll give you a clear timeline before we start.",
-  },
-  {
-    question: "How much does it cost to build a website or app?",
-    answer: "Every project is different. A business website typically starts around ₹25,000, while custom software and AI solutions are scoped individually. We'll provide a transparent quote after understanding your requirements — no hidden fees.",
-  },
-  {
-    question: "Do you work with startups or only established businesses?",
-    answer: "Both. We've helped first-time founders launch their MVP and worked with established companies to modernize their systems. If you have a clear problem to solve, we can help.",
-  },
-  {
-    question: "Will I communicate directly with the developers?",
-    answer: "Yes — always. There are no account managers or middlemen at Waglogy. You'll work directly with the engineers and designers building your product.",
-  },
-  {
-    question: "Do you provide support after launch?",
-    answer: "Absolutely. We don't disappear after deployment. We offer ongoing maintenance, performance monitoring, feature updates, and AI improvements. Most of our clients stay with us long-term.",
-  },
-  {
-    question: "Can you integrate AI into my existing product?",
-    answer: "Yes. We can add AI-powered features like chatbots, document processing, smart automation, and predictive analytics to your existing software — without rebuilding everything from scratch.",
-  },
-  {
-    question: "What technologies do you use?",
-    answer: "We primarily work with React, Next.js, Node.js, PostgreSQL, MongoDB, AWS, and OpenAI. But we choose the stack based on what your project actually needs — not what's trending.",
-  },
-  {
-    question: "Do you outsource any work?",
-    answer: "Never. Every line of code is written by our in-house team. No freelancers, no outsourcing, no offshore handoffs. 100% built by the people you meet.",
-  },
-];
+import { homepageFaqs as faqs } from "@/lib/seo/faqs";
 
 /* ── Scroll reveal ── */
 function useReveal(threshold = 0.1) {
