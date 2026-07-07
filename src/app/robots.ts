@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
  * Overviews, etc.) to crawl and cite Waglogy, so their bots are explicitly
  * allowed. Only private/admin and utility routes are disallowed for everyone.
  */
-const disallow = ["/mission-control/", "/start-project"];
+const disallow = ["/mission-control/"];
 
 // AI + generative-engine crawlers we explicitly welcome.
 const aiCrawlers = [

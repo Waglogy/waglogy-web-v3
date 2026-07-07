@@ -340,10 +340,10 @@ export default function Footer() {
               <ul className="mt-5 space-y-3">
                 <li>
                   <a
-                    href="mailto:contact@waglogy.in"
+                    href="mailto:hello@waglogy.com"
                     className="text-[13.5px] font-medium text-primary dark:text-primary-light hover:underline"
                   >
-                    contact@waglogy.in
+                    hello@waglogy.com
                   </a>
                 </li>
                 <li className="text-[13.5px] text-body dark:text-[#94A3B8]">Gangtok, Sikkim</li>

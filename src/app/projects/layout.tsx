@@ -13,6 +13,9 @@ export const metadata: Metadata = {
     "AI automation projects",
     "SaaS development case studies",
   ],
+  alternates: {
+    canonical: "https://waglogy.com/projects",
+  },
   openGraph: {
     title: "Our Projects — Waglogy LLP",
     description:

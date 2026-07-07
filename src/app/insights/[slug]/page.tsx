@@ -213,7 +213,7 @@ export default async function InsightDetailPage({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={heroImg}
-                alt={insight.title}
+                alt={insight.heroImageAltText ?? insight.imageAltText ?? insight.title}
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>

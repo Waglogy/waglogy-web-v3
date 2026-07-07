@@ -79,7 +79,7 @@ export default function StartProjectPage() {
       });
       setSent(true);
     } catch {
-      setError("Something went wrong sending your message. Please try again or email contact@waglogy.in.");
+      setError("Something went wrong sending your message. Please try again or email hello@waglogy.com.");
     } finally {
       setSending(false);
     }

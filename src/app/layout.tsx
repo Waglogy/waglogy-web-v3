@@ -68,8 +68,8 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    // Add your Google Search Console verification code here
-    // google: "your-verification-code",
+    // Set siteConfig.googleSiteVerification to enable; "" omits the tag.
+    google: siteConfig.googleSiteVerification || undefined,
   },
   other: {
     "geo.region": "IN-SK",

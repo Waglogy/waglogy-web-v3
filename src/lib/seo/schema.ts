@@ -288,3 +288,39 @@ export function articleSchema(opts: {
     mainEntityOfPage: { "@type": "WebPage", "@id": `${ORG_URL}/insights/${opts.slug}` },
   };
 }
+
+export function projectSchema(opts: {
+  title: string;
+  description: string;
+  slug: string;
+  image?: string;
+  tag?: string;
+  client?: string;
+  techStack?: string[];
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const url = `${ORG_URL}/projects/${opts.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: opts.title,
+    headline: opts.title,
+    description: opts.description,
+    url,
+    ...(opts.image ? { image: opts.image } : {}),
+    ...(opts.tag ? { genre: opts.tag } : {}),
+    ...(opts.techStack?.length ? { keywords: opts.techStack.join(", ") } : {}),
+    ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
+    ...(opts.dateModified || opts.datePublished
+      ? { dateModified: opts.dateModified || opts.datePublished }
+      : {}),
+    creator: { "@id": ORG_ID },
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    ...(opts.client
+      ? { about: { "@type": "Organization", name: opts.client } }
+      : {}),
+  };
+}

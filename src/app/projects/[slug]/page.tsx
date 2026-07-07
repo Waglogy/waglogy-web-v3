@@ -12,6 +12,9 @@ interface Project {
   title: string;
   tag: string;
   heroImage: string;
+  heroImageAlt?: string;
+  heroImageAltText?: string;
+  imageAltText?: string;
   client: string;
   timeline: string;
   year: string;
@@ -90,7 +93,7 @@ export default function ProjectDetailPage({
         {/* Hero */}
         {project.heroImage ? (
           <section className="relative h-[50vh] md:h-[60vh] w-full">
-            <Image src={project.heroImage} alt={project.title} fill className="object-cover" priority sizes="100vw" />
+            <Image src={project.heroImage} alt={project.heroImageAltText ?? project.heroImageAlt ?? project.title} fill className="object-cover" priority sizes="100vw" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
             <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12 max-w-7xl mx-auto">
               <Link href="/#projects" className="text-sm font-bold text-white/60 hover:text-white transition-colors mb-4 inline-flex items-center gap-2">← Back to Projects</Link>

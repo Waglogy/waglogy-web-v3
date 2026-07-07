@@ -392,7 +392,7 @@ export default function HeroSection() {
                 >
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.tag} project by Waglogy`}
                     fill
                     loading={i === 0 ? "eager" : "lazy"}
                     priority={i === 0}

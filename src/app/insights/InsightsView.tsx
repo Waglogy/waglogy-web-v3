@@ -89,7 +89,7 @@ function FeaturedArticle({ insight }: { insight: Insight }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={insight.heroImage || insight.image}
-              alt={insight.title}
+              alt={insight.heroImageAltText ?? insight.imageAltText ?? insight.title}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.04]"
             />
           ) : (

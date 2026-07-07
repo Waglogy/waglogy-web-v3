@@ -735,7 +735,7 @@ function NoOpeningsModal({ open, onClose }: { open: boolean; onClose: () => void
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
-            href="mailto:contact@waglogy.in?subject=Open Application — Waglogy Careers"
+            href="mailto:hello@waglogy.com?subject=Open Application — Waglogy Careers"
             className="group inline-flex items-center justify-center gap-2 h-[48px] w-full sm:w-auto px-7 text-[13px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-all duration-300 shadow-[0_4px_16px_-4px_rgba(37,99,235,0.35)] hover:shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45)]"
           >
             Send Your Profile
@@ -968,14 +968,14 @@ function FinalCTA() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
-                  href="mailto:contact@waglogy.in?subject=Joining Waglogy"
+                  href="mailto:hello@waglogy.com?subject=Joining Waglogy"
                   className="group inline-flex items-center justify-center gap-2.5 h-[52px] px-8 text-[14px] font-bold text-white bg-primary rounded-full hover:bg-primary-dark transition-all duration-300 shadow-[0_8px_28px_-6px_rgba(37,99,235,0.45)] hover:shadow-[0_12px_36px_-6px_rgba(37,99,235,0.5)]"
                 >
                   Join Waglogy
                   <Arrow className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
                 </a>
                 <a
-                  href="mailto:contact@waglogy.in?subject=Resume — Waglogy Careers"
+                  href="mailto:hello@waglogy.com?subject=Resume — Waglogy Careers"
                   className="group inline-flex items-center justify-center gap-2 h-[52px] px-8 text-[14px] font-bold text-[#111827] dark:text-white border border-[#E2E8F0] dark:border-[#334155] rounded-full bg-white/60 dark:bg-[#1E293B]/60 backdrop-blur-sm hover:border-primary hover:text-primary transition-all duration-300"
                 >
                   Send Resume

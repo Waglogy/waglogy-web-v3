@@ -17,6 +17,8 @@ interface Project {
   metric: string;
   metricLabel: string;
   image: string;
+  imageAlt?: string;
+  imageAltText?: string;
   color: "primary" | "accent";
   techStack?: string[];
 }
@@ -427,7 +429,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {project.image ? (
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={project.imageAltText ?? project.imageAlt ?? project.title}
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -76,7 +76,7 @@ export default function InsightCard({ insight, index = 0 }: { insight: Insight; 
     >
       {/* Image */}
       <div className="relative aspect-[16/10] overflow-hidden">
-        <CardImage src={insight.image} alt={insight.title} />
+        <CardImage src={insight.image} alt={insight.imageAltText ?? insight.imageAlt ?? insight.title} />
         <div className="absolute left-3 top-3 z-10">
           <span className="rounded-full bg-white/90 dark:bg-[#0F172A]/85 px-1 py-1 backdrop-blur">
             <CategoryBadge category={insight.category} />

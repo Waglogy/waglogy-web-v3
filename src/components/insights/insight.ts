@@ -18,7 +18,11 @@ export interface Insight {
   excerpt?: string;
   date: string;
   image?: string;
+  imageAlt?: string;
+  imageAltText?: string;
   heroImage?: string;
+  heroImageAlt?: string;
+  heroImageAltText?: string;
   featured?: boolean;
   author?: InsightAuthor;
   readTime?: string;

@@ -49,7 +49,7 @@ export default function ReachOut() {
       setSent(true);
       setForm({ name: "", email: "", message: "" });
     } catch {
-      setError("Couldn't send your message. Please try again or email contact@waglogy.in.");
+      setError("Couldn't send your message. Please try again or email hello@waglogy.com.");
     } finally {
       setSending(false);
     }
@@ -210,7 +210,7 @@ export default function ReachOut() {
               <div className="rounded-[16px] p-5 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
                 <p className="text-[10px] font-bold text-muted dark:text-[#64748B] uppercase tracking-[0.12em] mb-2">Contact</p>
                 <p className="text-[13px] font-medium text-[#111827] dark:text-white">+91 97338 14168</p>
-                <p className="text-[13px] font-medium text-primary mt-1">contact@waglogy.in</p>
+                <p className="text-[13px] font-medium text-primary mt-1">hello@waglogy.com</p>
               </div>
             </div>
 

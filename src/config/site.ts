@@ -5,6 +5,9 @@ export const siteConfig = {
     "Waglogy LLP is a leading website developer and software company based in Gangtok, Sikkim. We build websites, web apps, AI automation, and SaaS products for startups and businesses across Northeast India and beyond.",
   url: "https://waglogy.com",
   ogImage: "https://waglogy.com/images/og-image.jpg",
+  // Optional: paste the Google Search Console HTML-tag code here to verify.
+  // Leave "" and the verification <meta> is simply omitted (site still indexes).
+  googleSiteVerification: "",
   authors: [
     { name: "Roshan Chhetri" },
     { name: "Bhupesh Sharma" },
@@ -48,7 +51,7 @@ export const siteConfig = {
   },
   contact: {
     phone: "+919733814168",
-    email: "contact@waglogy.in",
+    email: "hello@waglogy.com",
   },
   social: {
     facebook: "https://www.facebook.com/profile.php?id=100088111282938",
