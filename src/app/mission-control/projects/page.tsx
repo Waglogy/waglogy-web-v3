@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/context/AuthProvider";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api/client";
+import MissionControlShell from "../_components/MissionControlShell";
 
 interface Project {
   _id: string;
@@ -21,7 +22,7 @@ interface Project {
 }
 
 export default function ProjectsDashboard() {
-  const { user, token, isLoading, logout } = useAuth();
+  const { user, token, isLoading } = useAuth();
   const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
@@ -138,51 +139,7 @@ export default function ProjectsDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-600">
-      {/* Top Bar */}
-      <header className="bg-white dark:bg-neutral-500 border-b border-neutral-100 dark:border-neutral-500 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <h1 className="text-lg font-black text-neutral-600 dark:text-white">
-              Mission Control
-            </h1>
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-200 dark:text-neutral-200 bg-neutral-50 dark:bg-neutral-600 px-3 py-1 rounded-full">
-              Projects
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => router.push("/mission-control/insights")}
-              className="text-sm font-bold text-neutral-300 dark:text-neutral-200 hover:text-primary-200 transition-colors"
-            >
-              Insights
-            </button>
-            <button
-              onClick={() => router.push("/mission-control/contacts")}
-              className="text-sm font-bold text-neutral-300 dark:text-neutral-200 hover:text-primary-200 transition-colors"
-            >
-              Contacts
-            </button>
-            <button
-              onClick={() => router.push("/mission-control/subscribers")}
-              className="text-sm font-bold text-neutral-300 dark:text-neutral-200 hover:text-primary-200 transition-colors"
-            >
-              Subscribers
-            </button>
-            <span className="text-sm text-neutral-300 dark:text-neutral-200 font-medium">
-              {user.name}
-            </span>
-            <button
-              onClick={logout}
-              className="text-sm font-bold text-neutral-400 dark:text-neutral-200 hover:text-red-500 dark:hover:text-red-400 transition-colors"
-            >
-              Sign Out
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-6 py-8">
+    <MissionControlShell>
         {/* Toast Message */}
         {message && (
           <div
@@ -382,7 +339,6 @@ export default function ProjectsDashboard() {
             ))}
           </div>
         )}
-      </main>
-    </div>
+    </MissionControlShell>
   );
 }
