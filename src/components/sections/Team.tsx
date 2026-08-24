@@ -109,7 +109,7 @@ function useCountUp(target: number, visible: boolean) {
 export default function Team() {
   const headerReveal = useReveal();
   const heroReveal = useReveal();
-  const manifestoReveal = useReveal();
+  // const manifestoReveal = useReveal(); // manifesto section commented out
   const statsReveal = useReveal();
   const philHeaderReveal = useReveal();
   const quoteReveal = useReveal();
@@ -156,10 +156,10 @@ export default function Team() {
 
             <div className="relative rounded-[28px] overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#1E293B]">
               <Image
-                src="/images/team.jpeg"
+                src="/images/team.png"
                 alt="The Waglogy Team"
                 width={1000}
-                height={670}
+                height={1333}
                 className="w-full h-auto object-cover"
                 sizes="(max-width: 1024px) 100vw, 1000px"
                 priority
@@ -185,6 +185,7 @@ export default function Team() {
         {/* ══════════════════════════════════
             Manifesto — the promise
             ══════════════════════════════════ */}
+        {/* Commented out per request
         <div
           ref={manifestoReveal.ref}
           className={`text-center mb-20 md:mb-28 max-w-2xl mx-auto transition-all duration-[800ms] ease-out ${manifestoReveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
@@ -198,10 +199,13 @@ export default function Team() {
             You&apos;ll work directly with the people building your product.
           </p>
         </div>
+        */}
 
         {/* ══════════════════════════════════
             Founder Cards — 3-col, large
+            Commented out per request
             ══════════════════════════════════ */}
+        {false && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8 mb-20 md:mb-28">
           {founders.map((founder, i) => {
             const reveal = useReveal();
@@ -264,6 +268,7 @@ export default function Team() {
             );
           })}
         </div>
+        )}
 
         {/* ══════════════════════════════════
             Direct collaboration promise
