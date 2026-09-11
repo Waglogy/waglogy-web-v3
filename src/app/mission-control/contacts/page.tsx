@@ -15,6 +15,7 @@ interface Contact {
   budgetRange: string;
   projectDetails: string;
   status: "new" | "in-progress" | "contacted" | "qualified" | "closed";
+  attribution?: { landingPage?: string; submissionPage?: string; referrerHost?: string };
   ipAddress?: string;
   createdAt: string;
 }
@@ -232,6 +233,11 @@ export default function ContactsDashboard() {
                 {/* Project details */}
                 <p className="mt-4 text-[13px] leading-relaxed text-neutral-400 dark:text-neutral-200 whitespace-pre-wrap bg-neutral-50 dark:bg-neutral-600 rounded-xl p-4 border border-neutral-100 dark:border-neutral-500">
                   {c.projectDetails}
+                  {c.attribution && (
+                    <span className="block mt-3 text-xs">
+                      Entry page: {c.attribution.landingPage || "Unknown"} · Submitted from: {c.attribution.submissionPage || "Unknown"} · Referrer: {c.attribution.referrerHost || "Direct / unavailable"}
+                    </span>
+                  )}
                 </p>
 
                 {/* Actions */}

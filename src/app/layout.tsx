@@ -5,6 +5,7 @@ import "./globals.css";
 import { siteConfig } from "@/config/site";
 import ThemeProvider from "@/context/ThemeProvider";
 import JsonLd from "@/components/seo/JsonLd";
+import EnquiryTracking from "@/components/util/EnquiryTracking";
 import HashScroll from "@/components/util/HashScroll";
 
 const GTM_ID = "GTM-T5RFL63F";
@@ -95,6 +96,7 @@ export default function RootLayout({
         <ThemeProvider>
           <JsonLd />
           <HashScroll />
+          <EnquiryTracking />
           {children}
         </ThemeProvider>
       </body>

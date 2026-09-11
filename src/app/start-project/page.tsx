@@ -1,5 +1,7 @@
 "use client";
 
+import { getEnquiryAttribution, recordEnquiry } from "@/lib/analytics/enquiries";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -69,6 +71,7 @@ export default function StartProjectPage() {
       await apiClient("/api/v1/contacts", {
         method: "POST",
         body: JSON.stringify({
+          attribution: getEnquiryAttribution(),
           fullName: form.name,
           email: form.email,
           phone: form.phone,
@@ -77,6 +80,7 @@ export default function StartProjectPage() {
           projectDetails,
         }),
       });
+      recordEnquiry();
       setSent(true);
     } catch {
       setError("Something went wrong sending your message. Please try again or email hello@waglogy.com.");

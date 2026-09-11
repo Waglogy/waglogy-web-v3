@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -21,10 +22,10 @@ interface ServiceData {
 const servicesData: Record<string, ServiceData> = {
   "web-development": {
     num: "01",
-    title: "Web Development",
-    tagline: "High-performance, scalable web platforms.",
+    title: "Website Development in Gangtok, Sikkim",
+    tagline: "Websites for businesses across Sikkim.",
     description:
-      "We build websites and web applications that load fast, rank well, and convert visitors into customers. Every project is built mobile-first with SEO baked in from day one — not bolted on as an afterthought.",
+      "Based in Gangtok, Waglogy designs and develops websites for businesses across Sikkim. From company websites to travel booking platforms and online stores, we help customers understand your services and get in touch with your team.",
     features: [
       {
         title: "Server-Side Rendering",
@@ -665,14 +666,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = servicesData[slug];
+  const service = Object.hasOwn(servicesData, slug) ? servicesData[slug] : undefined;
 
   if (!service) {
-    return { title: "Service Not Found", robots: { index: false, follow: true } };
+    notFound();
   }
 
-  const title = `${service.title} — Waglogy`;
-  const description = `${service.tagline} ${service.description}`.slice(0, 300);
+  const title = service.title;
+  const description = slug === "web-development"
+    ? "Website design and development in Gangtok, Sikkim. Waglogy builds business websites, online stores and booking platforms. Discuss your project with our team."
+    : `${service.tagline} ${service.description}`.slice(0, 300);
   const canonical = `${siteConfig.url}/services/${slug}`;
 
   return {
@@ -699,32 +702,9 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = servicesData[slug];
+  const service = Object.hasOwn(servicesData, slug) ? servicesData[slug] : undefined;
 
-  if (!service) {
-    return (
-      <>
-        <Header />
-        <main className="pt-28 pb-20 min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-4xl font-black text-neutral-600 dark:text-white mb-4">
-              Service Not Found
-            </h1>
-            <p className="text-neutral-300 dark:text-neutral-200 mb-8">
-              The service you&apos;re looking for doesn&apos;t exist.
-            </p>
-            <Link
-              href="/#services"
-              className="text-primary-200 font-bold hover:text-primary-300 transition-colors"
-            >
-              ← Back to Services
-            </Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  if (!service) notFound();
 
   const otherServices = allServices.filter((s) => s.slug !== slug);
   const accentColor = service.color === "accent" ? "accent" : "primary";

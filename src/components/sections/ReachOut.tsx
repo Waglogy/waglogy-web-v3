@@ -1,5 +1,7 @@
 "use client";
 
+import { getEnquiryAttribution, recordEnquiry } from "@/lib/analytics/enquiries";
+
 import { useEffect, useState, useRef } from "react";
 import { apiClient } from "@/lib/api/client";
 
@@ -41,11 +43,13 @@ export default function ReachOut() {
       await apiClient("/api/v1/contacts", {
         method: "POST",
         body: JSON.stringify({
+          attribution: getEnquiryAttribution(),
           fullName: form.name,
           email: form.email,
           projectDetails: form.message,
         }),
       });
+      recordEnquiry();
       setSent(true);
       setForm({ name: "", email: "", message: "" });
     } catch {

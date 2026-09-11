@@ -1,5 +1,7 @@
 "use client";
 
+import { getEnquiryAttribution, recordEnquiry } from "@/lib/analytics/enquiries";
+
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useEffect, useState, useRef, useCallback } from "react";
@@ -215,6 +217,7 @@ function ContactForm() {
       await apiClient("/api/v1/contacts", {
         method: "POST",
         body: JSON.stringify({
+          attribution: getEnquiryAttribution(),
           fullName: form.name,
           email: form.email,
           phone: form.phone || undefined,
@@ -223,6 +226,7 @@ function ContactForm() {
           projectDetails,
         }),
       });
+      recordEnquiry();
       setSent(true);
     } catch {
       setError("Couldn't send your message. Please try again or email hello@waglogy.com.");
