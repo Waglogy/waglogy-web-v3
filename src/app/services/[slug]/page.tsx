@@ -12,6 +12,11 @@ interface ServiceData {
   title: string;
   tagline: string;
   description: string;
+  // Optional plain-language packages, shown for services where they help buyers
+  // choose (currently website development). Prices/timelines are intentionally
+  // NOT hard-coded here — they are quoted per project until the owner confirms
+  // published figures. See the TODO on the web-development packages below.
+  packages?: { name: string; summary: string; includes: string[]; note: string }[];
   features: { title: string; text: string }[];
   process: { step: string; title: string; text: string }[];
   techStack: string[];
@@ -26,6 +31,56 @@ const servicesData: Record<string, ServiceData> = {
     tagline: "Websites for businesses across Sikkim.",
     description:
       "Based in Gangtok, Waglogy designs and develops websites for businesses across Sikkim. From company websites to travel booking platforms and online stores, we help customers understand your services and get in touch with your team.",
+    // TODO(owner): Confirm before publishing —
+    //   1) Prices. The homepage mentions business websites "starting around
+    //      ₹25,000". Decide whether to show starting prices here or keep
+    //      "Pricing shared in your quote", and make the two pages consistent.
+    //   2) Delivery timelines. The FAQ below states 4–8 weeks (simple) / 8–12
+    //      weeks (web app). Confirm these still hold for these packages.
+    //   3) Only advertise online payments / bookings for packages where the
+    //      customer actually has (or will set up) the required provider account.
+    packages: [
+      {
+        name: "Business Website",
+        summary:
+          "A professional website that introduces your business, shows your services, and makes it easy for customers to reach you.",
+        includes: [
+          "Mobile-friendly design that works on every phone",
+          "Core pages — Home, About, Services, Gallery, Contact",
+          "Enquiry and contact form",
+          "One-tap WhatsApp and call buttons",
+          "Google Maps location and business details",
+          "Basic SEO setup so people in Sikkim can find you on Google",
+        ],
+        note: "Pricing and timeline shared in your quote.",
+      },
+      {
+        name: "Booking & Enquiry Website",
+        summary:
+          "For hotels, homestays, tour operators, and service businesses that take bookings or enquiries online.",
+        includes: [
+          "Everything in the Business Website",
+          "Online booking or enquiry system",
+          "Room, package, or tour listings with photos",
+          "Automatic email alerts for every new booking",
+          "Seasonal offers and availability details",
+        ],
+        note: "Pricing and timeline shared in your quote.",
+      },
+      {
+        name: "Online Store",
+        summary:
+          "Sell your products online with a store your team can manage without any coding.",
+        includes: [
+          "Product catalogue with categories and search",
+          "Shopping cart and secure checkout",
+          "Online payments (UPI / cards) where you have a payment account",
+          "Order and stock management",
+          "Customer enquiry and support options",
+        ],
+        note: "Pricing and timeline shared in your quote.",
+      },
+    ],
     features: [
       {
         title: "Server-Side Rendering",
@@ -691,9 +746,13 @@ export async function generateMetadata({
   };
 }
 
+// Single source of truth for the service pages that exist. Exported so the
+// sitemap lists exactly the pages that render here — no separate list to drift.
+export const SERVICE_SLUGS = Object.keys(servicesData);
+
 // Pre-render every known service page as static HTML (best for SEO + AI crawlers).
 export function generateStaticParams() {
-  return Object.keys(servicesData).map((slug) => ({ slug }));
+  return SERVICE_SLUGS.map((slug) => ({ slug }));
 }
 
 export default async function ServiceDetailPage({
@@ -765,6 +824,74 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        {/* Packages (shown for services that define them, e.g. website development) */}
+        {service.packages && service.packages.length > 0 && (
+          <section className="w-full bg-white dark:bg-neutral-600 py-14 md:py-20 border-b border-neutral-50 dark:border-neutral-500">
+            <div className="max-w-7xl mx-auto px-6">
+              <h2 className="text-2xl md:text-3xl font-black text-neutral-600 dark:text-white mb-3">
+                Website Packages
+              </h2>
+              <p className="text-base text-neutral-300 dark:text-neutral-100 font-medium max-w-3xl mb-10">
+                Straightforward options for Sikkim businesses. Every project is quoted to fit your
+                goals — tell us what you need and we&apos;ll recommend the right fit.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {service.packages.map((pkg) => (
+                  <div
+                    key={pkg.name}
+                    className="flex flex-col bg-neutral-50 dark:bg-neutral-500 rounded-xl p-6 border border-neutral-100 dark:border-neutral-500"
+                  >
+                    <h3 className="text-lg font-black text-neutral-600 dark:text-white mb-2">
+                      {pkg.name}
+                    </h3>
+                    <p className="text-sm text-neutral-300 dark:text-neutral-100 font-medium leading-relaxed mb-4">
+                      {pkg.summary}
+                    </p>
+                    <ul className="space-y-2 mb-5 flex-1">
+                      {pkg.includes.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-sm text-neutral-500 dark:text-neutral-100 font-medium"
+                        >
+                          <span className="text-primary-200 mt-0.5 shrink-0" aria-hidden>✓</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-xs font-bold text-neutral-200 dark:text-neutral-200 mt-auto pt-4 border-t border-neutral-100 dark:border-neutral-600">
+                      {pkg.note}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              {/* Enquiry + WhatsApp CTAs. The WhatsApp link uses the api.whatsapp.com
+                  URL, which EnquiryTracking recognises and reports as a lead touch. */}
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+                <Link
+                  href="/start-project"
+                  className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-primary-200 hover:bg-primary-300 rounded-full transition-colors"
+                >
+                  Start your enquiry →
+                </Link>
+                <a
+                  href={siteConfig.social.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-primary-200 dark:text-primary-100 border-2 border-primary-200 hover:bg-primary-50 dark:hover:bg-neutral-500 rounded-full transition-colors"
+                >
+                  Chat on WhatsApp
+                </a>
+                <Link
+                  href="/projects"
+                  className="text-sm font-bold text-neutral-300 dark:text-neutral-100 hover:text-primary-200 transition-colors sm:ml-2"
+                >
+                  See recent work →
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* What's Included */}
         <section className="w-full bg-neutral-50 dark:bg-neutral-500 py-14 md:py-20">
@@ -903,16 +1030,29 @@ export default async function ServiceDetailPage({
             <h2 className="text-2xl md:text-3xl font-black text-white mb-4">
               Ready to get started?
             </h2>
+            {/* TODO(owner): The homepage contact copy promises a response within
+                24 hours; this says 48. Confirm the correct turnaround and make
+                both pages consistent. Left as-is (not invented) pending confirmation. */}
             <p className="text-primary-100 font-medium mb-8 max-w-xl mx-auto">
               Tell us about your project and we&apos;ll get back to you within
               48 hours with a plan and estimate.
             </p>
-            <Link
-              href="/#reach-out"
-              className="inline-flex items-center px-8 py-4 text-base font-bold text-primary-600 bg-white rounded-full hover:bg-primary-200 hover:text-white transition-colors"
-            >
-              Get in Touch →
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link
+                href="/#reach-out"
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-primary-600 bg-white rounded-full hover:bg-primary-200 hover:text-white transition-colors"
+              >
+                Get in Touch →
+              </Link>
+              <a
+                href={siteConfig.social.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white border-2 border-white/60 hover:bg-white/10 rounded-full transition-colors"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
           </div>
         </section>
       </main>

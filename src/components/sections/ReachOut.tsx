@@ -168,7 +168,7 @@ export default function ReachOut() {
                   Prefer to chat?
                 </span>
                 <a
-                  href="https://wa.me/9733814168"
+                  href="https://wa.me/919733814168"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[13px] font-bold text-[#25D366] hover:underline"
