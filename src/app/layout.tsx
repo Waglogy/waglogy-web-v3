@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import { GoogleTagManager, GoogleAnalytics } from "@next/third-parties/google";
+import Analytics from "@/components/util/Analytics";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import ThemeProvider from "@/context/ThemeProvider";
@@ -8,8 +8,6 @@ import JsonLd from "@/components/seo/JsonLd";
 import EnquiryTracking from "@/components/util/EnquiryTracking";
 import HashScroll from "@/components/util/HashScroll";
 
-const GTM_ID = "GTM-T5RFL63F";
-const GA_ID = "G-EJT4ZKRJHG";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,7 +89,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable} h-full antialiased`} suppressHydrationWarning>
-      <GoogleTagManager gtmId={GTM_ID} />
       <body className="min-h-full flex flex-col font-sans bg-bg text-body dark:bg-navy dark:text-bg-secondary" suppressHydrationWarning>
         <ThemeProvider>
           <JsonLd />
@@ -99,8 +96,8 @@ export default function RootLayout({
           <EnquiryTracking />
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
-      <GoogleAnalytics gaId={GA_ID} />
     </html>
   );
 }
