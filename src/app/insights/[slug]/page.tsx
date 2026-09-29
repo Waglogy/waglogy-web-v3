@@ -14,6 +14,8 @@ import { apiClient } from "@/lib/api/client";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/config/site";
 
+const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
+
 /* ── Data ── */
 async function getInsight(slug: string): Promise<Insight | null> {
   try {
@@ -83,7 +85,7 @@ function NotFoundState() {
       <Header />
       <main className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] pt-28 pb-20 flex items-center justify-center">
         <div className="text-center px-6">
-          <h1 className="text-3xl md:text-4xl font-black text-[#0F172A] dark:text-white mb-4">
+          <h1 className="text-3xl md:text-4xl font-black text-navy dark:text-white mb-4">
             Insight not found
           </h1>
           <p className="text-body dark:text-[#94A3B8] mb-8">
@@ -140,18 +142,8 @@ export default async function InsightDetailPage({
       <Header />
       <main className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120]">
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-navy">
-          {/* grid pattern */}
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.6] dark:opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)",
-              backgroundSize: "56px 56px",
-            }}
-          />
-          {/* glow */}
-          <div className="footer-aurora pointer-events-none absolute left-1/2 top-[-120px] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.16),transparent_65%)] blur-2xl" />
+        <section className="relative overflow-hidden bg-bg dark:bg-navy">
+          <div className="absolute -top-40 -right-24 w-[480px] h-[480px] rounded-full bg-primary/[0.06] dark:bg-primary/[0.12] blur-[130px] pointer-events-none" />
 
           <div className="relative mx-auto max-w-[820px] px-5 md:px-8 pt-12 pb-12 md:pt-20 md:pb-16">
             <Link
@@ -177,7 +169,7 @@ export default async function InsightDetailPage({
               </span>
             </div>
 
-            <h1 className="mt-5 text-[32px] sm:text-[42px] md:text-[50px] font-black leading-[1.08] tracking-tight text-[#0F172A] dark:text-white">
+            <h1 className="mt-5 text-[32px] sm:text-[42px] md:text-[50px] font-extrabold leading-[1.06] tracking-[-0.03em] text-navy dark:text-white" style={jakarta}>
               {insight.title}
             </h1>
 
@@ -193,7 +185,7 @@ export default async function InsightDetailPage({
                 {authorInitials(authorName)}
               </span>
               <div className="leading-tight">
-                <p className="text-[14px] font-bold text-[#0F172A] dark:text-white">
+                <p className="text-[14px] font-bold text-navy dark:text-white">
                   {authorName}
                 </p>
                 {insight.author?.role && (
@@ -209,12 +201,12 @@ export default async function InsightDetailPage({
         {/* ── Hero image ── */}
         {heroImg && (
           <div className="mx-auto max-w-[900px] px-5 md:px-8 -mt-8 md:-mt-10">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[24px] border border-[#E2E8F0] dark:border-[#1E293B] shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[24px] border border-border dark:border-[#1E293B] bg-bg-secondary dark:bg-[#1E293B] shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={heroImg}
                 alt={insight.heroImageAltText ?? insight.imageAltText ?? insight.title}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-contain"
               />
             </div>
           </div>
@@ -228,7 +220,8 @@ export default async function InsightDetailPage({
                 block.type === "heading" ? (
                   <h2
                     key={i}
-                    className="pt-4 text-[24px] md:text-[28px] font-black tracking-tight text-[#0F172A] dark:text-white"
+                    className="pt-4 text-[24px] md:text-[28px] font-extrabold tracking-[-0.02em] text-navy dark:text-white"
+                    style={jakarta}
                   >
                     {block.text}
                   </h2>
@@ -249,7 +242,7 @@ export default async function InsightDetailPage({
           )}
 
           {/* share / back footer */}
-          <div className="mt-14 flex items-center justify-between border-t border-[#E2E8F0] dark:border-[#1E293B] pt-8">
+          <div className="mt-14 flex items-center justify-between border-t border-border dark:border-[#1E293B] pt-8">
             <Link
               href="/insights"
               className="inline-flex items-center gap-2 text-[14px] font-semibold text-primary dark:text-primary-light transition-all hover:gap-3"
@@ -267,7 +260,7 @@ export default async function InsightDetailPage({
 
         {/* ── Related ── */}
         {related.length > 0 && (
-          <section className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-navy">
+          <section className="border-t border-border dark:border-[#1E293B] bg-white dark:bg-navy">
             <div className="mx-auto max-w-[1200px] px-5 md:px-8 py-16 md:py-20">
               <div className="mb-8 flex items-center gap-3">
                 <span className="text-[12px] font-bold uppercase tracking-[0.16em] text-primary dark:text-primary-light">

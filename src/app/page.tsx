@@ -2,12 +2,9 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroSection from "@/components/sections/HeroSection";
 import Services from "@/components/sections/Services";
-import Projects from "@/components/sections/Projects";
 import Process from "@/components/sections/Process";
 import Team from "@/components/sections/Team";
-import GlobalReach from "@/components/sections/GlobalReach";
 import Testimonials from "@/components/sections/Testimonials";
-import TechStack from "@/components/sections/TechStack";
 import FAQ from "@/components/sections/FAQ";
 import ReachOut from "@/components/sections/ReachOut";
 import type { Metadata } from "next";
@@ -46,13 +43,10 @@ export default function Home() {
       <Header />
       <main className="flex flex-1 flex-col pt-24">
         <HeroSection />
-        <Projects />
         <Services />
-        <Process />
-        <Team />
-        <GlobalReach />
         <Testimonials />
-        <TechStack />
+        <Team />
+        <Process />
         <FAQ />
         <ReachOut />
       </main>
