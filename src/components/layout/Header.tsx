@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import WorkWithUsModal from "@/components/layout/WorkWithUsModal";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -20,6 +20,7 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState("");
+  const [ctaOpen, setCtaOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -68,35 +69,6 @@ export default function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [mobileOpen]);
 
-  const NavLink = ({ href, label }: { href: string; label: string }) => {
-    const active = isActive(href);
-    const cls = `relative py-1 text-[14px] font-[600] transition-all duration-[250ms] ease-in-out ${
-      active
-        ? "text-[#2563EB]"
-        : "text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-white"
-    }`;
-
-    const underline = (
-      <span
-        className={`absolute -bottom-0.5 left-0 h-[2px] bg-primary rounded-full transition-all duration-[250ms] ease-in-out ${
-          active ? "w-full" : "w-0"
-        }`}
-      />
-    );
-
-    return href.startsWith("/") ? (
-      <Link href={href} className={cls}>
-        {label}
-        {underline}
-      </Link>
-    ) : (
-      <a href={href} className={cls}>
-        {label}
-        {underline}
-      </a>
-    );
-  };
-
   return (
     <>
       <nav
@@ -111,39 +83,20 @@ export default function Header() {
             scrolled ? "h-[64px]" : ""
           }`}
         >
-          {/* Logo — icon mark + wordmark (Inter) */}
+          {/* Logo — wordmark only (Inter) */}
           <Link href="/" className="group flex items-center gap-2.5 shrink-0" aria-label="Waglogy — Home">
-            <span className="flex items-center justify-center rounded-full transition-all duration-[250ms] ease-in-out dark:bg-white dark:ring-1 dark:ring-white/80 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]">
-              <Image
-                src="/images/icon.png"
-                alt=""
-                width={44}
-                height={44}
-                priority
-                className={`w-auto transition-all duration-[250ms] ease-in-out group-hover:scale-105 ${
-                  scrolled ? "h-7 md:h-8" : "h-8 md:h-9"
-                }`}
-              />
-            </span>
             <span
-              className={`font-extrabold tracking-[-0.02em] leading-none transition-all duration-[250ms] ease-in-out ${
-                scrolled ? "text-[19px] md:text-[21px]" : "text-[21px] md:text-[23px]"
+              style={{ fontFamily: "var(--font-logo), sans-serif" }}
+              className={`relative font-bold tracking-[-0.03em] leading-none transition-all duration-[250ms] ease-in-out ${
+                scrolled ? "text-[20px] md:text-[22px]" : "text-[22px] md:text-[25px]"
               }`}
             >
-              <span className="text-navy dark:text-white">Wag</span>
-              <span className="text-primary">logy</span>
+              {/* W · A · G = Website · App · Generative AI */}
+              <span className="text-primary">Wag</span>
+              <span className="text-navy dark:text-white">logy</span>
             </span>
 
           </Link>
-          {/* Spacer between logo and nav */}
-          <div className="hidden md:block w-[44px] shrink-0" />
-
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <NavLink key={link.href} {...link} />
-            ))}
-          </div>
 
           {/* Push right side to the end */}
           <div className="flex-1" />
@@ -151,18 +104,19 @@ export default function Header() {
           {/* Right side — toggle + CTA + hamburger */}
           <div className="flex items-center gap-3 shrink-0">
             <ThemeToggle />
-            <Link
-              href="/start-project"
+            <button
+              type="button"
+              onClick={() => setCtaOpen(true)}
               className="hidden md:inline-flex items-center justify-center text-[13px] font-semibold text-white bg-primary hover:bg-primary-dark h-[48px] px-6 rounded-[9999px] shadow-[0_8px_24px_rgba(37,99,235,0.18)] hover:shadow-[0_8px_24px_rgba(37,99,235,0.28)] transition-all duration-[250ms] ease-in-out"
             >
-              Start Your Project
-            </Link>
+              Work With Us
+            </button>
 
-            {/* Mobile hamburger */}
+            {/* Hamburger — primary nav on all breakpoints */}
             <button
               type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg transition-all duration-[250ms] ease-in-out"
+              className="flex flex-col justify-center items-center w-10 h-10 rounded-lg transition-all duration-[250ms] ease-in-out"
               aria-label="Toggle menu"
             >
               <span
@@ -185,17 +139,17 @@ export default function Header() {
         </div>
       </nav>
 
-      {/* Mobile overlay */}
+      {/* Menu overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden transition-opacity duration-[250ms] ease-in-out ${
+        className={`fixed inset-0 z-40 bg-black/20 backdrop-blur-sm transition-opacity duration-[250ms] ease-in-out ${
           mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileOpen(false)}
       />
 
-      {/* Mobile slide-in menu */}
+      {/* Slide-in menu */}
       <div
-        className={`fixed top-0 right-0 z-50 h-full w-[280px] bg-white dark:bg-navy shadow-[-8px_0_30px_rgba(0,0,0,0.08)] md:hidden transition-transform duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`fixed top-0 right-0 z-50 h-full w-[300px] bg-white dark:bg-navy shadow-[-8px_0_30px_rgba(0,0,0,0.08)] transition-transform duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
           mobileOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -250,15 +204,18 @@ export default function Header() {
 
         {/* Mobile CTA */}
         <div className="px-5 pt-6">
-          <Link
-            href="/start-project"
-            onClick={() => setMobileOpen(false)}
-            className="block text-center text-[14px] font-semibold text-white bg-primary hover:bg-primary-dark px-5 py-3 rounded-full shadow-[0_8px_24px_rgba(37,99,235,0.18)] transition-all duration-[250ms] ease-in-out"
+          <button
+            type="button"
+            onClick={() => { setMobileOpen(false); setCtaOpen(true); }}
+            className="w-full block text-center text-[14px] font-semibold text-white bg-primary hover:bg-primary-dark px-5 py-3 rounded-full shadow-[0_8px_24px_rgba(37,99,235,0.18)] transition-all duration-[250ms] ease-in-out"
           >
-            Start Your Project
-          </Link>
+            Work With Us
+          </button>
         </div>
       </div>
+
+      {/* Work-with-us popup */}
+      <WorkWithUsModal open={ctaOpen} onClose={() => setCtaOpen(false)} />
     </>
   );
 }

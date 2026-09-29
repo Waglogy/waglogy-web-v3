@@ -14,52 +14,58 @@ import {
   authorInitials,
 } from "@/components/insights/insight";
 
+const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
+
 /* ────────────────────────────────────────────────────────────
    Hero — knowledge-hub landing
 ──────────────────────────────────────────────────────────── */
 function InsightsHero({ count }: { count: number }) {
   return (
-    <section className="relative overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-navy">
-      {/* grid pattern */}
+    <section className="relative overflow-hidden bg-bg dark:bg-navy">
+      <div className="absolute -top-40 -right-24 w-[520px] h-[520px] rounded-full bg-primary/[0.07] dark:bg-primary/[0.12] blur-[130px] pointer-events-none" />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.6] dark:opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
+        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
+            "linear-gradient(#2563EB 1px, transparent 1px), linear-gradient(90deg, #2563EB 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
         }}
       />
-      {/* glows */}
-      <div className="footer-aurora pointer-events-none absolute left-1/2 top-[-120px] h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.16),transparent_65%)] blur-2xl" />
 
-      <div className="relative mx-auto max-w-[1000px] px-5 md:px-8 pt-16 pb-14 md:pt-24 md:pb-20 text-center">
-        <div className="hero-fade-up inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] px-3.5 py-1.5">
-          <span className="footer-node h-1.5 w-1.5 rounded-full bg-primary" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted dark:text-[#94A3B8]">
-            Waglogy Insights
+      <div className="relative z-10 mx-auto max-w-[1180px] px-5 md:px-10 lg:px-12 pt-16 md:pt-24 pb-14 md:pb-16">
+        <div className="hero-fade-up flex items-center gap-3 mb-6">
+          <div className="w-1 h-4 bg-primary rounded-full" />
+          <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-muted dark:text-[#94A3B8]" style={jakarta}>
+            Waglogy insights
           </span>
         </div>
 
-        <h1 className="hero-fade-up hero-delay-1 mx-auto mt-6 max-w-3xl text-[34px] sm:text-[46px] md:text-[58px] font-black leading-[1.05] tracking-tight text-[#0F172A] dark:text-white">
+        <h1 className="hero-fade-up hero-delay-1 hero-headline font-extrabold text-navy dark:text-white max-w-[16ch]" style={jakarta}>
           Insights shaping the future of{" "}
-          <span className="relative text-primary dark:text-primary-light">
-            digital products
-            <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-primary to-accent opacity-70" />
+          <span className="relative inline-block text-primary">
+            digital products.
+            <svg
+              className="absolute -bottom-2 md:-bottom-3 left-0 w-full"
+              height="16"
+              viewBox="0 0 300 16"
+              fill="none"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path className="hero-underline-path" d="M3 11C61 5 143 3 297 8" stroke="#2563EB" strokeWidth="4" strokeLinecap="round" />
+            </svg>
           </span>
         </h1>
 
-        <p className="hero-fade-up hero-delay-2 mx-auto mt-6 max-w-xl text-[15px] md:text-[17px] leading-relaxed text-body dark:text-[#94A3B8]">
+        <p className="hero-fade-up hero-delay-2 mt-8 text-[17px] md:text-[19px] leading-[1.7] text-body dark:text-[#CBD5E1] max-w-[620px]">
           Ideas, engineering stories, and AI innovation from the team building
           scalable software for businesses everywhere.
         </p>
 
         {count > 0 && (
-          <div className="hero-fade-up hero-delay-3 mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-muted dark:text-[#64748B]">
-            <svg className="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-            </svg>
+          <p className="hero-fade-up hero-delay-3 mt-6 text-[13px] font-medium text-muted dark:text-[#94A3B8]">
             {count} article{count === 1 ? "" : "s"} and counting
-          </div>
+          </p>
         )}
       </div>
     </section>
@@ -81,7 +87,7 @@ function FeaturedArticle({ insight }: { insight: Insight }) {
 
       <Link
         href={`/insights/${insight.slug}`}
-        className="group grid grid-cols-1 overflow-hidden rounded-[28px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 ease-out hover:border-primary/30 hover:shadow-[0_40px_80px_-40px_rgba(37,99,235,0.4)] lg:grid-cols-2"
+        className="group grid grid-cols-1 overflow-hidden rounded-[28px] border border-border dark:border-[#1E293B] bg-white dark:bg-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-500 ease-out hover:border-primary/30 hover:shadow-[0_40px_80px_-40px_rgba(37,99,235,0.4)] lg:grid-cols-2"
       >
         {/* Image */}
         <div className="relative aspect-[16/11] overflow-hidden lg:aspect-auto">
@@ -113,7 +119,7 @@ function FeaturedArticle({ insight }: { insight: Insight }) {
             </span>
           </div>
 
-          <h2 className="text-[24px] sm:text-[30px] md:text-[34px] font-black leading-[1.12] tracking-tight text-[#0F172A] dark:text-white transition-colors duration-300 group-hover:text-primary dark:group-hover:text-primary-light">
+          <h2 className="text-[24px] sm:text-[30px] md:text-[34px] font-black leading-[1.12] tracking-tight text-navy dark:text-white transition-colors duration-300 group-hover:text-primary dark:group-hover:text-primary-light">
             {insight.title}
           </h2>
 
@@ -127,7 +133,7 @@ function FeaturedArticle({ insight }: { insight: Insight }) {
                 {authorInitials(insight.author?.name)}
               </span>
               <div className="leading-tight">
-                <p className="text-[13px] font-bold text-[#0F172A] dark:text-white">
+                <p className="text-[13px] font-bold text-navy dark:text-white">
                   {insight.author?.name ?? "Waglogy Team"}
                 </p>
                 {insight.author?.role && (
@@ -175,7 +181,7 @@ function FilterBar({
             className={`shrink-0 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-300 ${
               isActive
                 ? "border-primary bg-primary text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)]"
-                : "border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-body dark:text-[#94A3B8] hover:border-primary/40 hover:text-primary dark:hover:text-primary-light"
+                : "border-border dark:border-[#334155] bg-white dark:bg-[#1E293B] text-body dark:text-[#94A3B8] hover:border-primary/40 hover:text-primary dark:hover:text-primary-light"
             }`}
           >
             {cat}
@@ -214,26 +220,18 @@ function NewsletterCTA() {
 
   return (
     <section className="mx-auto max-w-[1200px] px-5 md:px-8 py-20 md:py-28">
-      <div className="relative overflow-hidden rounded-[32px] border border-[#E2E8F0] dark:border-[#1E293B] bg-gradient-to-br from-[#F8FAFC] to-white dark:from-[#0F172A] dark:to-[#0B1120] px-6 py-14 sm:px-12 md:py-20 text-center">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.5] dark:opacity-25 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #E2E8F0 1px, transparent 1px), linear-gradient(to bottom, #E2E8F0 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div className="footer-aurora pointer-events-none absolute left-1/2 top-0 h-[360px] w-[600px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.14),transparent_65%)] blur-2xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-border dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-6 py-14 sm:px-12 md:py-20 text-center">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.05] to-transparent dark:from-primary/[0.09] pointer-events-none" />
 
         <div className="relative">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] px-3.5 py-1.5 mb-6">
-            <span className="footer-node h-1.5 w-1.5 rounded-full bg-primary" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted dark:text-[#94A3B8]">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <div className="w-1 h-4 bg-primary rounded-full" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted dark:text-[#94A3B8]" style={jakarta}>
               Newsletter
             </span>
           </div>
 
-          <h2 className="mx-auto max-w-xl text-[28px] sm:text-[38px] font-black leading-[1.08] tracking-tight text-[#0F172A] dark:text-white">
+          <h2 className="mx-auto max-w-xl text-[28px] sm:text-[38px] font-extrabold leading-[1.1] tracking-[-0.02em] text-navy dark:text-white" style={jakarta}>
             Stay ahead with{" "}
             <span className="text-primary dark:text-primary-light">technology insights</span>
           </h2>
@@ -260,7 +258,7 @@ function NewsletterCTA() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] px-5 py-3.5 text-[14px] text-[#0F172A] dark:text-white placeholder-[#94A3B8] transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
+                className="w-full rounded-full border border-border dark:border-[#334155] bg-white dark:bg-[#1E293B] px-5 py-3.5 text-[14px] text-navy dark:text-white placeholder-[#94A3B8] transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20"
               />
               <button
                 type="submit"
@@ -285,13 +283,13 @@ function NewsletterCTA() {
 ──────────────────────────────────────────────────────────── */
 function EmptyState({ filtered }: { filtered: boolean }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-[24px] border border-dashed border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC]/60 dark:bg-[#0F172A]/40 px-6 py-20 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[24px] border border-dashed border-border dark:border-[#334155] bg-[#F8FAFC]/60 dark:bg-[#0F172A]/40 px-6 py-20 text-center">
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
         <svg className="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
         </svg>
       </div>
-      <h3 className="mt-5 text-[18px] font-bold text-[#0F172A] dark:text-white">
+      <h3 className="mt-5 text-[18px] font-bold text-navy dark:text-white">
         {filtered ? "No articles in this category yet" : "No insights published yet"}
       </h3>
       <p className="mt-2 max-w-sm text-[14px] text-muted dark:text-[#94A3B8]">
@@ -384,7 +382,7 @@ export default function InsightsView() {
           <section className="mx-auto max-w-[1200px] px-5 md:px-8 pt-14 md:pt-16">
             <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="text-[22px] md:text-[26px] font-black tracking-tight text-[#0F172A] dark:text-white">
+                <h2 className="text-[22px] md:text-[26px] font-black tracking-tight text-navy dark:text-white">
                   {active === "All" ? "Latest insights" : active}
                 </h2>
                 <p className="mt-1 text-[13.5px] text-muted dark:text-[#94A3B8]">

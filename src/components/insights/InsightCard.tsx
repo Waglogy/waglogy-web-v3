@@ -71,7 +71,7 @@ export default function InsightCard({ insight, index = 0 }: { insight: Insight; 
   return (
     <Link
       href={`/insights/${insight.slug}`}
-      className="group flex flex-col overflow-hidden rounded-[20px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_24px_50px_-24px_rgba(37,99,235,0.35)]"
+      className="group flex flex-col overflow-hidden rounded-[20px] border border-border dark:border-[#1E293B] bg-white dark:bg-[#0F172A] shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-[400ms] ease-out hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_24px_50px_-24px_rgba(37,99,235,0.35)]"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       {/* Image */}
@@ -86,7 +86,7 @@ export default function InsightCard({ insight, index = 0 }: { insight: Insight; 
 
       {/* Body */}
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-[17px] font-bold leading-snug text-[#0F172A] dark:text-white transition-colors duration-300 group-hover:text-primary dark:group-hover:text-primary-light">
+        <h3 className="text-[17px] font-bold leading-snug text-navy dark:text-white transition-colors duration-300 group-hover:text-primary dark:group-hover:text-primary-light">
           {insight.title}
         </h3>
         <p className="mt-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-body dark:text-[#94A3B8]">
@@ -109,7 +109,7 @@ export default function InsightCard({ insight, index = 0 }: { insight: Insight; 
 ──────────────────────────────────────────────────────────── */
 export function InsightCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-[20px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A]">
+    <div className="overflow-hidden rounded-[20px] border border-border dark:border-[#1E293B] bg-white dark:bg-[#0F172A]">
       <div className="skeleton-shimmer aspect-[16/10] w-full" />
       <div className="space-y-3 p-5">
         <div className="skeleton-shimmer h-3 w-24 rounded-full" />

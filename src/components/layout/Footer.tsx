@@ -1,35 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { apiClient } from "@/lib/api/client";
 
-/* ────────────────────────────────────────────────────────────
-   Scroll reveal (same pattern used across sections)
-──────────────────────────────────────────────────────────── */
-function useReveal(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          io.disconnect();
-        }
-      },
-      { threshold }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [threshold]);
-
-  return { ref, visible };
-}
+const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
+const logoFont = { fontFamily: "var(--font-logo), sans-serif" };
 
 /* ────────────────────────────────────────────────────────────
    Data
@@ -61,8 +37,7 @@ const nav = [
     links: [
       { label: "Case Studies", href: "/projects" },
       { label: "Blog", href: "/insights" },
-      { label: "Technologies", href: "/#tech-stack" },
-      { label: "Process", href: "/#process" },
+      { label: "Our Process", href: "/#process" },
       { label: "FAQs", href: "/#faq" },
     ],
   },
@@ -98,14 +73,14 @@ function LinkColumn({ group }: { group: (typeof nav)[number] }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border-b border-[#E2E8F0] dark:border-[#1E293B] md:border-none pb-3 md:pb-0">
+    <div className="border-b border-border dark:border-[#1E293B] md:border-none pb-3 md:pb-0">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between py-3 md:py-0 md:pointer-events-none md:cursor-default"
         aria-expanded={open}
       >
-        <h4 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0F172A] dark:text-white">
+        <h4 className="text-[12px] font-bold uppercase tracking-[0.16em] text-navy dark:text-white" style={jakarta}>
           {group.title}
         </h4>
         <svg
@@ -149,7 +124,6 @@ function LinkColumn({ group }: { group: (typeof nav)[number] }) {
    Footer
 ──────────────────────────────────────────────────────────── */
 export default function Footer() {
-  const { ref: ctaRef, visible: ctaVisible } = useReveal();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [subscribing, setSubscribing] = useState(false);
@@ -177,133 +151,25 @@ export default function Footer() {
   return (
     <footer className="relative w-full overflow-hidden bg-[#F8FAFC] dark:bg-[#0B1120]">
       {/* ══════════════════════════════════════════════════════
-          SECTION 1 — FINAL CTA
-      ══════════════════════════════════════════════════════ */}
-      <section className="relative w-full px-5 md:px-8 pt-24 md:pt-32 pb-20 md:pb-28">
-        {/* Soft blue gradient backdrop + drifting aurora */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="footer-aurora absolute left-1/2 top-0 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.16),transparent_65%)] blur-2xl" />
-          <div className="footer-aurora absolute right-[8%] top-[30%] h-[320px] w-[320px] rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.14),transparent_60%)] blur-2xl [animation-delay:-6s]" />
-        </div>
-
-        <div
-          ref={ctaRef}
-          className={`relative mx-auto max-w-[1080px] transition-all duration-[900ms] ease-out ${
-            ctaVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-          }`}
-        >
-          {/* White card with glow */}
-          <div className="relative rounded-[32px] border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-6 sm:px-12 md:px-16 py-16 md:py-20 text-center shadow-[0_30px_80px_-30px_rgba(37,99,235,0.28)] dark:shadow-[0_30px_90px_-30px_rgba(0,0,0,0.7)]">
-            {/* inner glow */}
-            <div className="pointer-events-none absolute inset-0 rounded-[32px] bg-[radial-gradient(120%_120%_at_50%_0%,rgba(37,99,235,0.06),transparent_55%)]" />
-
-            {/* Floating decorative elements — hidden on small screens */}
-            <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden="true">
-              {/* code snippet chip */}
-              <div className="footer-drift absolute left-8 top-14 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white/80 dark:bg-[#1E293B]/80 px-3 py-2 font-mono text-[11px] text-primary shadow-sm backdrop-blur">
-                &lt;/&gt; build()
-              </div>
-              {/* cloud chip */}
-              <div className="footer-drift-slow absolute right-10 top-20 flex items-center gap-1.5 rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-white/80 dark:bg-[#1E293B]/80 px-3 py-1.5 text-[11px] font-medium text-muted dark:text-[#94A3B8] shadow-sm backdrop-blur [animation-delay:-3s]">
-                <svg className="w-3.5 h-3.5 text-accent" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z" />
-                </svg>
-                Cloud
-              </div>
-              {/* AI nodes cluster */}
-              <svg className="absolute bottom-10 left-16 h-16 w-24 text-primary/40" viewBox="0 0 96 64" fill="none">
-                <line x1="12" y1="40" x2="48" y2="16" stroke="currentColor" strokeWidth="1" />
-                <line x1="48" y1="16" x2="84" y2="44" stroke="currentColor" strokeWidth="1" />
-                <line x1="12" y1="40" x2="84" y2="44" stroke="currentColor" strokeWidth="1" />
-                <circle className="footer-node" cx="12" cy="40" r="4" fill="currentColor" />
-                <circle className="footer-node" cx="48" cy="16" r="4" fill="currentColor" style={{ animationDelay: "-1s" }} />
-                <circle className="footer-node" cx="84" cy="44" r="4" fill="currentColor" style={{ animationDelay: "-2s" }} />
-              </svg>
-              {/* single glowing node */}
-              <span className="footer-node absolute right-20 bottom-16 h-2.5 w-2.5 rounded-full bg-accent" />
-            </div>
-
-            {/* Content */}
-            <div className="relative">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] px-3.5 py-1.5 mb-7">
-                <span className="footer-node h-1.5 w-1.5 rounded-full bg-primary" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted dark:text-[#94A3B8]">
-                  Let&apos;s build together
-                </span>
-              </div>
-
-              <h2 className="text-[34px] sm:text-[46px] md:text-[58px] font-black leading-[1.05] tracking-tight text-[#0F172A] dark:text-white">
-                Have an idea worth{" "}
-                <span className="relative text-primary dark:text-primary-light">
-                  building
-                  <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-gradient-to-r from-primary to-accent opacity-70" />
-                </span>
-                ?
-              </h2>
-
-              <p className="mx-auto mt-6 max-w-xl text-[15px] md:text-[16px] leading-relaxed text-body dark:text-[#94A3B8]">
-                From websites and applications to AI-powered systems, let&apos;s create
-                software that moves your business forward.
-              </p>
-
-              {/* Buttons */}
-              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                <Link
-                  href="/start-project"
-                  className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-7 py-4 text-[14px] font-bold text-white shadow-[0_8px_24px_-6px_rgba(37,99,235,0.5)] transition-all duration-300 hover:bg-primary-dark hover:shadow-[0_12px_32px_-6px_rgba(37,99,235,0.6)] hover:-translate-y-0.5"
-                >
-                  Start Your Project
-                  <svg className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                </Link>
-                <a
-                  href="https://api.whatsapp.com/send/?phone=919733814168"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] px-7 py-4 text-[14px] font-bold text-[#0F172A] dark:text-white transition-all duration-300 hover:border-primary/40 hover:bg-[#F8FAFC] dark:hover:bg-[#243244] hover:-translate-y-0.5"
-                >
-                  Schedule a Call
-                </a>
-              </div>
-
-              {/* Trust indicators */}
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-                {["Direct communication", "Built in-house", "Long-term support"].map((t) => (
-                  <span key={t} className="inline-flex items-center gap-2 text-[13px] font-medium text-muted dark:text-[#94A3B8]">
-                    <svg className="h-4 w-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                    </svg>
-                    {t}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════
           MAIN FOOTER
       ══════════════════════════════════════════════════════ */}
-      <div className="relative border-t border-[#E2E8F0] dark:border-[#1E293B]">
+      <div className="relative border-t border-border dark:border-[#1E293B]">
         <div className="mx-auto max-w-[1200px] px-5 md:px-8 pt-16 md:pt-20 pb-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
             {/* LEFT — brand */}
             <div className="lg:col-span-4">
-              <Image
-                src="/images/loo.png"
-                alt="Waglogy"
-                width={140}
-                height={44}
-                className="h-9 w-auto dark:[filter:invert(1)_hue-rotate(180deg)]"
-              />
-              <p className="mt-6 max-w-sm text-[15px] font-semibold leading-relaxed text-[#0F172A] dark:text-white">
+              <Link href="/" aria-label="Waglogy — Home" className="inline-block">
+                <span style={logoFont} className="text-[26px] font-bold tracking-[-0.03em] leading-none">
+                  <span className="text-primary">Wag</span>
+                  <span className="text-navy dark:text-white">logy</span>
+                </span>
+              </Link>
+              <p className="mt-6 max-w-sm text-[15px] font-semibold leading-relaxed text-navy dark:text-white" style={jakarta}>
                 Building software that helps businesses grow.
               </p>
               <p className="mt-3 max-w-sm text-[13.5px] leading-relaxed text-body dark:text-[#94A3B8]">
-                Software &amp; AI development studio based in Gangtok, Sikkim — creating
-                digital solutions for businesses everywhere.
+                Software &amp; AI development studio in Gangtok, Sikkim — real people
+                you&apos;ll actually talk to, building for businesses everywhere.
               </p>
 
               {/* Socials */}
@@ -315,7 +181,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] text-muted transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(37,99,235,0.6)]"
+                    className="group flex h-10 w-10 items-center justify-center rounded-full border border-border dark:border-[#334155] bg-white dark:bg-[#1E293B] text-muted transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_8px_18px_-6px_rgba(37,99,235,0.6)]"
                   >
                     <svg className="h-[18px] w-[18px]" fill="currentColor" viewBox="0 0 24 24">
                       <path d={s.icon} />
@@ -334,7 +200,7 @@ export default function Footer() {
 
             {/* RIGHT — contact + location card */}
             <div className="lg:col-span-3">
-              <h4 className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#0F172A] dark:text-white">
+              <h4 className="text-[12px] font-bold uppercase tracking-[0.16em] text-navy dark:text-white" style={jakarta}>
                 Contact
               </h4>
               <ul className="mt-5 space-y-3">
@@ -346,59 +212,24 @@ export default function Footer() {
                     hello@waglogy.com
                   </a>
                 </li>
-                <li className="text-[13.5px] text-body dark:text-[#94A3B8]">Gangtok, Sikkim</li>
-                <li className="text-[13.5px] text-body dark:text-[#94A3B8]">India</li>
+                <li>
+                  <a
+                    href="tel:+919733814168"
+                    className="text-[13.5px] text-body dark:text-[#94A3B8] hover:text-primary dark:hover:text-primary-light transition-colors"
+                  >
+                    +91 97338 14168
+                  </a>
+                </li>
+                <li className="text-[13.5px] text-body dark:text-[#94A3B8]">Tadong Metro Point, Gangtok, Sikkim — 737102</li>
               </ul>
-
-              {/* Location card — FROM → TO (compact) */}
-              <div className="mt-6 rounded-xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] px-3.5 py-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="text-left">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted dark:text-[#64748B]">
-                      From
-                    </p>
-                    <p className="mt-0.5 text-[12px] font-bold text-[#0F172A] dark:text-white whitespace-nowrap">
-                      Gangtok, Sikkim <span aria-hidden>🇮🇳</span>
-                    </p>
-                  </div>
-
-                  {/* animated connection line */}
-                  <svg className="h-4 min-w-8 flex-1" viewBox="0 0 100 16" fill="none" preserveAspectRatio="none">
-                    <path d="M2 8 H98" stroke="currentColor" className="text-[#E2E8F0] dark:text-[#334155]" strokeWidth="1" />
-                    <path
-                      d="M2 8 H98"
-                      stroke="currentColor"
-                      className="worldmap-flow text-primary"
-                      strokeWidth="1.5"
-                      strokeDasharray="4 6"
-                      strokeLinecap="round"
-                    />
-                    <circle r="2" fill="currentColor" className="text-primary">
-                      <animateMotion dur="3s" repeatCount="indefinite" path="M2 8 H98" />
-                    </circle>
-                  </svg>
-
-                  <div className="text-right">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted dark:text-[#64748B]">
-                      To
-                    </p>
-                    <p className="mt-0.5 text-[12px] font-bold text-[#0F172A] dark:text-white whitespace-nowrap">
-                      The World <span aria-hidden>🌎</span>
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-2.5 border-t border-[#E2E8F0] dark:border-[#1E293B] pt-2 text-center text-[11px] font-medium text-muted dark:text-[#94A3B8]">
-                  Building globally from Northeast India.
-                </p>
-              </div>
             </div>
           </div>
 
           {/* Newsletter card */}
-          <div className="mt-14 rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 md:p-8">
+          <div className="mt-14 rounded-2xl border border-border dark:border-[#1E293B] bg-white dark:bg-[#0F172A] p-6 md:p-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
               <div>
-                <h4 className="text-[16px] font-bold text-[#0F172A] dark:text-white">
+                <h4 className="text-[17px] font-bold text-navy dark:text-white tracking-[-0.01em]" style={jakarta}>
                   Follow our journey.
                 </h4>
                 <p className="mt-1.5 text-[13.5px] text-body dark:text-[#94A3B8]">
@@ -421,7 +252,7 @@ export default function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email address"
-                    className="w-full rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] px-5 py-3.5 text-[14px] text-[#0F172A] dark:text-white placeholder-[#94A3B8] transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 sm:w-64"
+                    className="w-full rounded-full border border-border dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] px-5 py-3.5 text-[14px] text-navy dark:text-white placeholder-[#94A3B8] transition-all focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/20 sm:w-64"
                   />
                   <button
                     type="submit"
@@ -441,10 +272,20 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Giant brand signature */}
+        <div className="relative select-none overflow-hidden px-5 pointer-events-none" aria-hidden="true">
+          <p
+            className="text-center font-bold leading-[0.8] tracking-[-0.05em] text-transparent bg-clip-text bg-gradient-to-b from-[#E2E8F0] to-transparent dark:from-[#1E293B] dark:to-transparent"
+            style={{ ...logoFont, fontSize: "clamp(3.5rem, 17vw, 15rem)" }}
+          >
+            Waglogy
+          </p>
+        </div>
+
         {/* ══════════════════════════════════════════════════════
             BOTTOM BAR
         ══════════════════════════════════════════════════════ */}
-        <div className="border-t border-[#E2E8F0] dark:border-[#1E293B]">
+        <div className="border-t border-border dark:border-[#1E293B]">
           <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-4 px-5 md:px-8 py-6 md:flex-row md:justify-between">
             <p className="text-[12.5px] text-muted dark:text-[#64748B]">
               &copy; {new Date().getFullYear()} Waglogy. All rights reserved.

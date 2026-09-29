@@ -5,6 +5,8 @@ import { getEnquiryAttribution, recordEnquiry } from "@/lib/analytics/enquiries"
 import { useEffect, useState, useRef } from "react";
 import { apiClient } from "@/lib/api/client";
 
+const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
+
 /* ── Scroll reveal ── */
 function useReveal(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,10 +26,15 @@ function useReveal(threshold = 0.1) {
   return { ref, visible };
 }
 
+const inputClass =
+  "w-full bg-white dark:bg-[#1E293B] border border-border dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-navy dark:text-white placeholder-muted/70 dark:placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition-all";
+
+const labelClass = "block text-[11px] font-bold text-muted dark:text-[#94A3B8] mb-2 uppercase tracking-[0.12em]";
+
 export default function ReachOut() {
-  const headerReveal = useReveal();
-  const formReveal = useReveal();
-  const infoReveal = useReveal();
+  const { ref: headerRef, visible: headerVisible } = useReveal();
+  const { ref: formRef, visible: formVisible } = useReveal();
+  const { ref: infoRef, visible: infoVisible } = useReveal();
 
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
@@ -60,113 +67,118 @@ export default function ReachOut() {
   }
 
   return (
-    <section
-      id="reach-out"
-      className="w-full bg-white dark:bg-navy py-24 md:py-36 overflow-hidden"
-    >
+    <section id="reach-out" className="w-full bg-bg dark:bg-navy py-24 md:py-32 overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-5 md:px-8">
 
         {/* ── Header ── */}
         <div
-          ref={headerReveal.ref}
-          className={`text-center mb-16 md:mb-20 transition-all duration-[800ms] ease-out ${headerReveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+          ref={headerRef}
+          className={`mb-12 md:mb-14 transition-all duration-[800ms] ease-out ${headerVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#E2E8F0] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#1E293B] mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            <span className="text-[11px] font-semibold tracking-[0.1em] uppercase text-muted dark:text-[#94A3B8]">
-              Get In Touch
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-1 h-4 bg-primary rounded-full" />
+            <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-muted dark:text-[#94A3B8]" style={jakarta}>
+              Get in touch
             </span>
           </div>
 
-          <h2 className="text-[34px] sm:text-[46px] md:text-[56px] font-black text-[#111827] dark:text-white tracking-tight leading-[1.06] mb-5">
+          <h2 className="text-[34px] sm:text-[44px] md:text-[52px] font-extrabold text-navy dark:text-white tracking-[-0.03em] leading-[1.05] mb-5" style={jakarta}>
             Let&apos;s build something
             <br />
             <span className="text-primary">great together.</span>
           </h2>
 
-          <p className="text-[14px] text-muted dark:text-[#64748B] max-w-lg mx-auto leading-relaxed">
-            Tell us about your project and our team will get back to you within 24 hours — no sales pitch, just real advice.
+          <p className="text-[16px] text-body dark:text-[#94A3B8] max-w-xl leading-relaxed">
+            Tell us about your project and you&apos;ll hear back within 24 hours —
+            straight from the founders. No sales pitch, just honest advice.
           </p>
         </div>
 
         {/* ── Two columns ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
           {/* LEFT — Form */}
           <div
-            ref={formReveal.ref}
-            className={`transition-all duration-[800ms] ease-out ${formReveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
+            ref={formRef}
+            className={`transition-all duration-[800ms] ease-out ${formVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
           >
-            <div className="rounded-[24px] p-8 sm:p-10 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
-              <form className="space-y-5" onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[11px] font-bold text-muted dark:text-[#64748B] mb-2 uppercase tracking-[0.1em]">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={form.name}
-                      onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                      className="w-full bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
-                      placeholder="Your name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-bold text-muted dark:text-[#64748B] mb-2 uppercase tracking-[0.1em]">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={form.email}
-                      onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                      className="w-full bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
-                      placeholder="you@company.com"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-muted dark:text-[#64748B] mb-2 uppercase tracking-[0.1em]">
-                    What are you looking to build?
-                  </label>
-                  <textarea
-                    rows={5}
-                    required
-                    value={form.message}
-                    onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                    className="w-full bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-4 py-3.5 text-[14px] text-[#111827] dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all resize-none"
-                    placeholder="Tell us about your project, goals, and timeline..."
-                  />
-                </div>
-
-                {error && (
-                  <p className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-4 py-3 text-[13px] font-medium text-red-600 dark:text-red-400">
-                    {error}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={sending || sent}
-                  className="w-full group inline-flex items-center justify-center gap-2 bg-primary text-white font-bold text-[14px] py-4 rounded-xl hover:bg-primary-dark transition-all shadow-[0_4px_16px_-4px_rgba(37,99,235,0.35)] hover:shadow-[0_8px_24px_-4px_rgba(37,99,235,0.45)] disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {sent ? "Message sent — thank you!" : sending ? "Sending…" : "Send Message"}
-                  {!sent && !sending && (
-                    <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            <div className="rounded-3xl p-7 sm:p-9 bg-bg-secondary dark:bg-[#0F172A] border border-border dark:border-[#1E293B]">
+              {sent ? (
+                /* Success state */
+                <div className="flex flex-col items-center text-center py-10">
+                  <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center mb-5">
+                    <svg className="w-7 h-7 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
+                  </div>
+                  <h3 className="text-[20px] font-extrabold text-navy dark:text-white mb-2" style={jakarta}>Message sent — thank you!</h3>
+                  <p className="text-[14px] text-muted dark:text-[#94A3B8] max-w-xs">
+                    We&apos;ll get back to you within 24 hours. For anything urgent, ping us on WhatsApp.
+                  </p>
+                </div>
+              ) : (
+                <form className="space-y-5" onSubmit={handleSubmit}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className={labelClass}>Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                        className={inputClass}
+                        placeholder="Your name"
+                      />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Email</label>
+                      <input
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                        className={inputClass}
+                        placeholder="you@company.com"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className={labelClass}>What are you looking to build?</label>
+                    <textarea
+                      rows={5}
+                      required
+                      value={form.message}
+                      onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                      className={`${inputClass} resize-none`}
+                      placeholder="Tell us about your project, goals, and timeline..."
+                    />
+                  </div>
+
+                  {error && (
+                    <p className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 px-4 py-3 text-[13px] font-medium text-red-600 dark:text-red-400">
+                      {error}
+                    </p>
                   )}
-                </button>
-              </form>
+
+                  <button
+                    type="submit"
+                    disabled={sending}
+                    className="w-full group inline-flex items-center justify-center gap-2 bg-primary text-white font-semibold text-[14px] py-4 rounded-full hover:bg-primary-dark hover:-translate-y-[1px] transition-all shadow-[0_10px_30px_-8px_rgba(37,99,235,0.45)] disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0"
+                  >
+                    {sending ? "Sending…" : "Send message"}
+                    {!sending && (
+                      <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                      </svg>
+                    )}
+                  </button>
+                </form>
+              )}
 
               {/* WhatsApp */}
-              <div className="mt-6 pt-6 border-t border-[#E2E8F0] dark:border-[#334155] flex items-center gap-3">
-                <span className="text-[13px] text-muted dark:text-[#64748B]">
-                  Prefer to chat?
-                </span>
+              <div className="mt-6 pt-6 border-t border-border dark:border-[#334155] flex items-center gap-3">
+                <span className="text-[13px] text-muted dark:text-[#94A3B8]">Prefer to chat?</span>
                 <a
                   href="https://wa.me/919733814168"
                   target="_blank"
@@ -184,12 +196,12 @@ export default function ReachOut() {
 
           {/* RIGHT — Map + Contact */}
           <div
-            ref={infoReveal.ref}
-            className={`flex flex-col gap-5 transition-all duration-[800ms] ease-out ${infoReveal.visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-            style={{ transitionDelay: "150ms" }}
+            ref={infoRef}
+            className={`flex flex-col gap-5 transition-all duration-[800ms] ease-out ${infoVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+            style={{ transitionDelay: "120ms" }}
           >
             {/* Map */}
-            <div className="w-full h-[280px] md:h-[320px] rounded-[20px] overflow-hidden border border-[#E2E8F0] dark:border-[#1E293B]">
+            <div className="w-full h-[280px] md:h-[300px] rounded-2xl overflow-hidden border border-border dark:border-[#1E293B]">
               <iframe
                 title="Waglogy Office Location"
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9723.883543845237!2d88.58661149428748!3d27.319847043410004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e429bddf391c81%3A0xce3f453c207a3ebf!2sTech%20Waglogy%20LLP!5e0!3m2!1sen!2sin!4v1780586080598!5m2!1sen!2sin"
@@ -204,24 +216,24 @@ export default function ReachOut() {
 
             {/* Contact cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-[16px] p-5 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
-                <p className="text-[10px] font-bold text-muted dark:text-[#64748B] uppercase tracking-[0.12em] mb-2">Office</p>
-                <p className="text-[13px] font-medium text-[#111827] dark:text-white leading-relaxed">
+              <div className="rounded-2xl p-5 bg-bg-secondary dark:bg-[#0F172A] border border-border dark:border-[#1E293B]">
+                <p className="text-[10px] font-bold text-muted dark:text-[#94A3B8] uppercase tracking-[0.12em] mb-2">Office</p>
+                <p className="text-[13px] font-medium text-navy dark:text-white leading-relaxed">
                   Tadong Metro Point,<br />
                   Gangtok, Sikkim – 737102
                 </p>
               </div>
-              <div className="rounded-[16px] p-5 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
-                <p className="text-[10px] font-bold text-muted dark:text-[#64748B] uppercase tracking-[0.12em] mb-2">Contact</p>
-                <p className="text-[13px] font-medium text-[#111827] dark:text-white">+91 97338 14168</p>
-                <p className="text-[13px] font-medium text-primary mt-1">hello@waglogy.com</p>
+              <div className="rounded-2xl p-5 bg-bg-secondary dark:bg-[#0F172A] border border-border dark:border-[#1E293B]">
+                <p className="text-[10px] font-bold text-muted dark:text-[#94A3B8] uppercase tracking-[0.12em] mb-2">Contact</p>
+                <p className="text-[13px] font-medium text-navy dark:text-white">+91 97338 14168</p>
+                <a href="mailto:hello@waglogy.com" className="text-[13px] font-medium text-primary mt-1 block hover:underline">hello@waglogy.com</a>
               </div>
             </div>
 
             {/* Availability */}
-            <div className="rounded-[16px] px-5 py-4 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex items-center gap-3">
+            <div className="rounded-2xl px-5 py-4 bg-bg-secondary dark:bg-[#0F172A] border border-border dark:border-[#1E293B] flex items-center gap-3">
               <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-              <p className="text-[13px] font-medium text-[#111827] dark:text-white">
+              <p className="text-[13px] font-medium text-navy dark:text-white">
                 Available Mon – Sun · 9 AM to 7 PM IST
               </p>
             </div>

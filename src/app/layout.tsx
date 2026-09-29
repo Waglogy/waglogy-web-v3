@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import Analytics from "@/components/util/Analytics";
+import BottomNav from "@/components/layout/BottomNav";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 import ThemeProvider from "@/context/ThemeProvider";
@@ -18,6 +19,14 @@ const inter = Inter({
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+// Logotype only — the "Waglogy" wordmark. Body/headings stay Inter/Jakarta.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-logo",
   weight: ["500", "600", "700"],
   display: "swap",
 });
@@ -88,13 +97,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakarta.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${plusJakarta.variable} ${spaceGrotesk.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-full flex flex-col font-sans bg-bg text-body dark:bg-navy dark:text-bg-secondary" suppressHydrationWarning>
         <ThemeProvider>
           <JsonLd />
           <HashScroll />
           <EnquiryTracking />
           {children}
+          <BottomNav />
         </ThemeProvider>
         <Analytics />
       </body>
