@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { SERVICE_SLUGS } from "@/app/services/[slug]/page";
+import { generateStaticParams } from "@/app/services/[slug]/page";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.waglogy.com";
 
@@ -77,7 +77,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Static service pages — sourced from the same slug list the pages render from,
   // so every generated service page appears here.
-  const servicePages: MetadataRoute.Sitemap = SERVICE_SLUGS.map((slug) => ({
+  const servicePages: MetadataRoute.Sitemap = generateStaticParams().map(({ slug }) => ({
     url: `${siteConfig.url}/services/${slug}`,
     changeFrequency: "monthly",
     priority: 0.8,

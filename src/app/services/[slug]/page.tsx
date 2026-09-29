@@ -27,7 +27,7 @@ interface ServiceData {
 const servicesData: Record<string, ServiceData> = {
   "web-development": {
     num: "01",
-    title: "Website Development in Gangtok, Sikkim",
+    title: "Website Design & Development in Gangtok, Sikkim",
     tagline: "Websites for businesses across Sikkim.",
     description:
       "Based in Gangtok, Waglogy designs and develops websites for businesses across Sikkim. From company websites to travel booking platforms and online stores, we help customers understand your services and get in touch with your team.",
@@ -35,8 +35,7 @@ const servicesData: Record<string, ServiceData> = {
     //   1) Prices. The homepage mentions business websites "starting around
     //      ₹25,000". Decide whether to show starting prices here or keep
     //      "Pricing shared in your quote", and make the two pages consistent.
-    //   2) Delivery timelines. The FAQ below states 4–8 weeks (simple) / 8–12
-    //      weeks (web app). Confirm these still hold for these packages.
+    //   2) Delivery timelines are agreed after reviewing the project scope.
     //   3) Only advertise online payments / bookings for packages where the
     //      customer actually has (or will set up) the required provider account.
     packages: [
@@ -45,12 +44,12 @@ const servicesData: Record<string, ServiceData> = {
         summary:
           "A professional website that introduces your business, shows your services, and makes it easy for customers to reach you.",
         includes: [
-          "Mobile-friendly design that works on every phone",
+          "Responsive layouts for mobile, tablet, and desktop",
           "Core pages — Home, About, Services, Gallery, Contact",
           "Enquiry and contact form",
           "One-tap WhatsApp and call buttons",
           "Google Maps location and business details",
-          "Basic SEO setup so people in Sikkim can find you on Google",
+          "Page titles, descriptions, sitemap, and basic technical SEO",
         ],
         note: "Pricing and timeline shared in your quote.",
       },
@@ -83,24 +82,24 @@ const servicesData: Record<string, ServiceData> = {
     ],
     features: [
       {
-        title: "Server-Side Rendering",
-        text: "Pre-rendered pages for instant load times and better search engine indexing. Your content is visible to Google before JavaScript even loads.",
+        title: "Pages Search Engines Can Read",
+        text: "Your main page content is delivered in the initial HTML, making it accessible to visitors and search engines without waiting for client-side scripts.",
       },
       {
         title: "Responsive Design",
-        text: "Every layout adapts seamlessly from mobile to ultrawide. We test on real devices, not just browser emulators.",
+        text: "Layouts adapt to phones, tablets, and desktops, with readable text, clear navigation, and easy-to-use enquiry forms.",
       },
       {
         title: "Performance Optimized",
-        text: "Sub-2-second load times through image optimization, code splitting, lazy loading, and CDN delivery. Speed is a feature, not a bonus.",
+        text: "We optimise images, fonts, and page scripts, then check loading performance before launch. Results depend on the content, hosting, and connection.",
       },
       {
         title: "CMS Integration",
-        text: "Connect any headless CMS so your team can update content without touching code. We set up structured content models that scale.",
+        text: "If you need to manage content yourself, we can include an editor for services, photos, products, or articles in your project scope.",
       },
       {
         title: "Analytics & Tracking",
-        text: "Built-in analytics setup with conversion tracking, heatmaps, and user flow analysis so you know exactly how visitors behave.",
+        text: "We can configure analytics and enquiry tracking for the actions that matter to your business, such as form submissions, calls, and WhatsApp clicks.",
       },
       {
         title: "SEO Architecture",
@@ -141,16 +140,32 @@ const servicesData: Record<string, ServiceData> = {
     ],
     faqs: [
       {
-        q: "How long does a typical website project take?",
-        a: "Most projects take 4-8 weeks from kickoff to launch, depending on complexity. A simple marketing site is closer to 4 weeks; a full web application with user accounts and dashboards is 8-12 weeks.",
+        q: "How much does website design in Sikkim cost?",
+        a: "The cost depends on the number of pages, design requirements, content, and features such as bookings, payments, or a content editor. Share your requirements for an itemised quote. Ask us to separate the website build from domain, hosting, and ongoing maintenance costs.",
       },
       {
-        q: "Do you work with WordPress?",
-        a: "We can, but we generally recommend modern frameworks like Next.js for better performance, security, and scalability. We're happy to discuss the best fit for your specific needs.",
+        q: "Can you build a website for a hotel, homestay, or tour business?",
+        a: "Yes. We can plan a website around your rooms, tours, packages, photos, and booking enquiries. Live availability and online payments depend on the booking and payment services included in the agreed project scope.",
       },
       {
-        q: "What about ongoing maintenance?",
-        a: "We offer maintenance plans that include security updates, performance monitoring, content updates, and priority support. Most clients choose a monthly retainer.",
+        q: "Do I need to be in Gangtok to work with Waglogy?",
+        a: "No. Our team is based in Gangtok, Sikkim, and we can discuss requirements, review designs, and share progress remotely with businesses elsewhere in Sikkim and beyond.",
+      },
+      {
+        q: "How long does a website project take?",
+        a: "We agree on a delivery schedule after reviewing your pages, content, and features. Booking systems, online stores, and custom integrations need more work than a simple business website. Having your text, photos, and feedback ready helps keep the project on schedule.",
+      },
+      {
+        q: "Will my website appear on Google?",
+        a: "We include technical SEO foundations such as descriptive page titles, a sitemap, and content that search engines can read. Google decides whether and where pages appear. Search visibility also depends on useful content, competition, and ongoing work; a website build does not guarantee a particular ranking.",
+      },
+      {
+        q: "Do you work with WordPress or redesign existing websites?",
+        a: "We can discuss WordPress, a custom build, or a redesign based on your requirements. For an existing website, we review its content and URLs so the migration plan can preserve useful pages and redirect any addresses that change.",
+      },
+      {
+        q: "What about updates after launch?",
+        a: "We offer ongoing maintenance and content support. The quote should make clear which updates your team can handle, what support is included, and which services have recurring charges.",
       },
     ],
     color: "primary",
@@ -727,7 +742,9 @@ export async function generateMetadata({
     notFound();
   }
 
-  const title = service.title;
+  const title = slug === "web-development"
+    ? "Website Design in Gangtok, Sikkim"
+    : service.title;
   const description = slug === "web-development"
     ? "Website design and development in Gangtok, Sikkim. Waglogy builds business websites, online stores and booking platforms. Discuss your project with our team."
     : `${service.tagline} ${service.description}`.slice(0, 300);
@@ -746,9 +763,8 @@ export async function generateMetadata({
   };
 }
 
-// Single source of truth for the service pages that exist. Exported so the
-// sitemap lists exactly the pages that render here — no separate list to drift.
-export const SERVICE_SLUGS = Object.keys(servicesData);
+// The sitemap uses generateStaticParams so its URLs match these service pages.
+const SERVICE_SLUGS = Object.keys(servicesData);
 
 // Pre-render every known service page as static HTML (best for SEO + AI crawlers).
 export function generateStaticParams() {
@@ -888,6 +904,54 @@ export default async function ServiceDetailPage({
                 >
                   See recent work →
                 </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {slug === "web-development" && (
+          <section className="w-full bg-white dark:bg-neutral-600 py-14 md:py-20 border-b border-neutral-50 dark:border-neutral-500">
+            <div className="max-w-7xl mx-auto px-6">
+              <h2 className="text-2xl md:text-3xl font-black text-neutral-600 dark:text-white mb-4">
+                Plan a website around your customers
+              </h2>
+              <p className="text-base text-neutral-300 dark:text-neutral-100 leading-relaxed max-w-3xl mb-8">
+                A visitor should be able to understand your services, see your work, and
+                contact you easily. For a Sikkim travel business, that might mean tour
+                itineraries and booking enquiries. For a local service business, it
+                might mean a clear service list, location details, and a call button.
+                We agree on those priorities before designing your pages.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="text-lg font-black text-neutral-600 dark:text-white mb-3">
+                    What to share for a website quote
+                  </h3>
+                  <ul className="list-disc pl-5 space-y-2 text-sm text-neutral-300 dark:text-neutral-100 leading-relaxed">
+                    <li>Your business, customers, and the services or products you offer.</li>
+                    <li>The pages and features you need, including bookings or payments.</li>
+                    <li>Your existing website, logo, photos, and available content.</li>
+                    <li>Your budget range, target launch date, and support needs.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="text-lg font-black text-neutral-600 dark:text-white mb-3">
+                    Explore our work before you decide
+                  </h3>
+                  <p className="text-sm text-neutral-300 dark:text-neutral-100 leading-relaxed mb-4">
+                    Browse Waglogy&apos;s projects to discuss the design and functionality
+                    relevant to your business. We can use those examples to shape your brief.
+                  </p>
+                  <Link href="/projects" className="font-bold text-primary-200 dark:text-primary-100 hover:underline">
+                    Explore website and software projects →
+                  </Link>
+                  <p className="text-sm text-neutral-300 dark:text-neutral-100 leading-relaxed mt-5">
+                    Need customer accounts, internal workflows, or a custom platform?
+                    {" "}<Link href="/services/application-development" className="font-bold text-primary-200 dark:text-primary-100 hover:underline">
+                      Explore application development
+                    </Link>{" "}alongside your website requirements.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
