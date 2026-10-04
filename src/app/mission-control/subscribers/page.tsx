@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/context/AuthProvider";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api/client";
+import { ControlIcon } from "../_components/ControlUI";
 import MissionControlShell from "../_components/MissionControlShell";
 
 interface Subscriber {
@@ -134,14 +135,15 @@ export default function SubscribersDashboard() {
             <div className="w-6 h-6 border-2 border-primary-200 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : subscribers.length === 0 ? (
-          <div className="text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
+          <div className="mc-empty text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
             <p className="text-neutral-300 dark:text-neutral-200 font-medium">No subscribers yet.</p>
           </div>
         ) : (
-          <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+          <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
             {subscribers.map((s) => (
-              <div key={s._id} className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-neutral-50 dark:border-neutral-600 last:border-b-0 hover:bg-neutral-50/50 dark:hover:bg-neutral-600/50 transition-colors">
-                <div className="min-w-0">
+              <div key={s._id} className="mc-list-row flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-neutral-50 dark:border-neutral-600 last:border-b-0 hover:bg-neutral-50/50 dark:hover:bg-neutral-600/50 transition-colors">
+                <span className="mc-entity-icon"><ControlIcon name="mail" /></span>
+                <div className="min-w-0 flex-1">
                   <a href={`mailto:${s.email}`} className="text-[14px] font-semibold text-primary-200 hover:underline break-all">{s.email}</a>
                   <p className="text-[12px] text-neutral-300 dark:text-neutral-200 mt-0.5">
                     <span className="capitalize">{s.source}</span> · {new Date(s.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
@@ -150,7 +152,7 @@ export default function SubscribersDashboard() {
                 <button
                   onClick={() => remove(s._id, s.email)}
                   className="shrink-0 w-9 h-9 rounded-lg border border-neutral-100 dark:border-neutral-500 flex items-center justify-center text-neutral-400 dark:text-neutral-200 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors"
-                  title="Remove"
+                  title="Remove" aria-label="Remove subscriber"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

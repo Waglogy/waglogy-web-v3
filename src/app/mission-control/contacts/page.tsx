@@ -191,7 +191,7 @@ export default function ContactsDashboard() {
             <div className="w-6 h-6 border-2 border-primary-200 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : visible.length === 0 ? (
-          <div className="text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
+          <div className="mc-empty text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
             <p className="text-neutral-300 dark:text-neutral-200 font-medium">
               {filter === "all" ? "No submissions yet." : `No “${filter.replace("-", " ")}” submissions.`}
             </p>
@@ -199,7 +199,7 @@ export default function ContactsDashboard() {
         ) : (
           <div className="space-y-4">
             {visible.map((c) => (
-              <div key={c._id} className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5 sm:p-6">
+              <div key={c._id} className="mc-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5 sm:p-6">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                   {/* Left — identity */}
                   <div className="min-w-0">

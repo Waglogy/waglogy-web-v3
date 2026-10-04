@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/context/AuthProvider";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api/client";
+import { StatCard as SummaryCard, ControlIcon } from "../_components/ControlUI";
 import MissionControlShell from "../_components/MissionControlShell";
 import { fmtINR, Account, JournalEntry } from "./_lib";
 
@@ -223,7 +224,7 @@ export default function FinanceDashboard() {
               <p className="text-neutral-300 dark:text-neutral-200 font-medium">No transactions yet.</p>
             </div>
           ) : (
-            <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+            <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
               {dashboard.recent.map((e) => (
                 <TransactionRow key={e._id} entry={e} />
               ))}
@@ -337,21 +338,6 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   );
 }
 
-function SummaryCard({ label, value, accent, sub }: { label: string; value: string; accent: "primary" | "green" | "red" | "neutral"; sub?: string }) {
-  const accentCls = {
-    primary: "text-primary-200",
-    green: "text-green-600 dark:text-green-400",
-    red: "text-red-600 dark:text-red-400",
-    neutral: "text-neutral-600 dark:text-white",
-  }[accent];
-  return (
-    <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">{label}</p>
-      <p className={`text-xl font-black mt-2 ${accentCls}`}>{value}</p>
-      {sub && <p className="text-xs text-neutral-300 dark:text-neutral-200 mt-1">{sub}</p>}
-    </div>
-  );
-}
 
 function TransactionRow({ entry }: { entry: JournalEntry }) {
   const isIn = entry.direction === "in";
@@ -359,8 +345,9 @@ function TransactionRow({ entry }: { entry: JournalEntry }) {
     ? `${isIn ? "+" : "−"} ${fmtINR(entry.totalDebit)}`
     : fmtINR(entry.totalDebit);
   return (
-    <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-neutral-50 dark:border-neutral-600 last:border-b-0">
-      <div className="min-w-0">
+    <div className="mc-list-row flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-neutral-50 dark:border-neutral-600 last:border-b-0">
+      <span className="mc-entity-icon"><ControlIcon name={entry.source === "payment" ? "wallet" : "folder"} /></span>
+      <div className="min-w-0 flex-1">
         <p className="text-sm font-bold text-neutral-600 dark:text-white truncate">{entry.description}</p>
         <p className="text-xs text-neutral-300 dark:text-neutral-200 mt-0.5">
           {entry.entryNo}

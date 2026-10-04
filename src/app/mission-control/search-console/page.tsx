@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useAuth } from "@/context/AuthProvider";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api/client";
+import { StatCard } from "../_components/ControlUI";
 import MissionControlShell from "../_components/MissionControlShell";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.waglogy.com";
@@ -265,13 +266,13 @@ export default function SearchConsoleDashboard() {
               <div className="w-6 h-6 border-2 border-primary-200 border-t-transparent rounded-full animate-spin" />
             </div>
           ) : reports.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
+            <div className="mc-empty text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
               <p className="text-neutral-300 dark:text-neutral-200 font-medium">
                 No reports yet. Import a Search Console export to get started.
               </p>
             </div>
           ) : (
-            <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+            <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[13px]">
                   <thead className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200 border-b border-neutral-100 dark:border-neutral-500">
@@ -319,15 +320,6 @@ export default function SearchConsoleDashboard() {
   );
 }
 
-function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5">
-      <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">{label}</p>
-      <p className="mt-1.5 text-2xl font-black text-neutral-600 dark:text-white">{value}</p>
-      {hint && <p className="mt-1 text-[11px] text-neutral-300 dark:text-neutral-200">{hint}</p>}
-    </div>
-  );
-}
 
 function MetricTable({
   title,
@@ -347,7 +339,7 @@ function MetricTable({
   const shown = sorted.slice(0, TABLE_ROW_LIMIT);
   const hidden = sorted.length - shown.length;
   return (
-    <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+    <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
       <div className="px-5 py-3.5 border-b border-neutral-100 dark:border-neutral-500 flex items-center justify-between">
         <h4 className="text-[14px] font-black text-neutral-600 dark:text-white">{title}</h4>
         <span className="text-[11px] text-neutral-300 dark:text-neutral-200">

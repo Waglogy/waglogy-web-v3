@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "@/context/AuthProvider";
 import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api/client";
+import { StatCard, ControlIcon, EmptyState } from "../_components/ControlUI";
 import MissionControlShell from "../_components/MissionControlShell";
 import MissionForm from "./MissionForm";
 import {
@@ -124,7 +125,7 @@ export default function MissionsDashboard() {
                 title="Overdue"
                 accent="red"
                 tasks={na!.overdue}
-                empty="Nothing overdue 🎉"
+                empty="Nothing overdue"
                 onGo={(m) => router.push(`/mission-control/missions/${m}`)}
               />
               <AttentionColumn
@@ -146,12 +147,11 @@ export default function MissionsDashboard() {
 
           {/* Mission cards */}
           {!data || data.missions.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
-              <p className="text-neutral-300 dark:text-neutral-200 font-medium mb-4">No active missions yet.</p>
+            <EmptyState title="Room for your next big idea" description="Create a mission to keep its tasks, progress, and next steps together.">
               <button onClick={openCreate} className="px-5 py-2.5 rounded-xl bg-primary-200 hover:bg-primary-300 text-white text-sm font-bold transition-colors">
                 Create your first mission
               </button>
-            </div>
+            </EmptyState>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
               {data.missions.map((m) => (
@@ -174,19 +174,6 @@ export default function MissionsDashboard() {
   );
 }
 
-function StatCard({ label, value, accent = "neutral" }: { label: string; value: string; accent?: "neutral" | "primary" | "red" }) {
-  const cls = {
-    neutral: "text-neutral-600 dark:text-white",
-    primary: "text-primary-200",
-    red: "text-red-600 dark:text-red-400",
-  }[accent];
-  return (
-    <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5">
-      <p className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">{label}</p>
-      <p className={`text-xl font-black mt-2 ${cls}`}>{value}</p>
-    </div>
-  );
-}
 
 function AttentionColumn({
   title,
@@ -203,7 +190,7 @@ function AttentionColumn({
 }) {
   const dot = { red: "bg-red-500", amber: "bg-amber-500", orange: "bg-orange-500" }[accent];
   return (
-    <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5">
+    <div className="mc-attention">
       <div className="flex items-center gap-2 mb-3">
         <span className={`w-2 h-2 rounded-full ${dot}`} />
         <h3 className="text-sm font-black text-neutral-600 dark:text-white">{title}</h3>
@@ -215,7 +202,7 @@ function AttentionColumn({
         <ul className="space-y-2 max-h-64 overflow-y-auto">
           {tasks.slice(0, 8).map((t) => (
             <li key={t._id}>
-              <button onClick={() => onGo(t.missionId)} className="w-full text-left group">
+              <button onClick={() => onGo(t.missionId)} className="mc-attention-task w-full text-left group">
                 <div className="flex items-center gap-2">
                   <span className={`px-1.5 py-0.5 rounded text-[10px] font-black ${PRIORITY_STYLES[t.priority]}`}>{t.priority}</span>
                   <span className="text-sm font-bold text-neutral-600 dark:text-white truncate group-hover:text-primary-200 transition-colors">{t.title}</span>
@@ -242,7 +229,8 @@ function MissionCard({ mission: m, onOpen }: { mission: Mission; onOpen: () => v
   const counts = m.taskCounts;
 
   return (
-    <button onClick={onOpen} className="text-left bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 p-5 sm:p-6 flex flex-col hover:border-primary-200 dark:hover:border-primary-200 transition-colors">
+    <button onClick={onOpen} className="mc-entity-card mc-mission-card text-left">
+      <div className="mc-card-kicker"><span className="mc-entity-icon"><ControlIcon name="folder" /></span><span className={`mc-status px-2.5 py-1 text-[11px] border capitalize ${MISSION_STATUS_STYLES[m.status]}`}>{labelize(m.status)}</span></div>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -251,7 +239,7 @@ function MissionCard({ mission: m, onOpen }: { mission: Mission; onOpen: () => v
           </div>
           {m.client && <p className="text-xs text-neutral-300 dark:text-neutral-200 mt-1 truncate">{m.client}</p>}
         </div>
-        <span className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold border capitalize ${MISSION_STATUS_STYLES[m.status]}`}>{labelize(m.status)}</span>
+
       </div>
 
       {/* Progress */}
@@ -260,32 +248,31 @@ function MissionCard({ mission: m, onOpen }: { mission: Mission; onOpen: () => v
           <span className="font-bold text-neutral-400 dark:text-neutral-200">{progress}% done</span>
           <span className="text-neutral-300 dark:text-neutral-200">{counts ? `${counts.done}/${counts.total} tasks` : "0 tasks"}</span>
         </div>
-        <div className="h-2 rounded-full bg-neutral-100 dark:bg-neutral-600 overflow-hidden">
+        <div className="mc-progress-track" role="progressbar" aria-label={`${m.name} progress`} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
           <div className={`h-full rounded-full ${MISSION_BAR_COLORS[m.color]} transition-all`} style={{ width: `${progress}%` }} />
         </div>
       </div>
 
       {/* Next action */}
-      <div className="mt-4 pt-4 border-t border-neutral-50 dark:border-neutral-600 min-h-[3rem]">
+      <div className="mc-next-action">
         {m.nextAction ? (
           <>
             <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200 mb-1">Next up</p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className={`px-1.5 py-0.5 rounded text-[10px] font-black ${PRIORITY_STYLES[m.nextAction.priority]}`}>{m.nextAction.priority}</span>
               <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border capitalize ${TASK_STATUS_STYLES[m.nextAction.status]}`}>{labelize(m.nextAction.status)}</span>
-              <span className="text-sm font-bold text-neutral-600 dark:text-white truncate">{m.nextAction.title}</span>
+              <span className="mc-next-title">{m.nextAction.title}</span>
             </div>
           </>
         ) : (
-          <p className="text-sm text-neutral-300 dark:text-neutral-200">{counts && counts.total > 0 ? "All tasks done 🎉" : "No tasks yet"}</p>
+          <p className="text-sm text-neutral-300 dark:text-neutral-200">{counts && counts.total > 0 ? "All tasks complete" : "No tasks yet"}</p>
         )}
       </div>
 
-      {dl && (
-        <div className="mt-3">
-          <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${dl.cls}`}>{dl.label}</span>
-        </div>
-      )}
+      <div className="mc-card-footer">
+        {dl ? <span className={`mc-deadline ${dl.cls}`}><ControlIcon name="clock" />{dl.label}</span> : <span>No deadline set</span>}
+        <span className="mc-card-open">Open mission<ControlIcon name="arrow" /></span>
+      </div>
     </button>
   );
 }

@@ -193,7 +193,7 @@ export default function ProjectsDashboard() {
             <div className="w-6 h-6 border-2 border-primary-200 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : projects.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="mc-empty text-center py-20">
             <p className="text-neutral-300 dark:text-neutral-200 font-medium mb-4">No projects yet</p>
             <button
               onClick={() => router.push("/mission-control/projects/new")}
@@ -203,7 +203,7 @@ export default function ProjectsDashboard() {
             </button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+          <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
             {/* Table Header */}
             <div className="hidden md:grid grid-cols-[60px_60px_1fr_120px_100px_80px_100px_80px] gap-4 px-6 py-3 bg-neutral-50 dark:bg-neutral-600 border-b border-neutral-100 dark:border-neutral-500">
               <span className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">Order</span>

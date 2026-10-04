@@ -172,7 +172,7 @@ export default function AccountsPage() {
             return (
               <div key={t}>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200 mb-2">{TYPE_LABELS[t]}</h3>
-                <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+                <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
                   {rows.map((a) => (
                     <div key={a._id} className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3.5 border-b border-neutral-50 dark:border-neutral-600 last:border-b-0">
                       <div className="flex items-center gap-3 min-w-0">

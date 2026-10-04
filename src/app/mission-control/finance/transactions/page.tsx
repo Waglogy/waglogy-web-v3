@@ -119,14 +119,14 @@ export default function TransactionsPage() {
           <p className="text-neutral-300 dark:text-neutral-200 font-medium">No transactions found.</p>
         </div>
       ) : (
-        <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+        <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
           {entries.map((e) => {
             const isIn = e.direction === "in";
             const isPayment = e.source === "payment";
             const open = expanded === e._id;
             return (
               <div key={e._id} className="border-b border-neutral-50 dark:border-neutral-600 last:border-b-0">
-                <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4">
+                <div className="mc-list-row flex items-center justify-between gap-4 px-5 sm:px-6 py-4">
                   <button onClick={() => setExpanded(open ? null : e._id)} className="flex-1 min-w-0 text-left">
                     <p className="text-sm font-bold text-neutral-600 dark:text-white truncate">{e.description}</p>
                     <p className="text-xs text-neutral-300 dark:text-neutral-200 mt-0.5">

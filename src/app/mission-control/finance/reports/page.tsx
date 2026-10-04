@@ -164,7 +164,7 @@ export default function ReportsPage() {
       ) : (
         <>
           {tab === "trial" && trial && (
-            <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+            <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
               <div className="grid grid-cols-[1fr_120px_120px] gap-4 px-6 py-3 bg-neutral-50 dark:bg-neutral-600 border-b border-neutral-100 dark:border-neutral-500">
                 <span className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">Account</span>
                 <span className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200 text-right">Debit</span>
@@ -180,7 +180,7 @@ export default function ReportsPage() {
                 </div>
               ))}
               <div className="grid grid-cols-[1fr_120px_120px] gap-4 px-6 py-3.5 bg-neutral-50 dark:bg-neutral-600 border-t border-neutral-100 dark:border-neutral-500">
-                <span className="text-sm font-black text-neutral-600 dark:text-white">Total {trial.balanced ? "✓ balanced" : "⚠ unbalanced"}</span>
+                <span className="text-sm font-black text-neutral-600 dark:text-white">Total {trial.balanced ? "balanced" : "unbalanced"}</span>
                 <span className="text-sm font-black text-neutral-600 dark:text-white text-right">{fmtINR(trial.totalDebit)}</span>
                 <span className="text-sm font-black text-neutral-600 dark:text-white text-right">{fmtINR(trial.totalCredit)}</span>
               </div>
@@ -204,7 +204,7 @@ export default function ReportsPage() {
                 <p className="text-neutral-300 dark:text-neutral-200 font-medium">Select an account and click Run.</p>
               </div>
             ) : (
-              <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+              <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
                 <div className="px-6 py-3.5 border-b border-neutral-100 dark:border-neutral-500 flex items-center justify-between">
                   <span className="text-sm font-black text-neutral-600 dark:text-white">{ledger.account.code} · {ledger.account.name}</span>
                   <span className="text-sm font-black text-neutral-600 dark:text-white">Balance: {fmtINR(ledger.balance)}</span>
@@ -238,7 +238,7 @@ const inputCls = "px-3 py-2.5 rounded-xl border border-neutral-100 dark:border-n
 
 function PnlSection({ title, rows, total }: { title: string; rows: { account: { code: string; name: string }; amount: number }[]; total: number }) {
   return (
-    <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+    <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
       <div className="px-6 py-3 bg-neutral-50 dark:bg-neutral-600 border-b border-neutral-100 dark:border-neutral-500">
         <span className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">{title}</span>
       </div>

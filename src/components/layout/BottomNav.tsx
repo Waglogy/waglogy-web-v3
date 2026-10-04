@@ -61,6 +61,8 @@ export default function BottomNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if (pathname === "/mission-control" || pathname.startsWith("/mission-control/")) return null;
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 

@@ -62,7 +62,7 @@ export default function EditClientPage() {
           <div className="w-6 h-6 border-2 border-primary-200 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : notFound || !client ? (
-        <div className="text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
+        <div className="mc-empty text-center py-20 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
           <p className="text-neutral-300 dark:text-neutral-200 font-medium">Client not found.</p>
         </div>
       ) : (

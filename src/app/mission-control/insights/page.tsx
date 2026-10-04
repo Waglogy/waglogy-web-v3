@@ -178,14 +178,14 @@ export default function InsightsDashboard() {
             <div className="w-6 h-6 border-2 border-primary-200 border-t-transparent rounded-full animate-spin" />
           </div>
         ) : insights.length === 0 ? (
-          <div className="text-center py-20">
+          <div className="mc-empty text-center py-20">
             <p className="text-neutral-300 dark:text-neutral-200 font-medium mb-4">No insights yet</p>
             <button onClick={() => router.push("/mission-control/insights/new")} className="px-5 py-2.5 rounded-xl bg-primary-200 hover:bg-primary-300 text-white text-sm font-bold transition-colors">
               Write your first insight
             </button>
           </div>
         ) : (
-          <div className="bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
+          <div className="mc-table-panel bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500 overflow-hidden">
             {/* Header */}
             <div className="hidden md:grid grid-cols-[60px_60px_1fr_120px_80px_80px_80px_100px_80px] gap-4 px-6 py-3 bg-neutral-50 dark:bg-neutral-600 border-b border-neutral-100 dark:border-neutral-500">
               <span className="text-xs font-bold uppercase tracking-wider text-neutral-300 dark:text-neutral-200">Order</span>

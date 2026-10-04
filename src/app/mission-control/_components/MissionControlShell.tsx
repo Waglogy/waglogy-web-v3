@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ControlIcon } from "./ControlUI";
+import Link from "next/link";
 import { useAuth } from "@/context/AuthProvider";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -95,134 +97,88 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
+const NAV_GROUPS = [
+  { label: "Workspace", items: ["Missions", "Clients", "Leads", "Finance"] },
+  { label: "Website", items: ["Projects", "Insights"] },
+  { label: "Audience", items: ["Contacts", "Subscribers"] },
+];
+
 export default function MissionControlShell({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLButtonElement>(null);
+  const current = NAV_ITEMS.find(item => pathname === item.href || pathname.startsWith(`${item.href}/`));
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    const menuButton = menuRef.current;
+    document.body.style.overflow = "hidden";
+    drawerRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key !== "Tab") return;
+      const controls = drawerRef.current?.querySelectorAll<HTMLElement>('a[href], button');
+      if (!controls?.length) return;
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+      menuButton?.focus();
+    };
+  }, [mobileOpen]);
 
-  const navContent = (
-    <>
-      {/* Brand */}
-      <div className="px-5 py-6">
-        <button
-          onClick={() => router.push("/mission-control/projects")}
-          className="flex items-center gap-2.5 text-left"
-        >
-          <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary-200 text-white font-black text-sm shrink-0">
-            MC
-          </span>
-          <span className="text-base font-black text-neutral-600 dark:text-white leading-tight">
-            Mission Control
-          </span>
-        </button>
-      </div>
-
-      {/* Nav links */}
-      <nav className="flex-1 px-3 space-y-1">
-        {NAV_ITEMS.map((item) => {
-          const active = isActive(item.href);
-          return (
-            <button
-              key={item.href}
-              onClick={() => {
-                router.push(item.href);
-                setMobileOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors ${
-                active
-                  ? "bg-primary-50 dark:bg-primary-600/30 text-primary-200 dark:text-primary-100"
-                  : "text-neutral-400 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-600/50 hover:text-primary-200"
-              }`}
-            >
-              <span className={active ? "text-primary-200 dark:text-primary-100" : "text-neutral-300 dark:text-neutral-200"}>
-                {item.icon}
-              </span>
-              {item.label}
-            </button>
-          );
+  const navContent = <>
+    <Link href="/mission-control/missions" className="mc-brand" onClick={() => setMobileOpen(false)}>
+      <span className="mc-mark">w</span>
+      <span><strong>Waglogy</strong><small>Mission Control</small></span>
+    </Link>
+    <nav className="mc-nav" aria-label="Mission Control">
+      {NAV_GROUPS.map(group => <div className="mc-nav-group" key={group.label}>
+        <p className="mc-eyebrow">{group.label}</p>
+        {group.items.map(label => {
+          const item = NAV_ITEMS.find(item => item.label === label)!;
+          const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+          return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={`mc-nav-link ${active ? "is-active" : ""}`}>
+            {item.icon}<span>{item.label}</span>{active && <span className="mc-active-dot" />}
+          </Link>;
         })}
-      </nav>
-
-      {/* User + Sign out */}
-      <div className="px-3 py-4 border-t border-neutral-100 dark:border-neutral-500 mt-auto">
-        <div className="flex items-center gap-3 px-3 py-2">
-          <span className="flex items-center justify-center w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-600 text-neutral-500 dark:text-white font-black text-xs shrink-0">
-            {user?.name?.charAt(0).toUpperCase() ?? "?"}
-          </span>
-          <span className="text-sm font-bold text-neutral-600 dark:text-white truncate">
-            {user?.name}
-          </span>
-        </div>
-        <button
-          onClick={logout}
-          className="w-full flex items-center gap-3 px-3 py-2.5 mt-1 rounded-xl text-sm font-bold text-neutral-400 dark:text-neutral-200 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors"
-        >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          Sign Out
-        </button>
-      </div>
-    </>
-  );
-
-  return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-neutral-600">
-      {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-white dark:bg-neutral-500 border-b border-neutral-100 dark:border-neutral-500 px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-primary-200 text-white font-black text-xs">
-            MC
-          </span>
-          <span className="text-base font-black text-neutral-600 dark:text-white">
-            Mission Control
-          </span>
-        </div>
-        <button
-          onClick={() => setMobileOpen(true)}
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-neutral-500 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-600 transition-colors"
-          aria-label="Open menu"
-        >
-          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </header>
-
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 flex-col bg-white dark:bg-neutral-500 border-r border-neutral-100 dark:border-neutral-500 z-30">
-        {navContent}
-      </aside>
-
-      {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-40">
-          <div
-            className="absolute inset-0 bg-black/40"
-            onClick={() => setMobileOpen(false)}
-          />
-          <aside className="absolute inset-y-0 left-0 w-64 flex flex-col bg-white dark:bg-neutral-500 border-r border-neutral-100 dark:border-neutral-500 shadow-xl">
-            <button
-              onClick={() => setMobileOpen(false)}
-              className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center text-neutral-400 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-600 transition-colors"
-              aria-label="Close menu"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-            {navContent}
-          </aside>
-        </div>
-      )}
-
-      {/* Content */}
-      <div className="lg:pl-64">
-        <main className="max-w-7xl mx-auto px-6 py-8">{children}</main>
+      </div>)}
+    </nav>
+    <div className="mc-sidebar-bottom">
+      <Link href="/" className="mc-website-link">Visit website <ControlIcon name="external" /></Link>
+      <div className="mc-profile"><span className="mc-avatar">{user?.name?.charAt(0).toUpperCase() ?? "W"}</span><div><strong>{user?.name || "Your workspace"}</strong><small>Administrator</small></div>
+        <button onClick={() => { logout(); router.replace("/mission-control"); }} title="Sign out" aria-label="Sign out" className="mc-signout"><ControlIcon name="logout" /></button>
       </div>
     </div>
-  );
+  </>;
+
+  return <div className="mc-app">
+    <aside className="mc-sidebar hidden lg:flex">{navContent}</aside>
+    <div className="lg:pl-64">
+      <header className="mc-topbar">
+        <div className="flex items-center gap-3">
+          <button ref={menuRef} className="mc-menu lg:hidden" aria-label="Open navigation" aria-expanded={mobileOpen} aria-controls="mc-drawer" onClick={() => setMobileOpen(true)}><ControlIcon name="menu" /></button>
+          <span className="mc-breadcrumb">Workspace <span>/</span> <strong>{current?.label ?? "Mission Control"}</strong></span>
+        </div>
+        <span className="mc-topbar-note"><span /> A little clarity. A lot of possibility.</span>
+      </header>
+      <main className="mc-content">{children}</main>
+      <footer className="mc-footer">Made for a more focused day.<span>Waglogy · Mission Control</span></footer>
+    </div>
+    {mobileOpen && <div className="mc-drawer-overlay lg:hidden">
+      <div className="mc-backdrop" onClick={() => setMobileOpen(false)} />
+      <aside ref={drawerRef} id="mc-drawer" className="mc-sidebar mc-mobile-sidebar" role="dialog" aria-modal="true" aria-label="Navigation">
+        <button onClick={() => setMobileOpen(false)} className="mc-close" aria-label="Close navigation"><ControlIcon name="close" /></button>
+        {navContent}
+      </aside>
+    </div>}
+  </div>;
 }

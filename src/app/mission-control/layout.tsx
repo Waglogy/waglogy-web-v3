@@ -1,3 +1,4 @@
+import "./mission-control.css";
 import AuthProvider from "@/context/AuthProvider";
 
 export const metadata = {
@@ -10,5 +11,5 @@ export default function MissionControlLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <AuthProvider>{children}</AuthProvider>;
+  return <AuthProvider><div className="mc-theme">{children}</div></AuthProvider>;
 }

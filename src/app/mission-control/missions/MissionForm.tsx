@@ -86,7 +86,7 @@ export default function MissionForm({ mission, onClose, onSaved, onError }: Prop
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto bg-white dark:bg-neutral-500 rounded-t-2xl sm:rounded-2xl border border-neutral-100 dark:border-neutral-500 shadow-xl">
+      <div className="mc-form-dialog relative w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto bg-white dark:bg-neutral-500 rounded-t-2xl sm:rounded-2xl border border-neutral-100 dark:border-neutral-500 shadow-xl">
         <div className="sticky top-0 flex items-center justify-between px-6 py-4 bg-white dark:bg-neutral-500 border-b border-neutral-100 dark:border-neutral-500">
           <h3 className="text-lg font-black text-neutral-600 dark:text-white">{isEdit ? "Edit Mission" : "New Mission"}</h3>
           <button onClick={onClose} className="w-8 h-8 rounded-lg flex items-center justify-center text-neutral-400 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-600 transition-colors" aria-label="Close">

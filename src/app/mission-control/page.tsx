@@ -14,7 +14,7 @@ export default function MissionControlPage() {
 
   useEffect(() => {
     if (!isLoading && user) {
-      router.replace("/mission-control/projects");
+      router.replace("/mission-control/missions");
     }
   }, [user, isLoading, router]);
 
@@ -25,7 +25,7 @@ export default function MissionControlPage() {
 
     try {
       await login(email, password);
-      router.replace("/mission-control/projects");
+      router.replace("/mission-control/missions");
     } catch {
       setError("Invalid email or password");
     } finally {
@@ -44,9 +44,10 @@ export default function MissionControlPage() {
   if (user) return null;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-600 px-4">
+    <div className="mc-login min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        <div className="bg-white dark:bg-neutral-500 rounded-2xl shadow-lg p-8">
+        <div className="mc-login-card bg-white dark:bg-neutral-500 rounded-2xl p-8">
+          <p className="mc-login-brand">WAGLOGY <span> / MISSION CONTROL</span></p>
           {/* Header */}
           <div className="text-center mb-8">
             <div className="w-12 h-12 bg-primary-200/10 dark:bg-primary-200/20 rounded-xl flex items-center justify-center mx-auto mb-4">
@@ -55,10 +56,10 @@ export default function MissionControlPage() {
               </svg>
             </div>
             <h1 className="text-2xl font-black text-neutral-600 dark:text-white">
-              Mission Control
+              Welcome back.
             </h1>
             <p className="text-sm text-neutral-300 dark:text-neutral-200 mt-1">
-              Admin access only
+              A calm place to move good work forward.
             </p>
           </div>
 
@@ -79,6 +80,7 @@ export default function MissionControlPage() {
               </label>
               <input
                 id="email"
+                autoComplete="username"
                 type="email"
                 required
                 value={email}
@@ -94,6 +96,7 @@ export default function MissionControlPage() {
               </label>
               <input
                 id="password"
+                autoComplete="current-password"
                 type="password"
                 required
                 value={password}
@@ -114,7 +117,7 @@ export default function MissionControlPage() {
                   Signing in...
                 </span>
               ) : (
-                "Sign In"
+                "Let’s get started →"
               )}
             </button>
           </form>
