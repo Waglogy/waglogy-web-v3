@@ -1,10 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { useEffect, useState, use } from "react";
+import { notFound } from "next/navigation";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.waglogy.com";
 const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
@@ -46,64 +44,21 @@ function ExternalIcon({ className = "" }: { className?: string }) {
   );
 }
 
-export default function ProjectDetailPage({
+export default async function ProjectDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = use(params);
-  const [project, setProject] = useState<Project | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-
-  useEffect(() => {
-    async function load() {
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/v1/projects/slug/${slug}`);
-        if (!res.ok) {
-          setNotFound(true);
-          return;
-        }
-        const data = await res.json();
-        setProject(data.data);
-      } catch {
-        setNotFound(true);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <>
-        <Header />
-        <main className="pt-28 pb-20 min-h-screen flex items-center justify-center bg-bg dark:bg-navy">
-          <div className="w-7 h-7 border-[3px] border-primary border-t-transparent rounded-full animate-spin" />
-        </main>
-        <Footer />
-      </>
-    );
-  }
-
-  if (notFound || !project) {
-    return (
-      <>
-        <Header />
-        <main className="pt-28 pb-20 min-h-screen flex items-center justify-center bg-bg dark:bg-navy">
-          <div className="text-center px-6">
-            <h1 className="text-3xl font-extrabold text-navy dark:text-white mb-4" style={jakarta}>Project not found</h1>
-            <p className="text-muted dark:text-[#94A3B8] mb-8">The project you&apos;re looking for doesn&apos;t exist.</p>
-            <Link href="/projects" className="inline-flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
-              <span className="rotate-180"><Arrow className="w-4 h-4" /></span> Back to all projects
-            </Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  const { slug } = await params;
+  const response = await fetch(`${API_BASE_URL}/api/v1/projects/slug/${slug}`, {
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(10000),
+  });
+  if (response.status === 404) notFound();
+  if (!response.ok) throw new Error("Project service is temporarily unavailable");
+  const data = await response.json();
+  const project: Project | undefined = data.data;
+  if (!project) notFound();
 
   const meta = [
     { label: "Client", value: project.client },

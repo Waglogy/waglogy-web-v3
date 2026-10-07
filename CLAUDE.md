@@ -1,5 +1,4 @@
 @AGENTS.md
-
 # Waglogy LLP — Project Guidelines
 
 ## Typography

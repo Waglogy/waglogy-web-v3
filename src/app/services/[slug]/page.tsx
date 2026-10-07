@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WebsiteProof from "@/components/services/WebsiteProof";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
@@ -826,20 +827,23 @@ export default async function ServiceDetailPage({
             <p className="text-lg md:text-xl text-neutral-300 dark:text-neutral-100 font-medium max-w-3xl leading-relaxed">
               {service.description}
             </p>
-            <div className="mt-8">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
-                href="/#reach-out"
+                href="/start-project"
                 className={`inline-flex items-center px-8 py-4 text-base font-bold text-white rounded-full transition-colors ${
                   accentColor === "accent"
                     ? "bg-accent-200 hover:bg-accent-300"
                     : "bg-primary-200 hover:bg-primary-300"
                 }`}
               >
-                Get a Quote →
+                Discuss your website →
               </Link>
+              {slug === "web-development" && <a href="#website-work" className="inline-flex items-center px-6 py-4 font-bold text-primary-200 dark:text-primary-100 border border-primary-200 rounded-full hover:bg-primary-50 dark:hover:bg-neutral-500">Explore our work ↓</a>}
             </div>
           </div>
         </section>
+
+        {slug === "web-development" && <WebsiteProof />}
 
         {/* Packages (shown for services that define them, e.g. website development) */}
         {service.packages && service.packages.length > 0 && (
@@ -875,6 +879,7 @@ export default async function ServiceDetailPage({
                         </li>
                       ))}
                     </ul>
+                    <Link href="/start-project" className="inline-flex justify-center rounded-full bg-primary-200 px-5 py-3 text-sm font-bold text-white hover:bg-primary-300 mb-5">Discuss this package →</Link>
                     <p className="text-xs font-bold text-neutral-200 dark:text-neutral-200 mt-auto pt-4 border-t border-neutral-100 dark:border-neutral-600">
                       {pkg.note}
                     </p>
@@ -953,6 +958,15 @@ export default async function ServiceDetailPage({
                   </p>
                 </div>
               </div>
+            </div>
+          </section>
+        )}
+
+        {slug === "web-development" && (
+          <section className="bg-primary-50 dark:bg-neutral-500 py-14 md:py-20">
+            <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10">
+              <div><p className="text-sm font-bold text-primary-200 dark:text-primary-100 mb-3">A clear scope before you commit</p><h2 className="text-2xl md:text-3xl font-black text-neutral-600 dark:text-white mb-4">Know what you&apos;re paying for.</h2><p className="text-neutral-300 dark:text-neutral-100 leading-relaxed">Pages, content, booking features, payments and integrations all affect your quote. Share your requirements so we can discuss the right scope and delivery schedule.</p><Link href="/start-project" className="inline-flex mt-6 rounded-full bg-primary-200 px-6 py-3 font-bold text-white hover:bg-primary-300">Request an itemised quote →</Link></div>
+              <div className="rounded-2xl bg-white dark:bg-neutral-600 border border-neutral-100 dark:border-neutral-500 p-7"><h3 className="text-lg font-black text-neutral-600 dark:text-white mb-4">What to clarify in your proposal</h3><ul className="space-y-4 text-neutral-300 dark:text-neutral-100"><li>✓ Website build, content and agreed features</li><li>✓ Domain, hosting and any third-party subscriptions</li><li>✓ Ownership, access and content-editing options</li><li>✓ Launch support, maintenance and recurring charges</li></ul><p className="mt-5 text-sm text-neutral-300 dark:text-neutral-100">Need ongoing updates? Discuss maintenance and content support alongside your website.</p></div>
             </div>
           </section>
         )}
@@ -1098,12 +1112,12 @@ export default async function ServiceDetailPage({
                 24 hours; this says 48. Confirm the correct turnaround and make
                 both pages consistent. Left as-is (not invented) pending confirmation. */}
             <p className="text-primary-100 font-medium mb-8 max-w-xl mx-auto">
-              Tell us about your project and we&apos;ll get back to you within
-              48 hours with a plan and estimate.
+              Share your business, the website you need, and your target launch date.
+              Let&apos;s discuss the right scope and next steps.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
-                href="/#reach-out"
+                href="/start-project"
                 className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-primary-600 bg-white rounded-full hover:bg-primary-200 hover:text-white transition-colors"
               >
                 Get in Touch →

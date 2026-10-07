@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { apiClient } from "@/lib/api/client";
 import { siteConfig } from "@/config/site";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import { projectSchema, breadcrumbSchema } from "@/lib/seo/schema";
@@ -19,15 +18,14 @@ interface ProjectMeta {
 }
 
 async function getProject(slug: string): Promise<ProjectMeta | null> {
-  try {
-    const res = await apiClient<{ data: ProjectMeta }>(
-      `/api/v1/projects/slug/${slug}`,
-      { next: { revalidate: 300 } }
-    );
-    return res.data ?? null;
-  } catch {
-    return null;
-  }
+  const base = process.env.NEXT_PUBLIC_API_URL ?? "https://api.waglogy.com";
+  const response = await fetch(`${base}/api/v1/projects/slug/${slug}`, {
+    next: { revalidate: 300 }, signal: AbortSignal.timeout(10000),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Project service is temporarily unavailable");
+  const json = await response.json();
+  return json.data ?? null;
 }
 
 /* ── SEO ── */
