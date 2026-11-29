@@ -15,6 +15,46 @@ import { articleSchema, breadcrumbSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/config/site";
 
 const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
+/** End-of-article call to action, chosen by the article's category. */
+type ArticleCta = { title: string; body: string; href: string; button: string };
+const DEFAULT_CTA: ArticleCta = {
+  title: "Have a project in mind?",
+  body: "Tell us the problem. You'll talk directly to the people who would build it, and we'll tell you the honest path — even if that means not hiring us.",
+  href: "/start-project",
+  button: "Start a conversation",
+};
+const CATEGORY_CTAS: Record<string, ArticleCta> = {
+  "Hotels & Homestays": {
+    title: "Run a hotel or homestay in Sikkim?",
+    body: "Send us your property and we'll look it up the way a guest would — Google, Maps and ChatGPT — and WhatsApp you what we find within 24 hours. Free.",
+    href: "/hospitality#free-check",
+    button: "Check my property — free",
+  },
+  "AI & Automation": {
+    title: "Want to automate part of your business?",
+    body: "Tell us the task that eats your team's time. We'll tell you honestly whether AI can handle it, and what it would take.",
+    href: "/services/ai-automation",
+    button: "See AI automation",
+  },
+  "Software & Apps": {
+    title: "Thinking about custom software or an app?",
+    body: "Bring the workflow or idea. We'll help you decide what to build first — and what not to build at all.",
+    href: "/services/application-development",
+    button: "See custom software",
+  },
+  "Websites & Design": {
+    title: "Need a website that brings in customers?",
+    body: "Business websites from Waglogy typically start around ₹25,000. Tell us about your business and we'll send a clear quote.",
+    href: "/services/web-development",
+    button: "See website development",
+  },
+  "Cloud & Email": {
+    title: "Want your site fast, secure and always on?",
+    body: "We set up hosting, SSL, backups and business email on your own domain — and look after them after launch.",
+    href: "/services/hosting",
+    button: "See hosting & email",
+  },
+};
 
 /* ── Data ── */
 async function getInsight(slug: string): Promise<Insight | null> {
@@ -240,6 +280,25 @@ export default async function InsightDetailPage({
               {resolveExcerpt(insight)}
             </p>
           )}
+
+          {/* Every article ends with a route to the matching service. */}
+          {(() => {
+            const cta = CATEGORY_CTAS[insight.category] ?? DEFAULT_CTA;
+            return (
+              <aside className="mt-14 border-l-4 border-primary bg-bg-secondary dark:bg-[#1E293B] px-6 py-6">
+                <p className="text-[18px] font-extrabold text-navy dark:text-white" style={jakarta}>
+                  {cta.title}
+                </p>
+                <p className="mt-2 text-[15px] leading-[1.7] text-body dark:text-[#CBD5E1]">{cta.body}</p>
+                <Link
+                  href={cta.href}
+                  className="mt-4 inline-flex h-[46px] items-center rounded-full bg-primary px-6 text-[14px] font-semibold text-white transition hover:bg-primary-dark"
+                >
+                  {cta.button}
+                </Link>
+              </aside>
+            );
+          })()}
 
           {/* share / back footer */}
           <div className="mt-14 flex items-center justify-between border-t border-border dark:border-[#1E293B] pt-8">

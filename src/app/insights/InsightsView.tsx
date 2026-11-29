@@ -3,10 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { apiClient } from "@/lib/api/client";
-import InsightCard, {
-  CategoryBadge,
-  InsightCardSkeleton,
-} from "@/components/insights/InsightCard";
+import InsightCard, { InsightCardSkeleton } from "@/components/insights/InsightCard";
 import {
   type Insight,
   formatDate,
@@ -107,7 +104,6 @@ function FeaturedArticle({ insight }: { insight: Insight }) {
         {/* Content */}
         <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-12">
           <div className="mb-5 flex flex-wrap items-center gap-3">
-            <CategoryBadge category={insight.category} />
             {insight.readTime && (
               <span className="text-[12.5px] font-medium text-muted dark:text-[#94A3B8]">
                 {insight.readTime}
