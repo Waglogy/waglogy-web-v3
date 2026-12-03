@@ -14,6 +14,17 @@ const nextConfig: NextConfig = {
   // One canonical host: www duplicates every page otherwise.
   async redirects() {
     return [
+      // Old addresses Google still knows about
+      {
+        source: "/projects/himato",
+        destination: "/projects/himato-ai-powered-travel-planner-for-sikkim",
+        permanent: true,
+      },
+      {
+        source: "/insights/local-seo-northeast-india-businesses",
+        destination: "/insights/how-to-claim-and-fix-your-google-maps-listing-a-guide-for-sikkim-homestays",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.waglogy.com" }],

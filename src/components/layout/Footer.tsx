@@ -25,7 +25,7 @@ const nav = [
     title: "Services",
     links: [
       { label: "AI Solutions", href: "/services/ai-automation" },
-      { label: "Custom Software", href: "/services/application-development" },
+      { label: "Software Company in Gangtok", href: "/services/application-development" },
       { label: "Website Design in Sikkim", href: "/services/web-development" },
       { label: "Hotel & Homestay Websites", href: "/hospitality" },
       { label: "Mobile Apps", href: "/services/application-development" },

@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Waglogy LLP",
-  title: "Website Design & Software Company in Sikkim | Waglogy",
+  title: "Website Design & Software Company in Gangtok, Sikkim | Waglogy",
   description:
     "Waglogy is a website design and software company in Sikkim. From our Gangtok office we build websites, apps, custom software and AI automation for businesses in all six districts of Sikkim and beyond.",
   url: "https://waglogy.com",

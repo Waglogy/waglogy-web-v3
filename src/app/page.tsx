@@ -17,7 +17,7 @@ import { homepageFaqs } from "@/lib/seo/faqs";
 
 export const metadata: Metadata = {
   title:
-    "Website Design & Software Company in Sikkim | Waglogy",
+    "Website Design & Software Company in Gangtok, Sikkim | Waglogy",
   description:
     "Waglogy builds websites, apps, custom software and AI automation for businesses across Sikkim. In-house team based in Gangtok. Talk directly to the people who build it.",
   keywords: [

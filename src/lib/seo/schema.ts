@@ -22,7 +22,7 @@ export const SERVICES = [
   },
   {
     slug: "application-development",
-    name: "Custom Software Development",
+    name: "Software & App Development",
     description:
       "Tailored web and mobile applications, admin panels, and internal tools built around a business's exact operational workflows.",
   },
@@ -211,11 +211,6 @@ export function websiteSchema() {
     description: siteConfig.description,
     publisher: { "@id": ORG_ID },
     inLanguage: "en",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${ORG_URL}/projects?search={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }
 

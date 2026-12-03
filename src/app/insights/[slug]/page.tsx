@@ -42,7 +42,7 @@ const CATEGORY_CTAS: Record<string, ArticleCta> = {
     title: "Thinking about custom software or an app?",
     body: "Bring the workflow or idea. We'll help you decide what to build first — and what not to build at all.",
     href: "/services/application-development",
-    button: "See custom software",
+    button: "See software and app development",
   },
   "Websites & Design": {
     title: "Need a website that brings in customers?",

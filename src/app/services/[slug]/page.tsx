@@ -172,10 +172,10 @@ const servicesData: Record<string, ServiceData> = {
   },
   "application-development": {
     num: "02",
-    title: "Application Development",
-    tagline: "Native and cross-platform mobile solutions.",
+    title: "Software & App Development",
+    tagline: "Custom software and mobile apps.",
     description:
-      "We build mobile apps that users actually want to open. Whether it's iOS, Android, or both — we focus on smooth performance, intuitive UX, and features that solve real problems for your customers.",
+      "Waglogy is a software company in Gangtok, Sikkim. We build custom software, admin panels and mobile apps for Android and iOS, designed around how your business already works.",
     features: [
       {
         title: "Cross-Platform",
@@ -235,6 +235,14 @@ const servicesData: Record<string, ServiceData> = {
       "Redux",
     ],
     faqs: [
+      {
+        q: "Is Waglogy a software company in Gangtok?",
+        a: "Yes. Waglogy (Tech Waglogy LLP) is a software company with its office in Tadong, Gangtok. We build custom software, mobile apps, websites and AI tools for businesses across Sikkim and beyond.",
+      },
+      {
+        q: "What kind of custom software do you build?",
+        a: "Booking and enquiry systems, admin panels, internal tools, billing and record keeping, customer portals and mobile apps. If ready-made software already does the job well, we will tell you.",
+      },
       {
         q: "Should I build native or cross-platform?",
         a: "For most businesses, cross-platform (React Native) is the right choice — one codebase serves both Android and iOS, so it usually costs less and ships faster than building two apps. We recommend native only when you need heavy device-specific features like AR or complex animations.",
@@ -721,7 +729,7 @@ const servicesData: Record<string, ServiceData> = {
 // For the "Other Services" section
 const allServices = [
   { slug: "web-development", title: "Web Development", num: "01" },
-  { slug: "application-development", title: "Application Development", num: "02" },
+  { slug: "application-development", title: "Software & App Development", num: "02" },
   { slug: "desktop-applications", title: "Desktop Applications / Softwares", num: "03" },
   { slug: "ai-automation", title: "AI & Automation", num: "04" },
   { slug: "hosting", title: "Hosting", num: "05" },
@@ -738,9 +746,9 @@ const serviceMeta: Record<string, { title: string; description: string }> = {
       "Website design and development for businesses across Sikkim, from Gangtok to Namchi, Pelling and Mangan. Business websites, booking sites and online stores.",
   },
   "application-development": {
-    title: "Mobile App Development in Sikkim",
+    title: "Software & App Development Company in Gangtok, Sikkim",
     description:
-      "Android and iOS app development for businesses in Sikkim: design, backend, payments and app store submission, built by Waglogy's in-house team in Gangtok.",
+      "Waglogy is a software company in Gangtok, Sikkim. We build custom software, admin panels and Android and iOS apps for local businesses and startups.",
   },
   "desktop-applications": {
     title: "Custom Desktop Software Development in Sikkim",
@@ -804,6 +812,30 @@ export async function generateMetadata({
     },
   };
 }
+
+// Shown on the software page; each links to its full case study.
+const softwareExamples = [
+  {
+    name: "Bespoke Sikkim",
+    href: "/projects/bespoke-sikkim",
+    text: "A travel agency website with one admin system for packages, enquiries, bookings, reviews and billing.",
+  },
+  {
+    name: "Himato",
+    href: "/projects/himato-ai-powered-travel-planner-for-sikkim",
+    text: "An AI travel planner that creates day-by-day Sikkim itineraries that agents can share with a link.",
+  },
+  {
+    name: "Rhoddo",
+    href: "/projects/event-technology-platform",
+    text: "An event platform for Sikkim, with a website and a mobile app in development.",
+  },
+  {
+    name: "Jewel Himalayan Heights",
+    href: "/projects/jewel-himalayan-heights",
+    text: "A hotel website with an admin panel for rooms, pricing, menus and tour packages.",
+  },
+];
 
 // Article categories (from the CMS) that support each service page.
 const guideCategories: Record<string, string[]> = {
@@ -1049,6 +1081,37 @@ export default async function ServiceDetailPage({
                   </li>
                 ))}
               </ul>
+            </div>
+          </section>
+        )}
+
+        {slug === "application-development" && (
+          <section className="w-full bg-white dark:bg-neutral-600 py-14 md:py-20 border-b border-neutral-50 dark:border-neutral-500">
+            <div className="max-w-7xl mx-auto px-6">
+              <h2 className="text-2xl md:text-3xl font-black text-neutral-600 dark:text-white mb-4">
+                Software we have built in Sikkim
+              </h2>
+              <p className="text-base text-neutral-300 dark:text-neutral-100 leading-relaxed max-w-3xl mb-8">
+                Custom software makes sense when registers, spreadsheets and WhatsApp messages
+                are slowing your team down. These are real systems we built for clients.
+              </p>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+                {softwareExamples.map((e) => (
+                  <li key={e.href} className="border-t border-neutral-100 dark:border-neutral-500 py-6">
+                    <Link href={e.href} className="text-lg font-black text-neutral-600 dark:text-white hover:text-primary-200 dark:hover:text-primary-100 transition-colors">
+                      {e.name}
+                    </Link>
+                    <p className="mt-2 text-sm text-neutral-300 dark:text-neutral-100 leading-relaxed">{e.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 text-base text-neutral-300 dark:text-neutral-100">
+                Only need a website?{" "}
+                <Link href="/services/web-development" className="font-bold text-primary-200 dark:text-primary-100 hover:underline">
+                  See website design in Gangtok and across Sikkim
+                </Link>
+                .
+              </p>
             </div>
           </section>
         )}

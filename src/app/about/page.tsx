@@ -234,7 +234,7 @@ const companyFacts = [
 
 const companyServices = [
   { label: "Website design", href: "/services/web-development" },
-  { label: "Mobile apps", href: "/services/application-development" },
+  { label: "Software and mobile apps", href: "/services/application-development" },
   { label: "AI and automation", href: "/services/ai-automation" },
   { label: "Hosting", href: "/services/hosting" },
   { label: "Hotel and homestay websites", href: "/hospitality" },

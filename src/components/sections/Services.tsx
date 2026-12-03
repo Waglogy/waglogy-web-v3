@@ -29,7 +29,7 @@ const services = [
   {
     slug: "application-development",
     num: "03",
-    title: "Custom Software",
+    title: "Software & App Development",
     description: "Tailored applications that solve your unique business problems — mobile, web, or both.",
     highlights: ["iOS & Android", "Cross-Platform", "Admin Panels", "Internal Tools"],
     iconPath: "M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3",
@@ -243,7 +243,15 @@ export default function Services() {
           </h2>
 
           <p className="text-[16px] text-body dark:text-[#94A3B8] max-w-lg leading-relaxed">
-            Everything you need to launch, automate, and grow — designed and built by one in-house team.
+            We do{" "}
+            <Link href="/services/web-development" className="font-semibold text-primary dark:text-primary-light hover:underline">
+              website design in Gangtok
+            </Link>{" "}
+            and across Sikkim, and we&apos;re a{" "}
+            <Link href="/services/application-development" className="font-semibold text-primary dark:text-primary-light hover:underline">
+              software company
+            </Link>{" "}
+            that builds apps, AI tools and custom systems.
           </p>
         </div>
 
