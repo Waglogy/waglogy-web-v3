@@ -17,7 +17,7 @@ import { useEffect, useState } from "react";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "https://api.waglogy.com";
 const LIMIT = 6;
 
-interface WorkItem {
+export interface WorkItem {
   _id: string;
   slug: string;
   tag: string;
@@ -26,18 +26,34 @@ interface WorkItem {
   image: string;
   imageAlt?: string;
   imageAltText?: string;
+  liveUrl?: string;
 }
 
-export default function SelectedWork() {
-  const [projects, setProjects] = useState<WorkItem[]>([]);
-  const [loaded, setLoaded] = useState(false);
+const jakarta = { fontFamily: "var(--font-jakarta), sans-serif" };
+
+/** The client's own domain, e.g. "bespokesikkim.com". */
+function siteHost(p: WorkItem) {
+  return p.liveUrl
+    ? p.liveUrl.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "")
+    : `waglogy.com/projects/${p.slug}`;
+}
+
+const altFor = (p: WorkItem) =>
+  p.imageAltText ?? p.imageAlt ?? `${p.title}, a project by Waglogy`;
+
+export default function SelectedWork({ initialProjects }: { initialProjects: WorkItem[] }) {
+  // Server-rendered list; the browser only fetches if the server had none.
+  const hasInitial = initialProjects.length > 0;
+  const [projects, setProjects] = useState<WorkItem[]>(initialProjects.slice(0, LIMIT));
+  const [loaded, setLoaded] = useState(hasInitial);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    if (hasInitial) return;
     async function load() {
       try {
         const res = await fetch(
-          `${API_BASE_URL}/api/v1/projects?limit=${LIMIT}&sort=-priority,-createdAt&fields=slug,tag,title,description,image,imageAlt,imageAltText`
+          `${API_BASE_URL}/api/v1/projects?limit=${LIMIT}&sort=-priority,-createdAt&fields=slug,tag,title,description,image,imageAlt,imageAltText,liveUrl`
         );
         const data = await res.json();
         setProjects(data.data || []);
@@ -48,7 +64,7 @@ export default function SelectedWork() {
       }
     }
     load();
-  }, []);
+  }, [hasInitial]);
 
   // Nothing to show → render nothing (keeps the hero clean)
   if (loaded && projects.length === 0) return null;
@@ -58,176 +74,112 @@ export default function SelectedWork() {
   return (
     <div className="relative z-10 max-w-[1280px] mx-auto px-5 md:px-10 lg:px-12 pb-16 md:pb-24">
       {/* Heading */}
-      <div className="flex items-center justify-between gap-4 mb-8 md:mb-10">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-1 h-4 bg-primary rounded-full shrink-0" />
-          <p
-            className="text-[11px] font-semibold tracking-[0.16em] uppercase text-muted dark:text-[#94A3B8] truncate"
-            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-          >
-            Selected work — a few things we&apos;ve shipped
-          </p>
-        </div>
-
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-7 md:mb-9">
+        <h2
+          className="text-[28px] sm:text-[34px] md:text-[40px] font-extrabold tracking-[-0.03em] leading-[1.08] text-navy dark:text-white"
+          style={jakarta}
+        >
+          Work you can open and use
+        </h2>
         <Link
           href="/projects"
-          className="group shrink-0 inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy dark:text-white hover:text-primary dark:hover:text-primary-light transition-colors"
+          className="text-[15px] font-semibold text-primary dark:text-primary-light hover:underline"
         >
-          <span className="hidden sm:inline">View all projects</span>
-          <span className="sm:hidden">All</span>
-          <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+          View all projects
         </Link>
       </div>
 
       {!loaded ? (
         /* Loading skeleton */
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           <div className="lg:col-span-5 space-y-4">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-10 rounded-lg skeleton-shimmer" />
+              <div key={i} className="h-14 rounded-lg skeleton-shimmer" />
             ))}
           </div>
-          <div className="lg:col-span-7 aspect-[16/10] rounded-3xl skeleton-shimmer" />
+          <div className="hidden lg:block lg:col-span-7 aspect-[16/10] rounded-3xl skeleton-shimmer" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* ── Left: project index ── */}
-          <div className="lg:col-span-5">
-            <ul className="flex flex-col">
-              {projects.map((p, i) => {
-                const isActive = i === active;
-                return (
-                  <li key={p._id} className="border-b border-border/70 dark:border-[#334155]/70 last:border-0">
-                    <Link
-                      href={`/projects/${p.slug}`}
-                      onMouseEnter={() => setActive(i)}
-                      onFocus={() => setActive(i)}
-                      className="group flex items-center gap-4 py-3 md:py-3.5"
-                    >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* ── Left: project index. Hover or focus swaps the preview on desktop;
+                 on phones and tablets each row carries its own picture. ── */}
+          <ul className="lg:col-span-5 border-t border-border dark:border-[#334155]">
+            {projects.map((p, i) => {
+              const isActive = i === active;
+              return (
+                <li key={p._id} className="border-b border-border dark:border-[#334155]">
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    className="group flex items-center gap-4 py-4"
+                  >
+                    {p.image && (
+                      <span className="relative h-[68px] w-[104px] shrink-0 overflow-hidden rounded-lg border border-border dark:border-[#334155] bg-bg-secondary dark:bg-[#1E293B] lg:hidden">
+                        <Image src={p.image} alt="" fill sizes="104px" className="object-cover object-top" />
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1">
                       <span
-                        className={`text-[11px] font-mono tabular-nums transition-colors duration-300 ${
-                          isActive ? "text-primary" : "text-muted/60 dark:text-[#94A3B8]/60"
+                        className={`block text-[17px] md:text-[19px] font-bold leading-snug tracking-[-0.01em] text-navy dark:text-white transition-colors duration-200 group-hover:text-primary dark:group-hover:text-primary-light ${
+                          isActive ? "lg:text-primary dark:lg:text-primary-light" : ""
                         }`}
+                        style={jakarta}
                       >
-                        {String(i + 1).padStart(2, "0")}
+                        {p.title}
                       </span>
-
-                      <span className="flex-1 min-w-0">
-                        <span
-                          className={`block text-[16px] md:text-[19px] font-bold leading-snug tracking-[-0.01em] truncate transition-colors duration-300 ${
-                            isActive
-                              ? "text-navy dark:text-white"
-                              : "text-muted/70 dark:text-[#94A3B8]/70 group-hover:text-navy dark:group-hover:text-white"
-                          }`}
-                          style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-                        >
-                          {p.title}
-                        </span>
-                        <span
-                          className={`mt-1 block h-[2px] rounded-full bg-primary transition-all duration-[350ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isActive ? "w-10" : "w-0"
-                          }`}
-                        />
-                      </span>
-
-                      {p.tag && (
-                        <span
-                          className={`hidden sm:block shrink-0 text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300 ${
-                            isActive ? "text-primary" : "text-muted/60 dark:text-[#94A3B8]/50"
-                          }`}
-                        >
-                          {p.tag}
-                        </span>
+                      {p.tag && p.tag !== p.title && (
+                        <span className="mt-0.5 block text-[14px] text-muted dark:text-[#94A3B8]">{p.tag}</span>
                       )}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-                      <svg
-                        className={`shrink-0 w-3.5 h-3.5 text-primary transition-all duration-300 ${
-                          isActive ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-1"
-                        }`}
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeWidth={2.5}
-                        aria-hidden="true"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                      </svg>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-
-          {/* ── Right: preview panel (browser window) ── */}
+          {/* ── Right: preview panel (browser window), desktop only ── */}
           {current && (
-            <div className="lg:col-span-7">
-              <div className="rounded-3xl overflow-hidden border border-border dark:border-[#334155] shadow-[0_30px_80px_-24px_rgba(15,23,42,0.28)] bg-white dark:bg-[#0F172A]">
-                {/* Browser chrome */}
-                <div className="flex items-center gap-2 px-4 py-2.5 bg-[#F8FAFC] dark:bg-[#1E293B] border-b border-border dark:border-[#334155]">
-                  <div className="flex gap-1.5">
+            <div className="hidden lg:block lg:col-span-7">
+              <Link
+                href={`/projects/${current.slug}`}
+                tabIndex={-1}
+                className="group block overflow-hidden rounded-3xl border border-border dark:border-[#334155] bg-white dark:bg-[#0F172A] shadow-[0_30px_80px_-24px_rgba(15,23,42,0.28)]"
+              >
+                <span className="flex items-center gap-2 px-4 py-2.5 bg-bg-secondary dark:bg-[#1E293B] border-b border-border dark:border-[#334155]">
+                  <span className="flex gap-1.5" aria-hidden="true">
                     <span className="w-[11px] h-[11px] rounded-full bg-[#FF5F57]" />
                     <span className="w-[11px] h-[11px] rounded-full bg-[#FEBC2E]" />
                     <span className="w-[11px] h-[11px] rounded-full bg-[#28C840]" />
-                  </div>
-                  <div className="ml-2 flex-1 h-7 max-w-[320px] bg-white dark:bg-[#0F172A] rounded-md flex items-center px-3 border border-border dark:border-[#334155]">
-                    <svg className="w-3 h-3 text-muted mr-1.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                    </svg>
-                    <span className="text-[11px] text-muted dark:text-[#94A3B8] truncate">waglogy.com/work/{current.slug}</span>
-                  </div>
-                </div>
+                  </span>
+                  <span className="ml-2 flex h-7 max-w-[340px] flex-1 items-center rounded-md border border-border dark:border-[#334155] bg-white dark:bg-[#0F172A] px-3 text-[12px] text-muted dark:text-[#94A3B8]">
+                    <span className="truncate">{siteHost(current)}</span>
+                  </span>
+                </span>
 
-                {/* Screenshot with overlay */}
-                <Link
-                  href={`/projects/${current.slug}`}
-                  className="group relative block w-full aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-[#1E293B]"
-                >
-                  {/* Keyed wrapper so the image + text fade in on every swap */}
-                  <div key={active} className="absolute inset-0 showcase-slide-in">
-                    {current.image ? (
+                {/* Keyed so the picture and text fade in on every swap */}
+                <span key={current._id} className="block showcase-slide-in">
+                  <span className="relative block aspect-[16/10] overflow-hidden bg-bg-secondary dark:bg-[#1E293B]">
+                    {current.image && (
                       <Image
                         src={current.image}
-                        alt={current.imageAltText ?? current.imageAlt ?? `${current.title} — ${current.tag} project by Waglogy`}
+                        alt={altFor(current)}
                         fill
-                        priority
-                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        sizes="(max-width: 1024px) 100vw, 700px"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                        sizes="(max-width: 1024px) 1px, 700px"
                       />
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary/25" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
-
-                    <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
-                      {current.tag && (
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70 mb-2">
-                          {current.tag}
-                        </p>
-                      )}
-                      <p
-                        className="text-[22px] md:text-[28px] font-extrabold text-white leading-tight tracking-[-0.02em]"
-                        style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-                      >
-                        {current.title}
-                      </p>
-                      {current.description && (
-                        <p className="mt-1.5 text-[14px] md:text-[15px] text-white/80 line-clamp-2 max-w-[520px]">
-                          {current.description}
-                        </p>
-                      )}
-                      <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white">
-                        View project
-                        <svg className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                        </svg>
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </div>
+                  </span>
+                  <span className="flex items-end justify-between gap-8 border-t border-border dark:border-[#334155] px-6 py-5">
+                    <span className="line-clamp-2 text-[15px] leading-[1.6] text-body dark:text-[#CBD5E1]">
+                      {current.description}
+                    </span>
+                    <span className="shrink-0 text-[14px] font-semibold text-primary dark:text-primary-light group-hover:underline">
+                      View project
+                    </span>
+                  </span>
+                </span>
+              </Link>
             </div>
           )}
         </div>

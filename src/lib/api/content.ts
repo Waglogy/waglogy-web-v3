@@ -32,7 +32,7 @@ export async function getPublishedInsights(): Promise<Insight[]> {
 
 export async function getPublishedProjects(): Promise<Project[]> {
   const all = await fetchList<Project & { isPublished?: boolean }>(
-    "/api/v1/projects?limit=100&sort=-priority,-createdAt&fields=slug,tag,title,description,metric,metricLabel,image,imageAlt,imageAltText,color,techStack,isPublished"
+    "/api/v1/projects?limit=100&sort=-priority,-createdAt&fields=slug,tag,title,description,metric,metricLabel,image,imageAlt,imageAltText,color,techStack,liveUrl,isPublished"
   );
   return all.filter((p) => p.isPublished !== false && p.slug);
 }

@@ -1,29 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import SelectedWork from "@/components/sections/SelectedWork";
+import SelectedWork, { type WorkItem } from "@/components/sections/SelectedWork";
+import { siteConfig } from "@/config/site";
 
 /* ────────────────────────────────────────────────────────────
-   HERO — Bold editorial / big-type
-   Weaves the threads without clutter:
-     • AI-era capability  → the headline itself
-     • Real people        → an honest founder note (real names + faces)
-     • Genuine proof      → interactive Selected Work (real projects)
-
-   IMAGE PLACEHOLDERS (swap in real photos when ready):
-     • Founder avatars → /images/carosel.png, /images/avishek.png, /images/roshan.png
-                         Replace with clean, consistent head-and-shoulders shots
-                         on a neutral background (see shot list).
-     • Selected work   → project screenshots live in SelectedWork.tsx.
+   HERO — what we do and where, with real projects as the proof.
+   Projects come from the API; order them by `priority` in the backend.
    ──────────────────────────────────────────────────────────── */
 
-/* Founders — real people, direct human proof. */
-const founders = [
-  { name: "Bhupesh Sharma", image: "/images/carosel.png" },
-  { name: "Avishek Adhikari", image: "/images/avishek.png" },
-  { name: "Roshan Chhetri", image: "/images/roshan.png" },
-];
+const whatsappHref = `https://wa.me/${siteConfig.contact.phone.replace("+", "")}?text=${encodeURIComponent(
+  "Hi Waglogy, I would like to discuss a project for my business."
+)}`;
 
-export default function HeroSection() {
+export default function HeroSection({ projects }: { projects: WorkItem[] }) {
+  const recent = projects.filter((p) => p.image).slice(0, 3);
+
   return (
     <section className="relative w-full overflow-hidden bg-bg dark:bg-navy">
       {/* Soft brand wash (light) */}
@@ -54,7 +45,7 @@ export default function HeroSection() {
             className="inline-flex items-center gap-2 text-[11px] md:text-[12px] font-semibold tracking-[0.16em] uppercase text-muted dark:text-[#94A3B8]"
             style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
           >
-            Website design &amp; software company in Sikkim
+            Website design &amp; software company
           </span>
         </div>
 
@@ -63,9 +54,9 @@ export default function HeroSection() {
           className="hero-fade-up hero-delay-1 hero-headline font-extrabold text-navy dark:text-white max-w-[16ch]"
           style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
         >
-          We build the software that moves your business into the{" "}
+          Websites, apps and AI for businesses in{" "}
           <span className="relative inline-block text-primary">
-            AI era.
+            Sikkim.
             {/* Hand-drawn underline */}
             <svg
               className="absolute -bottom-2 md:-bottom-3 left-0 w-full"
@@ -91,95 +82,81 @@ export default function HeroSection() {
           {/* Left */}
           <div className="lg:col-span-7">
             <p className="hero-fade-up hero-delay-2 text-[17px] md:text-[19px] leading-[1.7] text-body dark:text-[#CBD5E1] max-w-[560px]">
-              Websites, apps, and AI products — designed, engineered, and shipped
-              by a small in-house team you actually talk to.{" "}
+              We&apos;re a small team in Gangtok. You talk directly to the people who
+              build your project.{" "}
               <span className="text-navy dark:text-white font-semibold">
                 No account managers. No outsourcing.
-              </span>{" "}
-              Just the people who build it.
+              </span>
             </p>
 
             {/* CTAs */}
             <div className="hero-fade-up hero-delay-3 flex flex-col sm:flex-row gap-3 sm:gap-4 mt-8">
               <Link
-                href="/services"
+                href="/start-project"
                 className="group inline-flex items-center justify-center h-[54px] px-8 text-[15px] font-semibold text-white bg-primary rounded-full shadow-[0_10px_30px_rgba(37,99,235,0.22)] hover:bg-primary-dark hover:shadow-[0_12px_34px_rgba(37,99,235,0.32)] hover:-translate-y-[2px] active:translate-y-0 transition-all duration-[250ms]"
               >
-                What we can build for you
-                <svg
-                  className="ml-2 w-4 h-4 group-hover:translate-x-0.5 transition-transform"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2.5}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                </svg>
+                Get a free quote
               </Link>
               <a
-                href="#work"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center h-[54px] px-8 text-[15px] font-semibold text-navy dark:text-white border border-border dark:border-[#334155] rounded-full bg-white/60 dark:bg-[#1E293B]/50 backdrop-blur-sm hover:border-primary hover:text-primary dark:hover:text-primary-light hover:-translate-y-[2px] active:translate-y-0 transition-all duration-[250ms]"
               >
-                See what we&apos;ve shipped
+                WhatsApp us
               </a>
             </div>
-
           </div>
 
-          {/* Right — an honest note from the founders (real proof, real voice) */}
+          {/* Right — recent projects */}
           <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border dark:border-[#334155]">
             <p
               className="hero-fade-up hero-delay-3 text-[11px] font-semibold tracking-[0.16em] uppercase text-muted dark:text-[#94A3B8] mb-5"
               style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
             >
-              A note from the founders
+              Our projects
             </p>
 
-            <blockquote className="hero-fade-up hero-delay-4 text-[18px] md:text-[20px] leading-[1.6] font-medium text-navy dark:text-white">
-              <span className="text-primary">“</span>We&apos;re a small team building
-              from Gangtok. Work with us and you talk to the people who actually
-              design and write your software — from the first call to launch and
-              long after. We&apos;d rather be the studio you trust than the biggest
-              one you can find.<span className="text-primary">”</span>
-            </blockquote>
+            <p className="hero-fade-up hero-delay-4 text-[18px] md:text-[20px] leading-[1.6] font-medium text-navy dark:text-white">
+              We build for startups, local businesses, hotels, travel companies,
+              restaurants, training institutes, engineering firms and government
+              bodies. Open any project to see what we made.
+            </p>
 
-            {/* Signature */}
-            <div className="hero-fade-up hero-delay-5 flex items-center gap-3.5 mt-7">
-              <div className="flex -space-x-3">
-                {founders.map((f) => (
-                  <span
-                    key={f.name}
-                    className="relative w-11 h-11 rounded-full ring-2 ring-white dark:ring-navy overflow-hidden bg-neutral-100 dark:bg-[#1E293B]"
+            {recent.length > 0 && (
+              <div className="hero-fade-up hero-delay-5 flex items-center gap-3.5 mt-7">
+                <div className="flex shrink-0 -space-x-3">
+                  {recent.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      aria-label={p.title}
+                      className="relative w-11 h-11 rounded-full ring-2 ring-white dark:ring-navy overflow-hidden bg-neutral-100 dark:bg-[#1E293B]"
+                    >
+                      <Image src={p.image} alt="" fill className="object-cover" sizes="44px" />
+                    </Link>
+                  ))}
+                </div>
+                <div>
+                  <p className="text-[14px] font-bold text-navy dark:text-white leading-tight">
+                    {recent.map((p) => p.title).join(", ")}
+                  </p>
+                  <Link
+                    href="/projects"
+                    className="text-[12.5px] text-muted dark:text-[#94A3B8] hover:text-primary dark:hover:text-primary-light transition-colors"
                   >
-                    <Image
-                      src={f.image}
-                      alt={f.name}
-                      fill
-                      className="object-cover"
-                      sizes="44px"
-                    />
-                  </span>
-                ))}
+                    See all our projects →
+                  </Link>
+                </div>
               </div>
-              <div>
-                <p className="text-[14px] font-bold text-navy dark:text-white leading-tight">
-                  Bhupesh, Avishek &amp; Roshan
-                </p>
-                <Link
-                  href="/about"
-                  className="text-[12.5px] text-muted dark:text-[#94A3B8] hover:text-primary dark:hover:text-primary-light transition-colors"
-                >
-                  Founders, Waglogy — meet the team →
-                </Link>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* ── Selected work — interactive split ── */}
       <div id="work" className="scroll-anchor">
-        <SelectedWork />
+        <SelectedWork initialProjects={projects} />
       </div>
     </section>
   );

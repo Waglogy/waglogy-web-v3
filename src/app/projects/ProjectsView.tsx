@@ -22,6 +22,7 @@ export interface Project {
   imageAltText?: string;
   color: "primary" | "accent";
   techStack?: string[];
+  liveUrl?: string;
 }
 
 /* ═══════════════════════════════════════════

@@ -4,6 +4,9 @@ import HeroSection from "@/components/sections/HeroSection";
 import Services from "@/components/sections/Services";
 import Process from "@/components/sections/Process";
 import Team from "@/components/sections/Team";
+import HospitalityTeaser from "@/components/sections/HospitalityTeaser";
+import RelatedGuides from "@/components/insights/RelatedGuides";
+import { getPublishedProjects } from "@/lib/api/content";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import ReachOut from "@/components/sections/ReachOut";
@@ -40,17 +43,26 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getPublishedProjects();
+
   return (
     <>
       <JsonLdScript schema={faqPageSchema(homepageFaqs)} />
       <Header />
       <main className="flex flex-1 flex-col pt-24">
-        <HeroSection />
+        <HeroSection projects={projects.slice(0, 6)} />
         <Services />
+        <HospitalityTeaser />
         <Testimonials />
         <Team />
         <Process />
+        <RelatedGuides
+          categories={["Business & Technology", "Hotels & Homestays", "AI & Automation"]}
+          heading="Useful guides for business owners"
+          limit={3}
+          onePerCategory
+        />
         <FAQ />
         <ReachOut />
       </main>

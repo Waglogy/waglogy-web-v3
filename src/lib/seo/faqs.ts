@@ -42,7 +42,7 @@ export const homepageFaqs: FAQ[] = [
   {
     question: "How much does it cost to build a website or app?",
     answer:
-      "Every project is different. A business website typically starts around ₹25,000, while custom software and AI solutions are scoped individually. We'll provide a transparent quote after understanding your requirements — no hidden fees.",
+      "Every project is different. The cost depends on the pages, features and content you need. Tell us about your project and we'll send a clear quote before any work starts, with no hidden fees.",
   },
   {
     question: "Do you work with startups or only established businesses?",
