@@ -57,7 +57,7 @@ export const homepageFaqs: FAQ[] = [
   {
     question: "Do you provide support after launch?",
     answer:
-      "Absolutely. We don't disappear after deployment. We offer ongoing maintenance, performance monitoring, feature updates, and AI improvements. Most of our clients stay with us long-term.",
+      "Absolutely. We don't disappear after deployment. We offer ongoing maintenance, performance monitoring, feature updates, and AI improvements.",
   },
   {
     question: "Can you integrate AI into my existing product?",

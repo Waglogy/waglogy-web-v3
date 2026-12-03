@@ -36,7 +36,7 @@ export const SERVICES = [
     slug: "hosting",
     name: "Cloud Infrastructure & Hosting",
     description:
-      "Secure, scalable, zero-downtime cloud hosting with CI/CD, monitoring, and 99.9% uptime.",
+      "Secure, managed cloud hosting with CI/CD, backups, and monitoring.",
   },
   {
     slug: "ui-ux",

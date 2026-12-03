@@ -1,5 +1,6 @@
 import Link from "next/link";
 import WebsiteProof from "@/components/services/WebsiteProof";
+import RelatedGuides from "@/components/insights/RelatedGuides";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
@@ -182,7 +183,7 @@ const servicesData: Record<string, ServiceData> = {
       },
       {
         title: "Offline-First",
-        text: "Your app works even without internet. Local data sync ensures users never lose their work.",
+        text: "Your app works even without internet. Changes are saved on the device and sync when the connection returns.",
       },
       {
         title: "Push Notifications",
@@ -236,7 +237,7 @@ const servicesData: Record<string, ServiceData> = {
     faqs: [
       {
         q: "Should I build native or cross-platform?",
-        a: "For most businesses, cross-platform (React Native) is the right choice — it's 30-40% cheaper and ships faster. We recommend native only when you need heavy device-specific features like AR or complex animations.",
+        a: "For most businesses, cross-platform (React Native) is the right choice — one codebase serves both Android and iOS, so it usually costs less and ships faster than building two apps. We recommend native only when you need heavy device-specific features like AR or complex animations.",
       },
       {
         q: "How much does a mobile app cost?",
@@ -404,7 +405,7 @@ const servicesData: Record<string, ServiceData> = {
       },
       {
         q: "How do you measure ROI?",
-        a: "We track hours saved, error reduction, and revenue impact. Most clients see positive ROI within the first 2-3 months.",
+        a: "We track hours saved, error reduction, and revenue impact. We agree on what to measure before we build, so you can judge the result against your own numbers.",
       },
     ],
     color: "accent",
@@ -412,17 +413,17 @@ const servicesData: Record<string, ServiceData> = {
   hosting: {
     num: "05",
     title: "Hosting",
-    tagline: "Secure, zero-downtime cloud infrastructure.",
+    tagline: "Secure, managed cloud infrastructure.",
     description:
-      "Your application is only as reliable as the infrastructure it runs on. We set up, manage, and monitor cloud hosting that's fast, secure, and scales automatically — so you never have to think about servers.",
+      "Your application is only as reliable as the infrastructure it runs on. We set up, manage, and monitor cloud hosting sized to your traffic, so you can focus on your business instead of servers.",
     features: [
       {
-        title: "Zero-Downtime Deployments",
-        text: "Push updates without taking your site offline. Blue-green deployments ensure users never see a loading screen.",
+        title: "Careful Deployments",
+        text: "Updates are built and tested before they go live, and planned to keep any interruption to a minimum.",
       },
       {
-        title: "Auto-Scaling",
-        text: "Handle traffic spikes automatically. Whether it's 100 or 100,000 users, your app stays fast.",
+        title: "Room to Grow",
+        text: "We size hosting to your real traffic and can add capacity, or automatic scaling where the project needs it.",
       },
       {
         title: "SSL & Security",
@@ -430,7 +431,7 @@ const servicesData: Record<string, ServiceData> = {
       },
       {
         title: "Daily Backups",
-        text: "Automated daily backups with one-click restore. Your data is safe even in worst-case scenarios.",
+        text: "Automated daily backups, so your site and data can be restored if something goes wrong.",
       },
       {
         title: "CDN Distribution",
@@ -438,7 +439,7 @@ const servicesData: Record<string, ServiceData> = {
       },
       {
         title: "Monitoring & Alerts",
-        text: "24/7 uptime monitoring with instant alerts. We know about issues before your customers do.",
+        text: "Automated uptime checks that alert our team when your site has a problem.",
       },
     ],
     process: [
@@ -455,12 +456,12 @@ const servicesData: Record<string, ServiceData> = {
       {
         step: "03",
         title: "Migration",
-        text: "Zero-downtime migration from your current host with thorough testing.",
+        text: "Migration from your current host, tested before we switch visitors over.",
       },
       {
         step: "04",
         title: "Management",
-        text: "Ongoing monitoring, updates, optimization, and 24/7 incident response.",
+        text: "Ongoing monitoring, updates, optimization, and support when something goes wrong.",
       },
     ],
     techStack: [
@@ -476,11 +477,11 @@ const servicesData: Record<string, ServiceData> = {
     faqs: [
       {
         q: "Can you migrate my existing site?",
-        a: "Yes. We handle the entire migration process with zero downtime. We test everything in a staging environment before switching over.",
+        a: "Yes. We handle the migration and test the new setup before switching over, to keep any downtime as short as possible.",
       },
       {
         q: "What's the uptime guarantee?",
-        a: "We target 99.9% uptime. With proper architecture, most of our managed clients see 99.99%+ uptime over a year.",
+        a: "We target 99.9% uptime. Actual uptime also depends on the hosting provider and setup you choose, and any formal commitment is written into your agreement.",
       },
       {
         q: "How much does hosting cost?",
@@ -518,7 +519,7 @@ const servicesData: Record<string, ServiceData> = {
       },
       {
         title: "Migration Support",
-        text: "We migrate your existing emails, contacts, and calendars without losing a single message.",
+        text: "We move your existing emails, contacts, and calendars, then check the result with you before closing the old account.",
       },
     ],
     process: [
@@ -553,15 +554,15 @@ const servicesData: Record<string, ServiceData> = {
     faqs: [
       {
         q: "Can I keep my existing emails?",
-        a: "Yes. We migrate all existing emails, contacts, and calendars to the new system. Nothing is lost.",
+        a: "Yes. We migrate your existing emails, contacts, and calendars to the new system and check them with you before the old account is closed.",
       },
       {
         q: "How many email addresses can I have?",
-        a: "As many as you need. Most plans include unlimited aliases and multiple shared inboxes.",
+        a: "As many as you need. Limits on aliases and shared inboxes depend on the email provider and plan, and we help you choose one that fits.",
       },
       {
         q: "Will my emails end up in spam?",
-        a: "Not with proper setup. We configure SPF, DKIM, and DMARC records which tell email providers your domain is legitimate.",
+        a: "Proper setup makes that much less likely. We configure SPF, DKIM, and DMARC records, which help email providers confirm your messages are genuine. No provider can promise that every email reaches the inbox.",
       },
     ],
     color: "primary",
@@ -587,7 +588,7 @@ const servicesData: Record<string, ServiceData> = {
       },
       {
         title: "Cost Optimization",
-        text: "Review your cloud spending, SaaS subscriptions, and vendor contracts. Most clients save 20-40% after our audit.",
+        text: "Review your cloud spending, SaaS subscriptions, and vendor contracts. You get a list of what to cut, keep, or renegotiate.",
       },
       {
         title: "Team Assessment",
@@ -803,6 +804,18 @@ export async function generateMetadata({
     },
   };
 }
+
+// Article categories (from the CMS) that support each service page.
+const guideCategories: Record<string, string[]> = {
+  "web-development": ["Websites & Design", "UX & Design", "Business & Technology"],
+  "application-development": ["Software & Apps"],
+  "desktop-applications": ["Software & Apps"],
+  "ai-automation": ["AI & Automation"],
+  hosting: ["Cloud & Email"],
+  "personalized-mail-address": ["Cloud & Email"],
+  consultancy: ["Software & Apps"],
+  "ui-ux": ["UX & Design", "Websites & Design"],
+};
 
 // The sitemap uses generateStaticParams so its URLs match these service pages.
 const SERVICE_SLUGS = Object.keys(servicesData);
@@ -1142,6 +1155,8 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        <RelatedGuides categories={guideCategories[slug] ?? []} heading="Guides to help you decide" />
 
         {/* Other Services */}
         <section className="w-full bg-neutral-50 dark:bg-neutral-500 py-14 md:py-20">

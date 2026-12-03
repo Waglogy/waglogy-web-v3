@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { sharedOpenGraph } from "@/lib/seo/og";
 
 export const metadata: Metadata = {
-  title: "About — Small Team, Serious Engineering",
+  title: "About Us — IT Company in Sikkim",
   description:
-    "Waglogy is a small team of developers, designers, and AI builders creating reliable websites, mobile apps, custom software, AI automation, and cloud solutions that solve real business problems.",
+    "Waglogy (Tech Waglogy LLP) is an IT and software company in Sikkim, founded in 2024. Meet the Gangtok team building websites, apps, software and AI tools.",
   keywords: [
     "about Waglogy",
+    "IT company in Sikkim",
     "software company Sikkim",
     "AI development company India",
     "software studio Gangtok",

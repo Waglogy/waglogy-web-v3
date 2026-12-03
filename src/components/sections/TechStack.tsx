@@ -46,7 +46,7 @@ const categories = [
   },
   {
     title: "Cloud & DevOps",
-    description: "Infrastructure that scales with zero downtime.",
+    description: "Infrastructure that scales with your product.",
     tools: [
       { name: "AWS", icon: "/icons/icons8-aws.svg" },
       { name: "Docker", icon: "/icons/icons8-docker-50.png" },

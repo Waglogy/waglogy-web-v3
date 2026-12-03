@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import RelatedGuides from "@/components/insights/RelatedGuides";
 import AuditForm from "@/components/hospitality/AuditForm";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import { breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/seo/schema";
@@ -344,6 +345,7 @@ export default async function HospitalityPage() {
             </div>
           </div>
         </section>
+        <RelatedGuides categories={["Hotels & Homestays"]} heading="Free guides for hotel and homestay owners" limit={6} />
       </main>
       <Footer />
     </>

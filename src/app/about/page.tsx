@@ -5,6 +5,9 @@ import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useEffect, useState, useRef } from "react";
+import { siteConfig } from "@/config/site";
+import { PEOPLE } from "@/lib/seo/schema";
+import { SIKKIM_DISTRICTS } from "@/lib/seo/areas";
 
 /* ═══════════════════════════════════════════
    Shared helpers
@@ -219,6 +222,71 @@ function OurStory() {
 }
 
 /* ═══════════════════════════════════════════
+   SECTION 3 — IT COMPANY IN SIKKIM (plain facts, quotable by search + AI)
+   ═══════════════════════════════════════════ */
+const companyFacts = [
+  { label: "Registered name", value: "Tech Waglogy LLP" },
+  { label: "Founded", value: "2024" },
+  { label: "Founders", value: PEOPLE.map((p) => p.name).join(", ") },
+  { label: "Office", value: siteConfig.location.address },
+  { label: "Districts served", value: SIKKIM_DISTRICTS.map((d) => d.name).join(", ") },
+];
+
+const companyServices = [
+  { label: "Website design", href: "/services/web-development" },
+  { label: "Mobile apps", href: "/services/application-development" },
+  { label: "AI and automation", href: "/services/ai-automation" },
+  { label: "Hosting", href: "/services/hosting" },
+  { label: "Hotel and homestay websites", href: "/hospitality" },
+];
+
+function SikkimCompany() {
+  return (
+    <section id="it-company-sikkim" className="w-full bg-bg dark:bg-navy py-24 md:py-28 border-b border-border dark:border-[#1E293B]">
+      <div className="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <h2 className="text-[32px] sm:text-[42px] font-extrabold text-navy dark:text-white tracking-[-0.03em] leading-[1.08] mb-6" style={jakarta}>
+            An IT company in Sikkim, for Sikkim and beyond
+          </h2>
+          <div className="space-y-5 text-[16px] leading-[1.8] text-body dark:text-[#CBD5E1] max-w-xl">
+            <p>
+              Waglogy is an IT and software company based in Gangtok, Sikkim. We
+              design and build websites, mobile apps, custom software, and AI
+              automation for businesses and organisations.
+            </p>
+            <p>
+              Our work in the state includes hotels, travel companies, and the
+              official website of the Sikkim State Allied &amp; Healthcare Council.{" "}
+              <Link href="/projects" className="font-semibold text-primary dark:text-primary-light hover:underline">
+                See our projects
+              </Link>
+              .
+            </p>
+          </div>
+          <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+            {companyServices.map((s) => (
+              <li key={s.href}>
+                <Link href={s.href} className="text-[15px] font-semibold text-primary dark:text-primary-light hover:underline">
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl className="lg:col-span-6 border-t border-border dark:border-[#334155]">
+          {companyFacts.map((f) => (
+            <div key={f.label} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-6 border-b border-border dark:border-[#334155] py-4">
+              <dt className="text-[14px] text-muted dark:text-[#94A3B8]">{f.label}</dt>
+              <dd className="sm:col-span-2 text-[15px] font-semibold text-navy dark:text-white">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/* ═══════════════════════════════════════════
    SECTION 4 — WHAT MAKES US DIFFERENT
    ═══════════════════════════════════════════ */
 const differentiators = [
@@ -320,6 +388,7 @@ export default function AboutPage() {
       <main className="flex flex-1 flex-col pt-[72px]">
         <AboutHero />
         <OurStory />
+        <SikkimCompany />
         <WhatMakesUsDifferent />
       </main>
       <Footer />
