@@ -7,6 +7,8 @@ import Footer from "@/components/layout/Footer";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import { serviceSchema, breadcrumbSchema, faqPageSchema } from "@/lib/seo/schema";
 import { siteConfig } from "@/config/site";
+import { sharedOpenGraph } from "@/lib/seo/og";
+import { SIKKIM_DISTRICTS } from "@/lib/seo/areas";
 
 interface ServiceData {
   num: string;
@@ -14,9 +16,8 @@ interface ServiceData {
   tagline: string;
   description: string;
   // Optional plain-language packages, shown for services where they help buyers
-  // choose (currently website development). Prices/timelines are intentionally
-  // NOT hard-coded here — they are quoted per project until the owner confirms
-  // published figures. See the TODO on the web-development packages below.
+  // choose (currently website development). Only the business website starting
+  // price (₹25,000) is owner-confirmed; everything else is quoted per project.
   packages?: { name: string; summary: string; includes: string[]; note: string }[];
   features: { title: string; text: string }[];
   process: { step: string; title: string; text: string }[];
@@ -28,16 +29,13 @@ interface ServiceData {
 const servicesData: Record<string, ServiceData> = {
   "web-development": {
     num: "01",
-    title: "Website Design & Development in Gangtok, Sikkim",
+    title: "Website Design & Development in Sikkim",
     tagline: "Websites for businesses across Sikkim.",
     description:
       "Based in Gangtok, Waglogy designs and develops websites for businesses across Sikkim. From company websites to travel booking platforms and online stores, we help customers understand your services and get in touch with your team.",
     // TODO(owner): Confirm before publishing —
-    //   1) Prices. The homepage mentions business websites "starting around
-    //      ₹25,000". Decide whether to show starting prices here or keep
-    //      "Pricing shared in your quote", and make the two pages consistent.
-    //   2) Delivery timelines are agreed after reviewing the project scope.
-    //   3) Only advertise online payments / bookings for packages where the
+    //   1) Delivery timelines are agreed after reviewing the project scope.
+    //   2) Only advertise online payments / bookings for packages where the
     //      customer actually has (or will set up) the required provider account.
     packages: [
       {
@@ -52,7 +50,7 @@ const servicesData: Record<string, ServiceData> = {
           "Google Maps location and business details",
           "Page titles, descriptions, sitemap, and basic technical SEO",
         ],
-        note: "Pricing and timeline shared in your quote.",
+        note: "Starts around ₹25,000. Final price and timeline in your quote.",
       },
       {
         name: "Booking & Enquiry Website",
@@ -142,15 +140,15 @@ const servicesData: Record<string, ServiceData> = {
     faqs: [
       {
         q: "How much does website design in Sikkim cost?",
-        a: "The cost depends on the number of pages, design requirements, content, and features such as bookings, payments, or a content editor. Share your requirements for an itemised quote. Ask us to separate the website build from domain, hosting, and ongoing maintenance costs.",
+        a: "A business website from Waglogy starts around ₹25,000. The final cost depends on the number of pages, design requirements, content, and features such as bookings, payments, or a content editor. Share your requirements for an itemised quote. Ask us to separate the website build from domain, hosting, and ongoing maintenance costs.",
       },
       {
         q: "Can you build a website for a hotel, homestay, or tour business?",
         a: "Yes. We can plan a website around your rooms, tours, packages, photos, and booking enquiries. Live availability and online payments depend on the booking and payment services included in the agreed project scope.",
       },
       {
-        q: "Do I need to be in Gangtok to work with Waglogy?",
-        a: "No. Our team is based in Gangtok, Sikkim, and we can discuss requirements, review designs, and share progress remotely with businesses elsewhere in Sikkim and beyond.",
+        q: "Which parts of Sikkim does Waglogy serve?",
+        a: "All six districts: Gangtok, Mangan, Namchi, Gyalshing, Pakyong and Soreng. Our office is in Tadong, Gangtok. You do not need to visit us: we can discuss requirements, review designs and share progress by phone, WhatsApp and video call.",
       },
       {
         q: "How long does a website project take?",
@@ -731,6 +729,50 @@ const allServices = [
   { slug: "ui-ux", title: "UI / UX", num: "08" },
 ];
 
+// Search titles and descriptions: what people in Sikkim type, not internal names.
+const serviceMeta: Record<string, { title: string; description: string }> = {
+  "web-development": {
+    title: "Website Design in Sikkim — Gangtok & All Districts",
+    description:
+      "Website design and development for businesses across Sikkim, from Gangtok to Namchi, Pelling and Mangan. Business websites, booking sites and online stores.",
+  },
+  "application-development": {
+    title: "Mobile App Development in Sikkim",
+    description:
+      "Android and iOS app development for businesses in Sikkim: design, backend, payments and app store submission, built by Waglogy's in-house team in Gangtok.",
+  },
+  "desktop-applications": {
+    title: "Custom Desktop Software Development in Sikkim",
+    description:
+      "Custom desktop software for Windows, macOS and Linux. Offline-ready tools for billing, records and daily operations, built by Waglogy in Sikkim.",
+  },
+  "ai-automation": {
+    title: "AI Chatbots & Automation in Sikkim",
+    description:
+      "AI chatbots, WhatsApp assistants and workflow automation for businesses in Sikkim. Waglogy builds practical AI systems that cut repetitive work.",
+  },
+  hosting: {
+    title: "Website Hosting & Cloud Services in Sikkim",
+    description:
+      "Managed website hosting for businesses in Sikkim: setup, SSL, backups, monitoring and migration, looked after by Waglogy's team in Gangtok.",
+  },
+  "personalized-mail-address": {
+    title: "Business Email on Your Own Domain in Sikkim",
+    description:
+      "Get a professional email address on your own domain. Waglogy sets up mailboxes, spam protection and migration for businesses across Sikkim.",
+  },
+  consultancy: {
+    title: "IT & Software Consulting in Sikkim",
+    description:
+      "Independent technology advice for businesses in Sikkim: technical audits, software selection, architecture planning and cost reviews from Waglogy.",
+  },
+  "ui-ux": {
+    title: "UI/UX Design for Websites & Apps in Sikkim",
+    description:
+      "UI/UX design for websites, apps and software: user research, wireframes, prototypes and interface design from Waglogy's team in Sikkim.",
+  },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -743,12 +785,10 @@ export async function generateMetadata({
     notFound();
   }
 
-  const title = slug === "web-development"
-    ? "Website Design in Gangtok, Sikkim"
-    : service.title;
-  const description = slug === "web-development"
-    ? "Website design and development in Gangtok, Sikkim. Waglogy builds business websites, online stores and booking platforms. Discuss your project with our team."
-    : `${service.tagline} ${service.description}`.slice(0, 300);
+  const { title, description } = serviceMeta[slug] ?? {
+    title: service.title,
+    description: service.description,
+  };
   const canonical = `${siteConfig.url}/services/${slug}`;
 
   return {
@@ -756,10 +796,10 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: canonical,
-      type: "website",
     },
   };
 }
@@ -783,14 +823,17 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   const otherServices = allServices.filter((s) => s.slug !== slug);
+  // Descriptive page heading ("Hosting" alone tells a searcher very little).
+  const heading =
+    slug === "web-development" ? service.title : serviceMeta[slug]?.title ?? service.title;
   const accentColor = service.color === "accent" ? "accent" : "primary";
 
   const schema = [
-    serviceSchema({ name: service.title, description: service.description, slug }),
+    serviceSchema({ name: heading, description: service.description, slug }),
     breadcrumbSchema([
       { name: "Home", path: "/" },
       { name: "Services", path: "/services" },
-      { name: service.title, path: `/services/${slug}` },
+      { name: heading, path: `/services/${slug}` },
     ]),
     ...(service.faqs?.length
       ? [faqPageSchema(service.faqs.map((f) => ({ question: f.q, answer: f.a })))]
@@ -822,7 +865,7 @@ export default async function ServiceDetailPage({
               />
             </div>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-neutral-600 dark:text-white tracking-tight mb-4">
-              {service.title}
+              {heading}
             </h1>
             <p className="text-lg md:text-xl text-neutral-300 dark:text-neutral-100 font-medium max-w-3xl leading-relaxed">
               {service.description}
@@ -836,7 +879,7 @@ export default async function ServiceDetailPage({
                     : "bg-primary-200 hover:bg-primary-300"
                 }`}
               >
-                Discuss your website →
+                {slug === "web-development" ? "Discuss your website →" : "Discuss your project →"}
               </Link>
               {slug === "web-development" && <a href="#website-work" className="inline-flex items-center px-6 py-4 font-bold text-primary-200 dark:text-primary-100 border border-primary-200 rounded-full hover:bg-primary-50 dark:hover:bg-neutral-500">Explore our work ↓</a>}
             </div>
@@ -967,6 +1010,32 @@ export default async function ServiceDetailPage({
             <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10">
               <div><p className="text-sm font-bold text-primary-200 dark:text-primary-100 mb-3">A clear scope before you commit</p><h2 className="text-2xl md:text-3xl font-black text-neutral-600 dark:text-white mb-4">Know what you&apos;re paying for.</h2><p className="text-neutral-300 dark:text-neutral-100 leading-relaxed">Pages, content, booking features, payments and integrations all affect your quote. Share your requirements so we can discuss the right scope and delivery schedule.</p><Link href="/start-project" className="inline-flex mt-6 rounded-full bg-primary-200 px-6 py-3 font-bold text-white hover:bg-primary-300">Request an itemised quote →</Link></div>
               <div className="rounded-2xl bg-white dark:bg-neutral-600 border border-neutral-100 dark:border-neutral-500 p-7"><h3 className="text-lg font-black text-neutral-600 dark:text-white mb-4">What to clarify in your proposal</h3><ul className="space-y-4 text-neutral-300 dark:text-neutral-100"><li>✓ Website build, content and agreed features</li><li>✓ Domain, hosting and any third-party subscriptions</li><li>✓ Ownership, access and content-editing options</li><li>✓ Launch support, maintenance and recurring charges</li></ul><p className="mt-5 text-sm text-neutral-300 dark:text-neutral-100">Need ongoing updates? Discuss maintenance and content support alongside your website.</p></div>
+            </div>
+          </section>
+        )}
+
+        {slug === "web-development" && (
+          <section className="w-full bg-white dark:bg-neutral-600 py-14 md:py-20 border-b border-neutral-50 dark:border-neutral-500">
+            <div className="max-w-7xl mx-auto px-6">
+              <h2 className="text-2xl md:text-3xl font-black text-neutral-600 dark:text-white mb-4">
+                Website design across all six districts of Sikkim
+              </h2>
+              <p className="text-base text-neutral-300 dark:text-neutral-100 leading-relaxed max-w-3xl mb-8">
+                Our office is in Tadong, Gangtok, and we work with businesses throughout the
+                state by phone, WhatsApp and video call. Run a hotel or homestay? See{" "}
+                <Link href="/hospitality" className="font-bold text-primary-200 dark:text-primary-100 hover:underline">
+                  hotel and homestay websites in Sikkim
+                </Link>
+                .
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8">
+                {SIKKIM_DISTRICTS.map((d) => (
+                  <li key={d.name} className="border-t border-neutral-100 dark:border-neutral-500 py-5">
+                    <h3 className="text-base font-black text-neutral-600 dark:text-white">{d.name} district</h3>
+                    <p className="mt-1 text-sm text-neutral-300 dark:text-neutral-100">{d.places.join(", ")}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         )}

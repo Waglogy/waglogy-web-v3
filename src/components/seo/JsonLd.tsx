@@ -1,18 +1,14 @@
-import {
-  organizationSchema,
-  websiteSchema,
-  faqPageSchema,
-} from "@/lib/seo/schema";
-import { homepageFaqs } from "@/lib/seo/faqs";
+import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 
 /**
  * Global structured data injected site-wide (via the root layout):
  * - Organization + ProfessionalService (the Waglogy brand entity)
  * - WebSite (with SearchAction)
- * - FAQPage (mirrors the visible homepage FAQ — quotable by AI answer engines)
+ *
+ * FAQPage is emitted per page, only where those questions are visible.
  */
 export default function JsonLd() {
-  const graph = [organizationSchema(), websiteSchema(), faqPageSchema(homepageFaqs)];
+  const graph = [organizationSchema(), websiteSchema()];
 
   return (
     <>

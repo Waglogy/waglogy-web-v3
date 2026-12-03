@@ -8,12 +8,15 @@ import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import ReachOut from "@/components/sections/ReachOut";
 import type { Metadata } from "next";
+import JsonLdScript from "@/components/seo/JsonLdScript";
+import { faqPageSchema } from "@/lib/seo/schema";
+import { homepageFaqs } from "@/lib/seo/faqs";
 
 export const metadata: Metadata = {
   title:
-    "Waglogy LLP — Website Developer & Software Company in Gangtok, Sikkim | Northeast India",
+    "Website Design & Software Company in Sikkim | Waglogy",
   description:
-    "Looking for a website developer near you? Waglogy LLP is a top-rated web development and software company in Gangtok, Sikkim. We build custom websites, web apps, AI automation, and SaaS products for startups and businesses across Northeast India.",
+    "Waglogy builds websites, apps, custom software and AI automation for businesses across Sikkim. In-house team based in Gangtok. Talk directly to the people who build it.",
   keywords: [
     "website developer",
     "website developer near me",
@@ -40,6 +43,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
+      <JsonLdScript schema={faqPageSchema(homepageFaqs)} />
       <Header />
       <main className="flex flex-1 flex-col pt-24">
         <HeroSection />

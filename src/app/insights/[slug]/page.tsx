@@ -1,5 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { sharedOpenGraph } from "@/lib/seo/og";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import JsonLdScript from "@/components/seo/JsonLdScript";
@@ -58,15 +60,16 @@ const CATEGORY_CTAS: Record<string, ArticleCta> = {
 
 /* ── Data ── */
 async function getInsight(slug: string): Promise<Insight | null> {
-  try {
-    const res = await apiClient<{ data: Insight }>(
-      `/api/v1/insights/slug/${slug}`,
-      { next: { revalidate: 300 } }
-    );
-    return res.data ?? null;
-  } catch {
-    return null;
-  }
+  // Only a real 404 means "not found". An API outage must throw, otherwise
+  // search engines would see live articles disappear.
+  const base = process.env.NEXT_PUBLIC_API_URL ?? "https://api.waglogy.com";
+  const response = await fetch(`${base}/api/v1/insights/slug/${slug}`, {
+    next: { revalidate: 300 }, signal: AbortSignal.timeout(10000),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Insights service is temporarily unavailable");
+  const json = await response.json();
+  return json.data ?? null;
 }
 
 async function getRelated(current: Insight): Promise<Insight[]> {
@@ -99,7 +102,7 @@ export async function generateMetadata({
     return { title: "Insight Not Found", robots: { index: false, follow: true } };
   }
 
-  const title = `${insight.title} — Waglogy Insights`;
+  const title = insight.title;
   const description = resolveExcerpt(insight).slice(0, 300);
   const canonical = `${siteConfig.url}/insights/${slug}`;
   const image = insight.heroImage || insight.image;
@@ -109,6 +112,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: canonical,
@@ -116,32 +120,6 @@ export async function generateMetadata({
       ...(image ? { images: [image] } : {}),
     },
   };
-}
-
-/* ── Not found ── */
-function NotFoundState() {
-  return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] pt-28 pb-20 flex items-center justify-center">
-        <div className="text-center px-6">
-          <h1 className="text-3xl md:text-4xl font-black text-navy dark:text-white mb-4">
-            Insight not found
-          </h1>
-          <p className="text-body dark:text-[#94A3B8] mb-8">
-            The article you&apos;re looking for doesn&apos;t exist or has been moved.
-          </p>
-          <Link
-            href="/insights"
-            className="inline-flex items-center gap-2 text-primary dark:text-primary-light font-bold hover:gap-3 transition-all"
-          >
-            ← Back to Insights
-          </Link>
-        </div>
-      </main>
-      <Footer />
-    </>
-  );
 }
 
 /* ── Page ── */
@@ -153,7 +131,7 @@ export default async function InsightDetailPage({
   const { slug } = await params;
   const insight = await getInsight(slug);
 
-  if (!insight) return <NotFoundState />;
+  if (!insight) notFound();
 
   const related = await getRelated(insight);
   const heroImg = insight.heroImage || insight.image;
@@ -166,6 +144,7 @@ export default async function InsightDetailPage({
       slug: insight.slug,
       image: heroImg,
       datePublished: insight.date,
+      dateModified: insight.updatedAt,
       authorName,
       category: insight.category,
     }),

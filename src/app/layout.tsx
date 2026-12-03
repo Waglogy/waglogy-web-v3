@@ -63,10 +63,8 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
+    // Title, description and image fall back to each page's Open Graph values.
     card: "summary_large_image",
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,

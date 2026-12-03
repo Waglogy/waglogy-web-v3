@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import { sharedOpenGraph } from "@/lib/seo/og";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AuditForm from "@/components/hospitality/AuditForm";
-import { faqPageSchema } from "@/lib/seo/schema";
+import JsonLdScript from "@/components/seo/JsonLdScript";
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from "@/lib/seo/schema";
 import {
   WHATSAPP_NUMBER, WHATSAPP_TEXT, PROOF, ADMIN_SCREENSHOT, FINDINGS, pillars,
   packages, guarantees, foundingOffer, hospitalityFaqs,
 } from "@/components/hospitality/content";
 
 export const metadata: Metadata = {
-  title: "Hotel & Homestay Websites in Sikkim — Get Found on Google & AI Search",
+  title: "Hotel & Homestay Websites in Sikkim",
   description:
     "Waglogy is a Gangtok team helping hotels and homestays across Sikkim get direct bookings: your own website, a fixed Google Maps listing, weekly reviews, a WhatsApp assistant and visibility in AI search.",
   keywords: [
@@ -21,6 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://waglogy.com/hospitality" },
   openGraph: {
+    ...sharedOpenGraph,
     title: "Hotel & homestay websites in Sikkim — Waglogy",
     description: "We checked 20 hotels and homestays across Sikkim. 18 had no working website. Here’s what we do about it.",
     url: "https://waglogy.com/hospitality",
@@ -74,7 +77,21 @@ export default async function HospitalityPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(hospitalityFaqs)) }} />
+      <JsonLdScript
+        schema={[
+          serviceSchema({
+            name: "Hotel & Homestay Websites in Sikkim",
+            description: String(metadata.description),
+            slug: "hospitality",
+            path: "/hospitality",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Hotels & Homestays", path: "/hospitality" },
+          ]),
+          faqPageSchema(hospitalityFaqs),
+        ]}
+      />
       <Header />
       <main className="flex flex-1 flex-col pt-[72px] bg-bg dark:bg-navy">
         {/* ── Hero: editorial headline + founders' note ── */}

@@ -300,13 +300,16 @@ function EmptyState({ filtered }: { filtered: boolean }) {
 /* ────────────────────────────────────────────────────────────
    Main view
 ──────────────────────────────────────────────────────────── */
-export default function InsightsView() {
-  const [insights, setInsights] = useState<Insight[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function InsightsView({ initialInsights }: { initialInsights: Insight[] }) {
+  // Server-rendered list; the browser only fetches if the server had none.
+  const hasInitial = initialInsights.length > 0;
+  const [insights, setInsights] = useState<Insight[]>(initialInsights);
+  const [loading, setLoading] = useState(!hasInitial);
   const [error, setError] = useState(false);
   const [active, setActive] = useState("All");
 
   useEffect(() => {
+    if (hasInitial) return;
     let cancelled = false;
     (async () => {
       try {
@@ -325,7 +328,7 @@ export default function InsightsView() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [hasInitial]);
 
   const featured = useMemo(
     () => insights.find((i) => i.featured) ?? insights[0],

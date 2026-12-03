@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import type { FAQ } from "./faqs";
+import { SIKKIM_DISTRICTS } from "./areas";
 
 /* ────────────────────────────────────────────────────────────
    Entity data — the semantic backbone for SEO + GEO.
@@ -95,11 +96,10 @@ export const KNOWS_ABOUT = [
 ];
 
 /** Founders / key people — Person entities. */
-export const PEOPLE = [
+export const PEOPLE: { name: string; jobTitle: string; sameAs?: string }[] = [
   {
     name: "Bhupesh Sharma",
     jobTitle: "Founder & Software Engineer",
-    sameAs: siteConfig.social.linkedin,
   },
   {
     name: "Avishek Adhikari",
@@ -131,6 +131,18 @@ const postalAddress = {
   postalCode: siteConfig.location.postalCode,
   addressCountry: "IN",
 };
+
+/** Sikkim first, district by district, then the wider market. */
+const areaServed = [
+  { "@type": "State", name: "Sikkim" },
+  ...SIKKIM_DISTRICTS.map((d) => ({
+    "@type": "AdministrativeArea",
+    name: `${d.name} District, Sikkim`,
+  })),
+  { "@type": "Place", name: "Northeast India" },
+  { "@type": "Country", name: "India" },
+  { "@type": "Place", name: "Worldwide" },
+];
 
 const geo = {
   "@type": "GeoCoordinates",
@@ -171,12 +183,7 @@ export function organizationSchema() {
       areaServed: ["IN", "NP", "Worldwide"],
     },
     knowsAbout: KNOWS_ABOUT,
-    areaServed: [
-      { "@type": "State", name: "Sikkim" },
-      { "@type": "Place", name: "Northeast India" },
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+    areaServed,
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Software & AI Development Services",
@@ -241,19 +248,18 @@ export function serviceSchema(opts: {
   name: string;
   description: string;
   slug: string;
+  /** Page path when the service lives outside /services (e.g. /hospitality). */
+  path?: string;
 }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: opts.name,
     description: opts.description,
-    url: `${ORG_URL}/services/${opts.slug}`,
+    url: `${ORG_URL}${opts.path ?? `/services/${opts.slug}`}`,
     serviceType: opts.name,
     provider: { "@id": ORG_ID },
-    areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Place", name: "Worldwide" },
-    ],
+    areaServed,
     audience: { "@type": "BusinessAudience", audienceType: INDUSTRIES.join(", ") },
   };
 }

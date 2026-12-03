@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { sharedOpenGraph } from "@/lib/seo/og";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import { projectSchema, breadcrumbSchema } from "@/lib/seo/schema";
 
@@ -55,6 +56,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
+      ...sharedOpenGraph,
       title,
       description,
       url: canonical,

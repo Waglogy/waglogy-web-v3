@@ -54,7 +54,7 @@ export default function HeroSection() {
             className="inline-flex items-center gap-2 text-[11px] md:text-[12px] font-semibold tracking-[0.16em] uppercase text-muted dark:text-[#94A3B8]"
             style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
           >
-            AI-era software &amp; product studio
+            Website design &amp; software company in Sikkim
           </span>
         </div>
 

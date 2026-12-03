@@ -17,6 +17,7 @@ export interface Insight {
   category: string;
   excerpt?: string;
   date: string;
+  updatedAt?: string;
   image?: string;
   imageAlt?: string;
   imageAltText?: string;

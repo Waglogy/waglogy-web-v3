@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sharedOpenGraph } from "@/lib/seo/og";
 
 export const metadata: Metadata = {
   title: "About — Small Team, Serious Engineering",
@@ -18,6 +19,8 @@ export const metadata: Metadata = {
     canonical: "https://waglogy.com/about",
   },
   openGraph: {
+    ...sharedOpenGraph,
+    url: "https://waglogy.com/about",
     title: "About Waglogy — Small Team. Serious Engineering.",
     description:
       "A team of engineers, designers, and problem-solvers building digital products that help businesses work smarter, move faster, and grow.",

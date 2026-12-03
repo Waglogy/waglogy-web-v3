@@ -26,7 +26,8 @@ const nav = [
     links: [
       { label: "AI Solutions", href: "/services/ai-automation" },
       { label: "Custom Software", href: "/services/application-development" },
-      { label: "Web Development", href: "/services/web-development" },
+      { label: "Website Design in Sikkim", href: "/services/web-development" },
+      { label: "Hotel & Homestay Websites", href: "/hospitality" },
       { label: "Mobile Apps", href: "/services/application-development" },
       { label: "Cloud Solutions", href: "/services/hosting" },
       { label: "UI / UX Design", href: "/services/ui-ux" },
