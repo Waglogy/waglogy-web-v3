@@ -74,6 +74,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteConfig.url}/careers`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteConfig.url}/contact`, changeFrequency: "yearly", priority: 0.7 },
     { url: `${siteConfig.url}/start-project`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteConfig.url}/privacy`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${siteConfig.url}/terms`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   // Static service pages — sourced from the same slug list the pages render from,
