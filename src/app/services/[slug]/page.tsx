@@ -30,10 +30,10 @@ interface ServiceData {
 const servicesData: Record<string, ServiceData> = {
   "web-development": {
     num: "01",
-    title: "Website Design & Development in Sikkim",
-    tagline: "Websites for businesses across Sikkim.",
+    title: "Website Design in Gangtok, Sikkim",
+    tagline: "Websites for businesses in Gangtok and across Sikkim.",
     description:
-      "Based in Gangtok, Waglogy designs and develops websites for businesses across Sikkim. From company websites to travel booking platforms and online stores, we help customers understand your services and get in touch with your team.",
+      "Waglogy is a website design company in Gangtok. From our office in Tadong, we design and develop websites for businesses in Gangtok and across Sikkim. From company websites to travel booking platforms and online stores, we help customers understand your services and get in touch with your team.",
     // TODO(owner): Confirm before publishing —
     //   1) Delivery timelines are agreed after reviewing the project scope.
     //   2) Only advertise online payments / bookings for packages where the
@@ -741,9 +741,9 @@ const allServices = [
 // Search titles and descriptions: what people in Sikkim type, not internal names.
 const serviceMeta: Record<string, { title: string; description: string }> = {
   "web-development": {
-    title: "Website Design in Sikkim — Gangtok & All Districts",
+    title: "Website Design in Gangtok, Sikkim — Web Design Company",
     description:
-      "Website design and development for businesses across Sikkim, from Gangtok to Namchi, Pelling and Mangan. Business websites, booking sites and online stores.",
+      "Website design company in Gangtok, Sikkim. Business websites, hotel and homestay booking sites and online stores, for clients in Gangtok, Namchi, Pelling, Mangan and beyond.",
   },
   "application-development": {
     title: "Software & App Development Company in Gangtok, Sikkim",
