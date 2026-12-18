@@ -25,6 +25,17 @@ const nextConfig: NextConfig = {
         destination: "/insights/how-to-claim-and-fix-your-google-maps-listing-a-guide-for-sikkim-homestays",
         permanent: true,
       },
+      // Deleted insights, sent to the closest live page
+      {
+        source: "/insights/ecommerce-shopify-vs-custom-indian-retail",
+        destination: "/insights/custom-software-vs-off-the-shelf-tools-how-should-a-business-decide",
+        permanent: true,
+      },
+      {
+        source: "/insights/seo-for-react-spas-ssr-meta-tags",
+        destination: "/services/web-development",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.waglogy.com" }],

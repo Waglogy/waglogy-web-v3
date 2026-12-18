@@ -43,9 +43,8 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "technology",
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  // No site-wide canonical: each public page sets its own. A default here would
+  // leak onto 404s and noindex pages, pointing them at the homepage.
   openGraph: {
     type: "website",
     locale: "en_IN",
