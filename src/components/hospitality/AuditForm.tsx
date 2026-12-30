@@ -5,7 +5,7 @@ import { apiClient } from "@/lib/api/client";
 import { getEnquiryAttribution, recordEnquiry } from "@/lib/analytics/enquiries";
 
 
-const PACKAGE_OPTIONS = ["Not sure yet", "Get Found", "Get Booked", "Hotel Pro", "Group / Agency"];
+const PACKAGE_OPTIONS = ["Not sure yet", "The Direct Guest Loop", "Catch", "Reply", "Secure", "Return", "Group / Agency"];
 
 const fieldClass =
   "w-full rounded-xl border border-border dark:border-[#334155] bg-white dark:bg-[#0F172A] px-4 py-3 text-[14px] text-navy dark:text-white placeholder-[#94A3B8] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 transition";

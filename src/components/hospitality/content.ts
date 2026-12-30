@@ -39,102 +39,86 @@ export const pillars = [
   { title: "A website on your own domain", body: "Rooms, photos, prices, and a WhatsApp button. You can edit it yourself." },
   { title: "Google Maps, fixed", body: "Claimed, completed, duplicates removed, phone and website added." },
   { title: "Written for AI search", body: "Clear answers to what guests ask — permits, routes, season — in a form ChatGPT and Google’s AI can read." },
-  { title: "Reviews, every week", body: "A QR card at the desk and an automatic WhatsApp message after checkout." },
-  { title: "WhatsApp that answers at midnight", body: "An assistant handles price, availability and permit questions, then hands the guest to you." },
-  { title: "A report every month", body: "Calls, enquiries and reviews against where you started — and what AI says about you." },
+  { title: "More guest reviews", body: "A QR card at the desk and a ready WhatsApp message to send after checkout." },
+  { title: "Faster replies on WhatsApp", body: "Guests get a greeting straight away. Your staff get ready answers for the questions guests ask most." },
+  { title: "Follow-up and confirmation", body: "Ready messages, clear advance payment steps and one simple list, so fewer enquiries are forgotten." },
 ];
 
 export type Package = {
   name: string;
   forWho: string;
-  setup: string;
-  monthly: string;
-  term: string;
+  price: string;
+  payment: string;
   features: string[];
   highlight?: boolean;
 };
 
+/** Names must match PUBLIC_PACKAGES in the backend's leadRoutes.js, or the enquiry form is rejected. */
 export const packages: Package[] = [
   {
-    name: "Get Found",
-    forWho: "Small homestays (2–6 rooms)",
-    setup: "₹14,999",
-    monthly: "₹1,999",
-    term: "12-month plan",
-    features: [
-      "Website on your own domain",
-      "WhatsApp booking button",
-      "Google Business Profile claimed & completed",
-      "Consistent listings across ~15 directories",
-      "AI-ready FAQ & structured data",
-      "Hosting, domain & updates included",
-    ],
-  },
-  {
-    name: "Get Booked",
-    forWho: "Homestays & small hotels with good reviews",
-    setup: "₹29,999",
-    monthly: "₹4,999",
-    term: "6-month plan",
+    name: "The Direct Guest Loop",
+    forWho: "Hotels and homestays that want all four steps set up together",
+    price: "₹25,000",
+    payment: "Half to start, half at launch",
     highlight: true,
-    features: [
-      "Everything in Get Found",
-      "Review engine (QR + automatic WhatsApp requests)",
-      "24/7 AI WhatsApp assistant",
-      "AI search visibility content & listings",
-      "Monthly Google posts",
-      "Monthly results report incl. AI recommendation check",
-    ],
+    features: ["Catch, Reply, Secure and Return", "Staff training", "90 days of support"],
   },
   {
-    name: "Hotel Pro",
-    forWho: "Hotels with 10+ rooms",
-    setup: "₹49,999",
-    monthly: "₹7,999",
-    term: "6-month plan",
-    features: [
-      "Everything in Get Booked",
-      "Multi-room-type pages & offers",
-      "Travel-agent partner page",
-      "Event / group enquiry flow",
-      "Priority support",
-    ],
+    name: "Catch",
+    forWho: "Properties without a working website",
+    price: "₹16,000",
+    payment: "Half to start, half at launch",
+    features: ["Website on your own domain", "Google profile completed", "First year of domain and hosting", "30 days of support"],
+  },
+  {
+    name: "Reply",
+    forWho: "Properties that are slow to answer enquiries",
+    price: "₹5,000",
+    payment: "Paid at the start",
+    features: ["WhatsApp Business setup", "Greeting and ready answers", "Staff training", "30 days of support"],
+  },
+  {
+    name: "Secure",
+    forWho: "Properties where guests ask the price, then go quiet",
+    price: "₹5,000",
+    payment: "Paid at the start",
+    features: ["Follow-up messages", "Advance payment steps", "Booking confirmations", "Enquiry list", "30 days of support"],
+  },
+  {
+    name: "Return",
+    forWho: "Properties that want more reviews and repeat guests",
+    price: "₹4,000",
+    payment: "Paid at the start",
+    features: ["Review QR card", "Review request messages", "Messages for past guests who agree to them", "30 days of support"],
   },
   {
     name: "Group / Agency",
-    forWho: "Hotel groups & travel agencies",
-    setup: "From ₹75,000",
-    monthly: "From ₹12,000",
-    term: "12-month plan",
-    features: [
-      "One site for all your properties or packages",
-      "Circuit itinerary pages (Silk Route, North Sikkim…)",
-      "Google profiles for every property",
-      "Shared enquiry pipeline (CRM)",
-      "Himato itinerary tool for agents (optional)",
-    ],
+    forWho: "Hotel groups and travel agencies",
+    price: "On request",
+    payment: "Agreed with you",
+    features: ["Planned around your properties or packages"],
   },
 ];
 
 export const guarantees = [
-  { title: "Live in 14 days", body: "Your website and Google profile go live within 14 days of receiving your photos and details." },
-  { title: "20+ new reviews in 90 days", body: "On Get Booked and above: if the review engine doesn’t bring 20+ new Google reviews in 90 days, your next month is free." },
-  { title: "Numbers, not promises", body: "We record your starting point before we begin — reviews, Maps calls, enquiries, AI mentions — and report against it every month." },
+  { title: "Live in 14 days", body: "Your website and Google profile go live within 14 days of receiving your photos, rates and details. If we’re late, you don’t pay the second half." },
+  { title: "Start with one step", body: "Move to the full Direct Guest Loop within 60 days, and we take what you’ve already paid off the price." },
+  { title: "Numbers, not promises", body: "We record your starting point before we begin — reply time, missed enquiries, confirmed enquiries and direct bookings — then show you what has changed." },
 ];
 
 export const foundingOffer = {
-  title: "Founding client offer",
-  body: "First 5 properties: 30% off the setup fee — in return for a testimonial and sharing your before/after results.",
+  title: "First two hotels",
+  body: "We’re starting the full Direct Guest Loop with only two hotels, so each one gets our full attention.",
 };
 
 export const hospitalityFaqs: FAQ[] = [
   {
     question: "Can you guarantee my homestay will be recommended by ChatGPT?",
-    answer: "No one can honestly guarantee what an AI tool will say. What we do is build every signal these tools rely on — your own website, a complete Google profile, fresh reviews, consistent listings and clear answers to travellers’ questions — and we check and report your AI visibility every month.",
+    answer: "No one can honestly guarantee what an AI tool will say. What we do is build every signal these tools rely on — your own website, a complete Google profile, fresh reviews, consistent listings and clear answers to travellers’ questions.",
   },
   {
     question: "I already get bookings from MakeMyTrip and Booking.com. Why do I need this?",
-    answer: "Keep them — they bring guests. But every booking pays 15–25% commission. A good website and Google profile move repeat and returning guests to direct WhatsApp bookings. Moving just 2–3 bookings a month usually covers the monthly fee.",
+    answer: "Keep them — they bring guests. But every booking pays 15–25% commission. A good website and Google profile move repeat and returning guests to direct WhatsApp bookings. You keep the commission on every booking that moves.",
   },
   {
     question: "What do you need from me to get started?",
@@ -145,8 +129,8 @@ export const hospitalityFaqs: FAQ[] = [
     answer: "You do. We register the domain in your name and your Google profile stays in your control.",
   },
   {
-    question: "What if business is slow in the monsoon season?",
-    answer: "You can pay yearly in peak season (with 2 months free) so there is nothing to pay in the off-season.",
+    question: "Is there a monthly fee?",
+    answer: "No. Each price is paid once. The first year of domain and hosting is included when we build your website, and renewal is ₹5,500 a year after that.",
   },
   {
     question: "Do you only work in Gangtok?",

@@ -37,7 +37,7 @@ ${INDUSTRIES.map((i) => `- ${i}`).join("\n")}
 - Business website: starts around ₹25,000. Booking websites, online stores, custom software and AI projects are quoted individually.
 
 ## Hotel and homestay plans (Sikkim)
-${packages.map((p) => `- ${p.name}: ${p.forWho}. Setup ${p.setup}, then ${p.monthly} per month (${p.term}).`).join("\n")}
+${packages.map((p) => `- ${p.name}: ${p.forWho}. Price: ${p.price} (${p.payment}).`).join("\n")}
 
 ## Technologies
 ${TECHNOLOGIES.join(", ")}

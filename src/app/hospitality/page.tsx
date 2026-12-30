@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Hotel & Homestay Websites in Sikkim",
   description:
-    "Waglogy is a Gangtok team helping hotels and homestays across Sikkim get direct bookings: your own website, a fixed Google Maps listing, weekly reviews, a WhatsApp assistant and visibility in AI search.",
+    "Waglogy is a Gangtok team helping hotels and homestays across Sikkim get direct bookings: your own website, a fixed Google Maps listing, faster WhatsApp replies, guest reviews and visibility in AI search.",
   keywords: [
     "hotel website Sikkim", "homestay website Gangtok", "hotel marketing Gangtok",
     "homestay marketing Sikkim", "Google Business Profile hotel Sikkim",
@@ -254,7 +254,7 @@ export default async function HospitalityPage() {
         <section id="packages" className="scroll-mt-24 bg-bg-secondary dark:bg-[#0B1120]">
           <div className={`${wrap} py-16 md:py-24`}>
             <h2 className={h2} style={jakarta}>Prices</h2>
-            <p className="mt-4 max-w-[560px] text-[16px] text-body dark:text-[#CBD5E1]">A one-time setup, then a monthly plan. The domain and Google listing are always in your name.</p>
+            <p className="mt-4 max-w-[560px] text-[16px] text-body dark:text-[#CBD5E1]">Fix one step, or set up all four together. You pay once, and the domain and Google listing are always in your name.</p>
 
             <div className="mt-10 overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-left">
@@ -262,8 +262,8 @@ export default async function HospitalityPage() {
                   <tr className="border-b-2 border-navy dark:border-white">
                     <th className="py-3 pr-4 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">Plan</th>
                     <th className="py-3 pr-4 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">For</th>
-                    <th className="py-3 pr-4 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">Setup</th>
-                    <th className="py-3 pr-4 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">Monthly</th>
+                    <th className="py-3 pr-4 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">Price</th>
+                    <th className="py-3 pr-4 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">How you pay</th>
                     <th className="py-3 text-[13px] font-semibold text-muted dark:text-[#94A3B8]">Includes</th>
                   </tr>
                 </thead>
@@ -272,8 +272,8 @@ export default async function HospitalityPage() {
                     <tr key={p.name} className="border-b border-border align-top dark:border-[#334155]">
                       <td className="py-6 pr-4 text-[18px] font-extrabold text-navy dark:text-white" style={jakarta}>{p.name}</td>
                       <td className="py-6 pr-4 text-[14px] text-body dark:text-[#CBD5E1]">{p.forWho}</td>
-                      <td className="py-6 pr-4 text-[16px] font-semibold text-navy dark:text-white whitespace-nowrap">{p.setup}</td>
-                      <td className="py-6 pr-4 text-[16px] font-semibold text-navy dark:text-white whitespace-nowrap">{p.monthly}<span className="block text-[12px] font-normal text-muted dark:text-[#94A3B8]">{p.term}</span></td>
+                      <td className="py-6 pr-4 text-[16px] font-semibold text-navy dark:text-white whitespace-nowrap">{p.price}</td>
+                      <td className="py-6 pr-4 text-[14px] text-body dark:text-[#CBD5E1]">{p.payment}</td>
                       <td className="py-6 text-[14px] leading-[1.6] text-body dark:text-[#CBD5E1]">{p.features.join(" · ")}</td>
                     </tr>
                   ))}
@@ -286,7 +286,7 @@ export default async function HospitalityPage() {
                 <span className="font-bold text-navy dark:text-white">{foundingOffer.title}.</span> {foundingOffer.body}
               </p>
               <p className="text-[15px] leading-[1.7] text-body dark:text-[#CBD5E1]">
-                <span className="font-bold text-navy dark:text-white">Off-season.</span> Pay yearly in peak season and get two months free — nothing to pay during the monsoon.
+                <span className="font-bold text-navy dark:text-white">After the first year.</span> Domain and hosting renewal is ₹5,500 a year. There is no monthly fee.
               </p>
             </div>
           </div>

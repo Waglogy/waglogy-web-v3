@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { apiClient } from "@/lib/api/client";
 import MissionControlShell from "../../_components/MissionControlShell";
 import MissionForm from "../MissionForm";
+import { FilterPill } from "../../_components/ControlUI";
 import {
   Mission,
   Task,
@@ -23,6 +24,23 @@ import {
   labelize,
 } from "../_lib";
 
+// "ongoing" = anything not done yet; the rest map 1:1 to a task status.
+type TaskFilter = "all" | "ongoing" | TaskStatus;
+const TASK_FILTERS: { key: TaskFilter; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "ongoing", label: "Ongoing" },
+  { key: "todo", label: "To do" },
+  { key: "in-progress", label: "In progress" },
+  { key: "blocked", label: "Blocked" },
+  { key: "done", label: "Completed" },
+];
+
+function matchesFilter(task: Task, filter: TaskFilter): boolean {
+  if (filter === "all") return true;
+  if (filter === "ongoing") return task.status !== "done";
+  return task.status === filter;
+}
+
 export default function MissionDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { user, token, isLoading } = useAuth();
@@ -32,6 +50,7 @@ export default function MissionDetailPage({ params }: { params: Promise<{ id: st
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const [taskFilter, setTaskFilter] = useState<TaskFilter>("all");
 
   // New-task form.
   const [newTitle, setNewTitle] = useState("");
@@ -161,6 +180,8 @@ export default function MissionDetailPage({ params }: { params: Promise<{ id: st
 
   const m = detail?.mission;
   const dl = deadlineBadge(m?.deadline);
+  const tasks = detail?.tasks ?? [];
+  const visibleTasks = tasks.filter((t) => matchesFilter(t, taskFilter));
 
   return (
     <MissionControlShell>
@@ -246,14 +267,35 @@ export default function MissionDetailPage({ params }: { params: Promise<{ id: st
             </button>
           </form>
 
+          {/* Task filters */}
+          {tasks.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {TASK_FILTERS.map((f) => (
+                <FilterPill
+                  key={f.key}
+                  label={f.label}
+                  active={taskFilter === f.key}
+                  onClick={() => setTaskFilter(f.key)}
+                  count={tasks.filter((t) => matchesFilter(t, f.key)).length}
+                />
+              ))}
+            </div>
+          )}
+
           {/* Task list */}
-          {detail.tasks.length === 0 ? (
+          {tasks.length === 0 ? (
             <div className="text-center py-16 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
               <p className="text-neutral-300 dark:text-neutral-200 font-medium">No tasks yet. Add the first one above.</p>
             </div>
+          ) : visibleTasks.length === 0 ? (
+            <div className="text-center py-16 bg-white dark:bg-neutral-500 rounded-2xl border border-neutral-100 dark:border-neutral-500">
+              <p className="text-neutral-300 dark:text-neutral-200 font-medium">
+                No {TASK_FILTERS.find((f) => f.key === taskFilter)?.label.toLowerCase()} tasks in this mission.
+              </p>
+            </div>
           ) : (
             <div className="space-y-2">
-              {detail.tasks.map((t) => {
+              {visibleTasks.map((t) => {
                 const dbadge = deadlineBadge(t.dueDate);
                 const done = t.status === "done";
                 return (
